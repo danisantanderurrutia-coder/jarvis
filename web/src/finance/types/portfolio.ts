@@ -60,6 +60,37 @@ export interface JournalEntry {
   statusDetails?: string;
 }
 
+
+export interface ForwardPosition {
+  id: string;
+  openedAt: string;
+  shift: ShiftType;
+  ticker: string;
+  title: string;
+  category: SegmentId;
+  ticketAmount: number;
+  initialPriceOrRate: number;
+  currentPriceOrRate: number;
+  targetPriceOrRate: number;
+  stopPriceOrRate: number;
+  unrealizedPnl: number;
+  status: 'OPEN' | 'RESOLVED_WIN' | 'RESOLVED_LOSS' | 'CLOSED_MANUAL';
+  resolutionDate?: string;
+  notes: string;
+}
+
+export interface ForwardWeekSummary {
+  weekId: string;
+  startDate: string;
+  endDate: string;
+  initialBalance: number;
+  currentBalance: number;
+  passiveBenchmarkBalance: number; // Lo que rendiría 100% en T-Bills (~+$0.14/sem)
+  tradesExecutedCount: number;
+  tradesDiscardedCount: number;
+  netWeeklyReturnPct: number;
+}
+
 export interface PortfolioState {
   cashBalance: number;
   dryPowderReserve: number;
@@ -70,6 +101,8 @@ export interface PortfolioState {
   totalRealizedPnl: number;
   passiveYieldAccrued: number;
   history: JournalEntry[];
+  openPositions?: ForwardPosition[];
+  currentWeek?: ForwardWeekSummary;
 }
 
 export interface SentinelLiveFeed {

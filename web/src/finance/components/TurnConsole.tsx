@@ -268,6 +268,13 @@ export const TurnConsole = ({
             </div>
           </div>
 
+            {/* Pedagogical Simulation Disclaimer (Problema 5) */}
+            <div className="hud-card-inner p-2.5 rounded-xl border border-cyan-400/20 mb-4 text-[10px] text-cyan-200/80 font-mono flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0 animate-pulse" />
+              <span>
+                <strong>SIMULADOR PEDAGÓGICO LOCAL:</strong> Sin conexión a brokers ni ejecución con fondos reales. Diseñado para entrenar el filtrado y dimensionamiento asimétrico.
+              </span>
+            </div>
           {/* Action buttons */}
           <div className="space-y-3">
             {!isPreserveOnly ? (
