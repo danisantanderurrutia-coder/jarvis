@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { LayoutDashboard, TrendingUp, ShieldCheck, Send, Volume2, VolumeX, FolderGit2, Terminal } from 'lucide-react'
-import { Graph, type AreaId, type NodeSelection } from './Graph'
+import { Neural3DCanvas, type AreaId, type NodeSelection } from './Neural3DCanvas'
 import { FinancePanel } from './finance/FinancePanel'
 import { SecurityPanel } from './SecurityPanel'
 import { getJson } from './api'
@@ -256,7 +256,7 @@ export function App() {
             <div className="flex-1 min-h-0 flex">
               {/* ÁREA DE GRAFO INTERACTIVO */}
               <div className="flex-1 relative bg-[#090c10]">
-                <Graph
+                <Neural3DCanvas
                   selectedId={selectedNode?.id}
                   onSelectNode={(node) => {
                     setSelectedNode(node)
