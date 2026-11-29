@@ -13,6 +13,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const jarvisStatusMode = document.getElementById('jarvis-status-mode');
   const userSpeechText = document.getElementById('user-speech-text');
   const jarvisSpeechText = document.getElementById('jarvis-speech-text');
+  const jarvisSpeechBox = document.getElementById('jarvis-speech-box');
+  const btnCloseSpeech = document.getElementById('btn-close-speech');
+  if (btnCloseSpeech && jarvisSpeechBox) {
+    btnCloseSpeech.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      jarvisSpeechBox.style.setProperty('display', 'none', 'important');
+    });
+  }
+
   const speechWaveBars = document.getElementById('speech-wave-bars');
   const aiEngineTag = document.getElementById('ai-engine-tag');
   const selectActiveEngine = document.getElementById('select-active-engine');
@@ -51,22 +61,22 @@ document.addEventListener('DOMContentLoaded', () => {
   // Voice Engine setup (v3 with Edge-TTS and Barge-In)
   const voiceEngine = new VoiceEngine({
     onSpeechResult: (text) => {
-      userSpeechText.textContent = `"${text}"`;
+      if (userSpeechText) userSpeechText.textContent = `"${text}"`;
       appendTerminal(`🎤 Daniel: "${text}"`);
       handleUserInstruction(text);
     },
     onSpeechInterim: (interim) => {
-      userSpeechText.textContent = `"${interim}..."`;
+      if (userSpeechText) userSpeechText.textContent = `"${interim}..."`;
     },
     onStateChange: (state) => {
       updateSystemState(state);
     },
     onSpeakStart: () => {
-      speechWaveBars.classList.add('active');
+      if (speechWaveBars) speechWaveBars.classList.add('active');
       btnMicToggle.classList.add('speaking');
     },
     onSpeakEnd: () => {
-      speechWaveBars.classList.remove('active');
+      if (speechWaveBars) speechWaveBars.classList.remove('active');
       btnMicToggle.classList.remove('speaking');
     },
     onDiagnostic: (msg) => {
@@ -79,21 +89,21 @@ document.addEventListener('DOMContentLoaded', () => {
       // Audio chime and visual pulse on barge-in
       audioEngine.playAcknowledge();
       neuralCanvas.setState('LISTENING');
-      jarvisStatusMode.textContent = 'INTERRUPCIÓN DETECTADA // ESCUCHANDO A DANIEL';
+      if (jarvisStatusMode) jarvisStatusMode.textContent = 'INTERRUPCIÓN DETECTADA // ESCUCHANDO A DANIEL';
       micStatusLabel.textContent = 'ESCUCHANDO...';
     }
   });
 
   // Dynamic greeting based on time of day
   const currentGreeting = VoiceEngine.getTimeGreeting();
-  jarvisSpeechText.textContent = `"${currentGreeting}. Tótem del Jaguar enlazado y vigilando su estación de trabajo. Proyectos territoriales y puente de Antigravity en línea. ¿Qué orden táctica ejecutamos hoy?"`;
+  if (jarvisSpeechText) jarvisSpeechText.textContent = `"${currentGreeting}. Tótem del Jaguar enlazado y vigilando su estación de trabajo. Proyectos territoriales y puente de Antigravity en línea. ¿Qué orden táctica ejecutamos hoy?"`;
 
   // -------------------------------------------------------------
   // SYSTEM CLOCK
   // -------------------------------------------------------------
   function updateClock() {
     const now = new Date();
-    if (clockEl) clockEl.textContent = now.toTimeString().split(' ')[0];
+    if (clockEl) if (clockEl) clockEl.textContent = now.toTimeString().split(' ')[0];
   }
   setInterval(updateClock, 1000);
   updateClock();
@@ -151,31 +161,31 @@ document.addEventListener('DOMContentLoaded', () => {
     if (state === 'LISTENING') {
       btnMicToggle.classList.add('listening');
       micStatusLabel.textContent = 'ESCUCHANDO...';
-      jarvisStatusMode.textContent = 'RECEPCIÓN AUDIO ACTIVA // HABLE AHORA';
-      coreStateBadge.querySelector('.state-text').textContent = 'CANAL DE VOZ ACTIVO';
+      if (jarvisStatusMode) jarvisStatusMode.textContent = 'RECEPCIÓN AUDIO ACTIVA // HABLE AHORA';
+      if (coreStateBadge) coreStateBadge.querySelector('.state-text').textContent = 'CANAL DE VOZ ACTIVO';
     } else if (state === 'THINKING') {
       btnMicToggle.classList.remove('listening');
       micStatusLabel.textContent = 'PROCESANDO...';
-      jarvisStatusMode.textContent = 'PROCESANDO // ACTIVIDAD SINÁPTICA';
-      coreStateBadge.querySelector('.state-text').textContent = 'CALCULANDO RESPUESTA';
+      if (jarvisStatusMode) jarvisStatusMode.textContent = 'PROCESANDO // ACTIVIDAD SINÁPTICA';
+      if (coreStateBadge) coreStateBadge.querySelector('.state-text').textContent = 'CALCULANDO RESPUESTA';
     } else if (state === 'SPEAKING') {
       btnMicToggle.classList.remove('listening');
       micStatusLabel.textContent = 'TRANSMITIENDO...';
       if (micVuBar) micVuBar.style.width = '0%';
       if (micDiagnosticText) micDiagnosticText.textContent = 'Micrófono cerrado';
-      jarvisStatusMode.textContent = 'J.A.R.V.I.S. COMUNICANDO // ASESORÍA EN CURSO';
-      coreStateBadge.querySelector('.state-text').textContent = 'TRANSMISIÓN VOCAL';
+      if (jarvisStatusMode) jarvisStatusMode.textContent = 'J.A.R.V.I.S. COMUNICANDO // ASESORÍA EN CURSO';
+      if (coreStateBadge) coreStateBadge.querySelector('.state-text').textContent = 'TRANSMISIÓN VOCAL';
     } else if (state === 'MIC_BLOCKED') {
       btnMicToggle.classList.remove('listening');
       micStatusLabel.textContent = 'MICRÓFONO BLOQUEADO';
-      jarvisStatusMode.textContent = 'PERMISO DE MICRÓFONO REQUERIDO EN EL NAVEGADOR';
+      if (jarvisStatusMode) jarvisStatusMode.textContent = 'PERMISO DE MICRÓFONO REQUERIDO EN EL NAVEGADOR';
       appendTerminal('! Por favor autorice el permiso de micrófono en la barra de direcciones de su navegador.');
     } else {
       btnMicToggle.classList.remove('listening', 'speaking');
       micStatusLabel.textContent = 'PRESIONE PARA HABLAR';
       if (micVuBar) micVuBar.style.width = '0%';
-      jarvisStatusMode.textContent = 'EN ESPERA // LISTO PARA INSTRUCCIONES';
-      coreStateBadge.querySelector('.state-text').textContent = 'SISTEMAS OPERATIVOS';
+      if (jarvisStatusMode) jarvisStatusMode.textContent = 'EN ESPERA // LISTO PARA INSTRUCCIONES';
+      if (coreStateBadge) coreStateBadge.querySelector('.state-text').textContent = 'SISTEMAS OPERATIVOS';
     }
   }
 
@@ -318,8 +328,8 @@ document.addEventListener('DOMContentLoaded', () => {
   function setActiveProject(proj) {
     if (!proj) return;
     activeProject = proj;
-    if (projectPillName) projectPillName.textContent = proj.name;
-    if (projectPillBranch) projectPillBranch.textContent = proj.branch || 'main';
+    if (projectPillName) if (projectPillName) projectPillName.textContent = proj.name;
+    if (projectPillBranch) if (projectPillBranch) projectPillBranch.textContent = proj.branch || 'main';
     document.querySelectorAll('.project-item').forEach(el => {
       const title = el.querySelector('.proj-title')?.textContent;
       el.classList.toggle('active', title === proj.name);
@@ -328,10 +338,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function updateAntigravityStatus(antigravity) {
     if (antigravity && antigravity.online) {
-      antigravityStatusEl.textContent = 'OPERATIVO';
+      if (antigravityStatusEl) antigravityStatusEl.textContent = 'OPERATIVO';
       antigravityStatusEl.parentElement.querySelector('.pill-dot').className = 'pill-dot glow-green';
     } else {
-      antigravityStatusEl.textContent = 'STANDALONE';
+      if (antigravityStatusEl) antigravityStatusEl.textContent = 'STANDALONE';
       antigravityStatusEl.parentElement.querySelector('.pill-dot').className = 'pill-dot glow-cyan';
     }
   }
@@ -342,7 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
   async function handleUserInstruction(promptText) {
     if (!promptText || !promptText.trim()) return;
 
-    userSpeechText.textContent = `"${promptText}"`;
+    if (userSpeechText) userSpeechText.textContent = `"${promptText}"`;
     updateSystemState('THINKING');
     audioEngine.playWakeChime();
 
@@ -364,10 +374,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const engineLabel = data.engine === 'antigravity' ? '⚡ ANTIGRAVITY AGENT' :
                             data.engine === 'gemini' ? '🧠 GEMINI 2.5' :
                             data.engine === 'terminal' ? '💻 TERMINAL RUNNER' : '◈ LOCAL ADVISOR';
-        aiEngineTag.textContent = engineLabel;
+        if (aiEngineTag) aiEngineTag.textContent = engineLabel;
       }
 
-      jarvisSpeechText.textContent = `"${reply}"`;
+      if (jarvisSpeechText) jarvisSpeechText.textContent = `"${reply}"`;
       voiceEngine.speak(reply);
 
       if (data.project) {
@@ -376,7 +386,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (err) {
       updateSystemState('IDLE');
       const fallbackReply = `Instrucción registrada para ${activeProject ? activeProject.name : 'la estación de trabajo'}. Red sináptica y telemetría de territorio activas.`;
-      jarvisSpeechText.textContent = `"${fallbackReply}"`;
+      if (jarvisSpeechText) jarvisSpeechText.textContent = `"${fallbackReply}"`;
       voiceEngine.speak(fallbackReply);
       appendTerminal(`[OFFLINE/PAGES] ${promptText}`);
     }
@@ -557,12 +567,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   
-  const btnCloseSpeech = document.getElementById('btn-close-speech');
-  if (btnCloseSpeech && jarvisSpeechBox) {
-    btnCloseSpeech.addEventListener('click', (e) => {
-      e.stopPropagation();
-      jarvisSpeechBox.style.display = 'none';
-    });
+  );
   }
 
   // Initialize WebSockets and Projects

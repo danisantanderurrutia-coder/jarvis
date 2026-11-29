@@ -1268,3 +1268,16 @@ html, body {
 .hud-header {
   display: none !important;
 }
+
+/* ENSURE SPEECH BOX AND CLOSE BUTTON ARE CLICKABLE */
+#jarvis-speech-box {
+  pointer-events: auto !important;
+  z-index: 9999 !important;
+  position: relative !important;
+}
+
+#btn-close-speech {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  z-index: 10000 !important;
+}
