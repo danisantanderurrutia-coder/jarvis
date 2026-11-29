@@ -8,6 +8,7 @@ import { KellyCalculator } from './components/KellyCalculator';
 import { MonteCarloSimulator } from './components/MonteCarloSimulator';
 import { DogMentorModal } from './components/DogMentorModal';
 import { InfoModal } from './components/InfoModal';
+import { SecurityHubEmbedded } from './components/SecurityHubEmbedded';
 import { INITIAL_SEGMENTS } from './data/portfolioData';
 import { buildOpportunities } from './data/opportunityBuilder';
 import type { PortfolioState, TurnOpportunity, JournalEntry, ShiftType, SentinelLiveFeed } from './types/portfolio';
@@ -17,6 +18,7 @@ import {
   TrendingUp,
   ShieldAlert,
   PieChart,
+  ShieldCheck,
 } from 'lucide-react';
 
 const STORAGE_KEY = 'ASYMMETRIC_PORTFOLIO_STATE_V1';
@@ -37,6 +39,7 @@ const sourceTag = (o: TurnOpportunity) =>
   o.source === 'reference' ? '[REFERENCIA] ' : o.source === 'example' ? '[EJEMPLO] ' : '';
 
 export function FinancePanel() {
+  const [financeView, setFinanceView] = useState<'finance' | 'security'>('finance');
   const [activeShift, setActiveShift] = useState<ShiftType>('AM');
   const [sentinelFeed, setSentinelFeed] = useState<SentinelLiveFeed | null>(null);
 
@@ -174,7 +177,30 @@ export function FinancePanel() {
     <div className="finance-scope w-full pb-10 font-sans">
       <div className="relative">
         <div className="flex items-center justify-between gap-4 pb-4 mb-6 border-b border-white/[0.06]">
-          <p className="text-xs text-slate-400">Telemetría asimétrica · 60% pólvora seca + satélites convexos</p>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setFinanceView('finance')}
+              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition ${
+                financeView === 'finance'
+                  ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-400/30'
+                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <TrendingUp className="w-3.5 h-3.5" />
+              <span>Portafolio & Trading Asimétrico</span>
+            </button>
+            <button
+              onClick={() => setFinanceView('security')}
+              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition ${
+                financeView === 'security'
+                  ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-400/30'
+                  : 'text-slate-400 hover:text-white hover:bg-white/5'
+              }`}
+            >
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+              <span>Seguridad & Blindaje Digital</span>
+            </button>
+          </div>
           <div className="flex items-center gap-2">
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/[0.08] text-xs">
               <span className="text-slate-400">Retorno</span>
@@ -189,110 +215,116 @@ export function FinancePanel() {
             <button onClick={handleReset} title="Restablecer saldo" className="p-1.5 rounded-lg border border-white/[0.08] text-slate-400 hover:bg-white/5"><RotateCcw className="w-3.5 h-3.5" /></button>
           </div>
         </div>
-        {/* Main Full-Width HUD Grid */}
-        <main className="w-full px-4 sm:px-8 pt-6 space-y-6">
-          {/* Module 1: Shift Countdown and Traffic Light Header */}
-          <ShiftCountdownHeader
-            activeShift={activeShift}
-            onSelectShift={setActiveShift}
-            sentinelFeed={sentinelFeed}
-            onRefreshFeed={() => fetchSentinelFeed(false)}
-          />
-
-          {/* Metric Cards Row in Transparent Luminous HUD Glass */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="hud-panel p-4 rounded-2xl relative">
-              <div className="hud-corner-tl" />
-              <div className="hud-corner-br" />
-              <div className="flex items-center justify-between text-cyan-300 text-xs mb-1 font-mono font-bold">
-                <span>CAPITAL TOTAL</span>
-                <PieChart className="w-4 h-4 text-cyan-300" />
-              </div>
-              <div className="text-2xl font-black font-mono text-white text-neon-cyan">
-                ${portfolioState.cashBalance.toFixed(2)}
-              </div>
-              <div className="text-[11px] text-cyan-200/80 mt-1 font-mono">Base inicial: $100.00</div>
-            </div>
-
-            <div className="hud-panel p-4 rounded-2xl relative">
-              <div className="hud-corner-tl" />
-              <div className="hud-corner-br" />
-              <div className="flex items-center justify-between text-cyan-300 text-xs mb-1 font-mono font-bold">
-                <span>PÓLVORA SECA (60%)</span>
-                <ShieldAlert className="w-4 h-4 text-blue-400" />
-              </div>
-              <div className="text-2xl font-black font-mono text-blue-300 drop-shadow-[0_0_15px_rgba(96,165,250,0.8)]">
-                ${(portfolioState.cashBalance * 0.6).toFixed(2)}
-              </div>
-              <div className="text-[11px] text-cyan-200/80 mt-1 font-mono">Renta fija ultracorta</div>
-            </div>
-
-            <div className="hud-panel p-4 rounded-2xl relative">
-              <div className="hud-corner-tl" />
-              <div className="hud-corner-br" />
-              <div className="flex items-center justify-between text-cyan-300 text-xs mb-1 font-mono font-bold">
-                <span>PNL REALIZADO</span>
-                <TrendingUp className="w-4 h-4 text-emerald-400" />
-              </div>
-              <div
-                className={`text-2xl font-black font-mono ${
-                  portfolioState.totalRealizedPnl >= 0 ? 'text-neon-emerald' : 'text-neon-rose'
-                }`}
-              >
-                {portfolioState.totalRealizedPnl >= 0
-                  ? `+$${portfolioState.totalRealizedPnl.toFixed(2)}`
-                  : `-$${Math.abs(portfolioState.totalRealizedPnl).toFixed(2)}`}
-              </div>
-              <div className="text-[11px] text-cyan-200/80 mt-1 font-mono">Operaciones de riesgo</div>
-            </div>
-
-            <div className="hud-panel p-4 rounded-2xl relative">
-              <div className="hud-corner-tl" />
-              <div className="hud-corner-br" />
-              <div className="flex items-center justify-between text-cyan-300 text-xs mb-1 font-mono font-bold">
-                <span>RENDIMIENTO PASIVO</span>
-                <Activity className="w-4 h-4 text-teal-300" />
-              </div>
-              <div className="text-2xl font-black font-mono text-teal-300 drop-shadow-[0_0_15px_rgba(45,212,191,0.8)]">
-                +${portfolioState.passiveYieldAccrued.toFixed(2)}
-              </div>
-              <div className="text-[11px] text-cyan-200/80 mt-1 font-mono">T-Bills +4.5% al descartar</div>
-            </div>
-          </div>
-
-          {/* Module 2: Asymmetric Wallet */}
-          <section>
-            <AsymmetricWallet segments={dynamicSegments} currentBalance={portfolioState.cashBalance} />
-          </section>
-
-          {/* Module 3: Decision Console (AM/PM) */}
-          <section>
-            <TurnConsole
-              opportunities={opportunities}
-              currentBalance={portfolioState.cashBalance}
+        {financeView === 'security' ? (
+          <main className="w-full px-4 sm:px-8 pt-4">
+            <SecurityHubEmbedded />
+          </main>
+        ) : (
+          /* Main Full-Width HUD Grid */
+          <main className="w-full px-4 sm:px-8 pt-6 space-y-6">
+            {/* Module 1: Shift Countdown and Traffic Light Header */}
+            <ShiftCountdownHeader
               activeShift={activeShift}
-              onShiftChange={setActiveShift}
-              onExecuteThesis={handleExecuteThesis}
-              onDiscardThesis={handleDiscardThesis}
+              onSelectShift={setActiveShift}
+              sentinelFeed={sentinelFeed}
+              onRefreshFeed={() => fetchSentinelFeed(false)}
             />
-          </section>
 
-          {/* Module 4: Equity Curve Chart */}
-          <section>
-            <EquityCurve history={portfolioState.history} currentBalance={portfolioState.cashBalance} />
-          </section>
+            {/* Metric Cards Row in Transparent Luminous HUD Glass */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="hud-panel p-4 rounded-2xl relative">
+                <div className="hud-corner-tl" />
+                <div className="hud-corner-br" />
+                <div className="flex items-center justify-between text-cyan-300 text-xs mb-1 font-mono font-bold">
+                  <span>CAPITAL TOTAL</span>
+                  <PieChart className="w-4 h-4 text-cyan-300" />
+                </div>
+                <div className="text-2xl font-black font-mono text-white text-neon-cyan">
+                  ${portfolioState.cashBalance.toFixed(2)}
+                </div>
+                <div className="text-[11px] text-cyan-200/80 mt-1 font-mono">Base inicial: $100.00</div>
+              </div>
 
-          {/* Module 5: Bento Grid for Kelly Calculator & Monte Carlo */}
-          <div className="grid grid-cols-1 2xl:grid-cols-2 gap-6 items-start">
-            <KellyCalculator currentBalance={portfolioState.cashBalance} />
-            <MonteCarloSimulator currentBalance={portfolioState.cashBalance} />
-          </div>
+              <div className="hud-panel p-4 rounded-2xl relative">
+                <div className="hud-corner-tl" />
+                <div className="hud-corner-br" />
+                <div className="flex items-center justify-between text-cyan-300 text-xs mb-1 font-mono font-bold">
+                  <span>PÓLVORA SECA (60%)</span>
+                  <ShieldAlert className="w-4 h-4 text-blue-400" />
+                </div>
+                <div className="text-2xl font-black font-mono text-blue-300 drop-shadow-[0_0_15px_rgba(96,165,250,0.8)]">
+                  ${(portfolioState.cashBalance * 0.6).toFixed(2)}
+                </div>
+                <div className="text-[11px] text-cyan-200/80 mt-1 font-mono">Renta fija ultracorta</div>
+              </div>
 
-          {/* Module 6: Historical Learning Journal */}
-          <section>
-            <LearningJournal entries={portfolioState.history} onClearHistory={handleClearHistory} />
-          </section>
-        </main>
+              <div className="hud-panel p-4 rounded-2xl relative">
+                <div className="hud-corner-tl" />
+                <div className="hud-corner-br" />
+                <div className="flex items-center justify-between text-cyan-300 text-xs mb-1 font-mono font-bold">
+                  <span>PNL REALIZADO</span>
+                  <TrendingUp className="w-4 h-4 text-emerald-400" />
+                </div>
+                <div
+                  className={`text-2xl font-black font-mono ${
+                    portfolioState.totalRealizedPnl >= 0 ? 'text-neon-emerald' : 'text-neon-rose'
+                  }`}
+                >
+                  {portfolioState.totalRealizedPnl >= 0
+                    ? `+$${portfolioState.totalRealizedPnl.toFixed(2)}`
+                    : `-$${Math.abs(portfolioState.totalRealizedPnl).toFixed(2)}`}
+                </div>
+                <div className="text-[11px] text-cyan-200/80 mt-1 font-mono">Operaciones de riesgo</div>
+              </div>
+
+              <div className="hud-panel p-4 rounded-2xl relative">
+                <div className="hud-corner-tl" />
+                <div className="hud-corner-br" />
+                <div className="flex items-center justify-between text-cyan-300 text-xs mb-1 font-mono font-bold">
+                  <span>RENDIMIENTO PASIVO</span>
+                  <Activity className="w-4 h-4 text-teal-300" />
+                </div>
+                <div className="text-2xl font-black font-mono text-teal-300 drop-shadow-[0_0_15px_rgba(45,212,191,0.8)]">
+                  +${portfolioState.passiveYieldAccrued.toFixed(2)}
+                </div>
+                <div className="text-[11px] text-cyan-200/80 mt-1 font-mono">T-Bills +4.5% al descartar</div>
+              </div>
+            </div>
+
+            {/* Module 2: Asymmetric Wallet */}
+            <section>
+              <AsymmetricWallet segments={dynamicSegments} currentBalance={portfolioState.cashBalance} />
+            </section>
+
+            {/* Module 3: Decision Console (AM/PM) */}
+            <section>
+              <TurnConsole
+                opportunities={opportunities}
+                currentBalance={portfolioState.cashBalance}
+                activeShift={activeShift}
+                onShiftChange={setActiveShift}
+                onExecuteThesis={handleExecuteThesis}
+                onDiscardThesis={handleDiscardThesis}
+              />
+            </section>
+
+            {/* Module 4: Equity Curve Chart */}
+            <section>
+              <EquityCurve history={portfolioState.history} currentBalance={portfolioState.cashBalance} />
+            </section>
+
+            {/* Module 5: Bento Grid for Kelly Calculator & Monte Carlo */}
+            <div className="grid grid-cols-1 2xl:grid-cols-2 gap-6 items-start">
+              <KellyCalculator currentBalance={portfolioState.cashBalance} />
+              <MonteCarloSimulator currentBalance={portfolioState.cashBalance} />
+            </div>
+
+            {/* Module 6: Historical Learning Journal */}
+            <section>
+              <LearningJournal entries={portfolioState.history} onClearHistory={handleClearHistory} />
+            </section>
+          </main>
+        )}
 
 
         {/* Modals */}
