@@ -566,9 +566,6 @@ document.addEventListener('DOMContentLoaded', () => {
     soundIcon.textContent = enabled ? '🔊' : '🔇';
   });
 
-  
-  );
-  }
 
   // Initialize WebSockets and Projects
   initWebSocket();
