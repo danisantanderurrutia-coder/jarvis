@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // -------------------------------------------------------------
   function updateClock() {
     const now = new Date();
-    clockEl.textContent = now.toTimeString().split(' ')[0];
+    if (clockEl) clockEl.textContent = now.toTimeString().split(' ')[0];
   }
   setInterval(updateClock, 1000);
   updateClock();
@@ -318,8 +318,8 @@ document.addEventListener('DOMContentLoaded', () => {
   function setActiveProject(proj) {
     if (!proj) return;
     activeProject = proj;
-    projectPillName.textContent = proj.name;
-    projectPillBranch.textContent = proj.branch || 'main';
+    if (projectPillName) projectPillName.textContent = proj.name;
+    if (projectPillBranch) projectPillBranch.textContent = proj.branch || 'main';
     document.querySelectorAll('.project-item').forEach(el => {
       const title = el.querySelector('.proj-title')?.textContent;
       el.classList.toggle('active', title === proj.name);

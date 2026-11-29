@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Terminal, TrendingUp, ShieldCheck } from 'lucide-react'
+import { TrendingUp, ShieldCheck } from 'lucide-react'
 import { FinancePanel } from './finance/FinancePanel'
 import { SecurityPanel } from './SecurityPanel'
 import { getJson } from './api'
@@ -35,37 +35,28 @@ export function App() {
     <div className="relative w-screen h-screen overflow-hidden bg-[#090d16] text-[#f8fafc] font-sans select-none">
       {/* HEADER HUD FLOTANTE SUPERIOR UNIFICADO */}
       <header className="absolute top-3 left-4 right-4 z-40 h-14 bg-[#0d1321]/90 backdrop-blur-xl border border-amber-500/20 rounded-xl px-4 flex items-center justify-between shadow-[0_4px_30px_rgba(0,0,0,0.6)]">
-        {/* BRAND & LOGO */}
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg overflow-hidden border border-amber-500/40 shadow-[0_0_12px_rgba(245,158,11,0.3)] bg-black/60 flex items-center justify-center">
+        {/* BRAND & LOGO (CLIC PARA IR A MANDO) */}
+        <button
+          onClick={() => switchMode('command')}
+          className="flex items-center gap-3 text-left group transition-transform active:scale-95 cursor-pointer bg-transparent border-0 p-0"
+          title="Ir al Centro de Mando"
+        >
+          <div className="w-8 h-8 rounded-lg overflow-hidden border border-amber-500/40 shadow-[0_0_12px_rgba(245,158,11,0.3)] bg-black/60 flex items-center justify-center group-hover:border-amber-400 transition-colors">
             <img src="./operator/assets/branding/option_02.png" alt="Jaguar" className="w-full h-full object-cover" />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="font-bold text-sm tracking-widest text-white drop-shadow-[0_0_8px_rgba(245,158,11,0.4)]">
-                Jaguar Operator
-              </span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-400 font-semibold">
-                v3.8
-              </span>
-            </div>
-
+          <div className="flex items-center gap-2">
+            <span className="font-bold text-sm tracking-widest text-white drop-shadow-[0_0_8px_rgba(245,158,11,0.4)] group-hover:text-amber-300 transition-colors">
+              Jaguar Operator
+            </span>
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-400 font-semibold">
+              v3.8
+            </span>
           </div>
-        </div>
+        </button>
 
         {/* MODOS TÁCTICOS PRINCIPALES */}
         <nav className="flex items-center gap-1.5 bg-black/40 p-1 rounded-lg border border-white/5">
-          <button
-            onClick={() => switchMode('command')}
-            className={`flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-mono font-medium transition-all ${
-              mode === 'command'
-                ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50 shadow-[0_0_15px_rgba(245,158,11,0.3)]'
-                : 'text-slate-400 hover:text-white hover:bg-white/5'
-            }`}
-          >
-            <Terminal className="w-3.5 h-3.5" />
-            <span>Mando</span>
-          </button>
+          
 
           <button
             onClick={() => switchMode('finance')}

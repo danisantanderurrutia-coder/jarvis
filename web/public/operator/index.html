@@ -27,19 +27,63 @@
   <div class="hud-container">
     
     <!-- TOP BAR NAVIGATION -->
-    <header class="hud-header">
+    <header class="hud-header" style="display:none;">
       <div class="header-left">
         <div class="jarvis-brand">
           <div class="jaguar-logo-header">
             <img src="favicon-32x32.png" alt="JAGUAR" class="jaguar-brand-img">
           </div>
           <div class="brand-text">
-            <h1 class="glitch-title" data-text="JAGUAR OPERATOR">JAGUAR OPERATOR</h1>
-            <span class="sub-label">v3.8</span>
+            <h1 class="glitch-title" data-text="JAGUAR">JAGUAR</h1>
+            <span class="sub-label">SENTINEL OPERATOR // V3.8</span>
           </div>
         </div>
 
-        </div></div>
+        <div class="hud-pill project-pill" id="hud-project-pill">
+          <span class="pill-dot glow-cyan"></span>
+          <span class="pill-label">PROYECTO:</span>
+          <span class="pill-value" id="active-project-name">Jarvis</span>
+          <span class="pill-badge" id="active-project-branch">main</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <!-- Multi-Agent Engine Selector -->
+        <div class="hud-pill engine-pill" id="hud-engine-pill" title="Cambiar núcleo de razonamiento">
+          <span class="pill-dot glow-amber"></span>
+          <span class="pill-label">NÚCLEO:</span>
+          <select id="select-active-engine" class="engine-select">
+            <option value="auto">◈ AUTO (Router)</option>
+            <option value="antigravity">⚡ ANTIGRAVITY</option>
+            <option value="gemini">🧠 GEMINI</option>
+            <option value="terminal">💻 TERMINAL</option>
+          </select>
+        </div>
+
+        <div class="hud-pill time-pill">
+          <span class="pill-value font-mono" id="hud-clock">00:00:00</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- CENTER HOLOGRAPHIC STAGE -->
+    <main class="hud-main">
+      
+      <!-- LEFT PANEL: PROJECT SELECTOR -->
+      <aside class="hud-panel panel-left" id="panel-projects">
+        <div class="panel-header">
+          <span class="panel-tag">SYS//01</span>
+          <h3>WORKSPACE EXPLORER</h3>
+          <span class="panel-count" id="project-count">0</span>
+        </div>
+        <div class="panel-body">
+          <div class="project-search-box">
+            <input type="text" id="project-search-input" placeholder="Filtrar proyectos...">
+          </div>
+          <div class="project-list" id="project-list-container">
+            <div class="loading-shimmer">Escaneando directorio de trabajo...</div>
+          </div>
+        </div>
         <div class="panel-footer">
           <button class="panel-action-btn" id="btn-rescan-projects">
             <span>↻</span> ACTUALIZAR PROYECTOS
@@ -66,7 +110,7 @@
           <div class="jarvis-speech-box" id="jarvis-speech-box">
             <div class="jarvis-speech-header" style="display:flex; justify-content:space-between; align-items:center;">
               <span class="ai-tag">JAGUAR OPERATOR</span>
-              <button id="btn-close-speech" style="background:transparent; border:none; color:#94a3b8; cursor:pointer; font-size:14px; padding:2px 6px; line-height:1;" title="Cerrar mensaje">✕</button>
+              <button id="btn-close-speech" style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); border-radius:4px; color:#cbd5e1; cursor:pointer; font-size:12px; padding:2px 8px; line-height:1.2;" title="Cerrar mensaje">✕</button>
             </div>
             <div class="jarvis-speech-content" id="jarvis-speech-text">
               "Buenas noches, Daniel. Malla sináptica y bóveda de Obsidian enlazadas. Monitoreando territorio, repositorios y puente de Antigravity. ¿Cuál es su orden táctica?"
