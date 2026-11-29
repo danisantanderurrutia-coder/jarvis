@@ -61,12 +61,12 @@ document.addEventListener('DOMContentLoaded', () => {
   // Voice Engine setup (v3 with Edge-TTS and Barge-In)
   const voiceEngine = new VoiceEngine({
     onSpeechResult: (text) => {
-      if (userSpeechText) userSpeechText.textContent = `"${text}"`;
+  if (userSpeechText) if (userSpeechText) userSpeechText.textContent = `"${text}"`;
       appendTerminal(`🎤 Daniel: "${text}"`);
       handleUserInstruction(text);
     },
     onSpeechInterim: (interim) => {
-      if (userSpeechText) userSpeechText.textContent = `"${interim}..."`;
+  if (userSpeechText) if (userSpeechText) userSpeechText.textContent = `"${interim}..."`;
     },
     onStateChange: (state) => {
       updateSystemState(state);
@@ -96,14 +96,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Dynamic greeting based on time of day
   const currentGreeting = VoiceEngine.getTimeGreeting();
-  if (jarvisSpeechText) jarvisSpeechText.textContent = `"${currentGreeting}. Tótem del Jaguar enlazado y vigilando su estación de trabajo. Proyectos territoriales y puente de Antigravity en línea. ¿Qué orden táctica ejecutamos hoy?"`;
+  if (jarvisSpeechText) if (jarvisSpeechText) jarvisSpeechText.textContent = `"${currentGreeting}. Tótem del Jaguar enlazado y vigilando su estación de trabajo. Proyectos territoriales y puente de Antigravity en línea. ¿Qué orden táctica ejecutamos hoy?"`;
 
   // -------------------------------------------------------------
   // SYSTEM CLOCK
   // -------------------------------------------------------------
   function updateClock() {
     const now = new Date();
-    if (clockEl) if (clockEl) clockEl.textContent = now.toTimeString().split(' ')[0];
+    if (clockEl) clockEl.textContent = now.toTimeString().split(" ")[0];
   }
   setInterval(updateClock, 1000);
   updateClock();
@@ -352,7 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
   async function handleUserInstruction(promptText) {
     if (!promptText || !promptText.trim()) return;
 
-    if (userSpeechText) userSpeechText.textContent = `"${promptText}"`;
+  if (userSpeechText) if (userSpeechText) userSpeechText.textContent = `"${promptText}"`;
     updateSystemState('THINKING');
     audioEngine.playWakeChime();
 
@@ -377,7 +377,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (aiEngineTag) aiEngineTag.textContent = engineLabel;
       }
 
-      if (jarvisSpeechText) jarvisSpeechText.textContent = `"${reply}"`;
+  if (jarvisSpeechText) if (jarvisSpeechText) jarvisSpeechText.textContent = `"${reply}"`;
       voiceEngine.speak(reply);
 
       if (data.project) {
@@ -386,7 +386,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (err) {
       updateSystemState('IDLE');
       const fallbackReply = `Instrucción registrada para ${activeProject ? activeProject.name : 'la estación de trabajo'}. Red sináptica y telemetría de territorio activas.`;
-      if (jarvisSpeechText) jarvisSpeechText.textContent = `"${fallbackReply}"`;
+  if (jarvisSpeechText) if (jarvisSpeechText) jarvisSpeechText.textContent = `"${fallbackReply}"`;
       voiceEngine.speak(fallbackReply);
       appendTerminal(`[OFFLINE/PAGES] ${promptText}`);
     }
