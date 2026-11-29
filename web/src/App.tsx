@@ -6,11 +6,30 @@ import { getJson } from './api'
 
 type Mode = 'command' | 'finance' | 'security'
 
+const parseHashMode = (): Mode => {
+  const hash = (location.hash.slice(1) || '').toLowerCase()
+  if (['finance', 'inversiones', 'investments', 'portfolio', 'quant'].includes(hash)) {
+    return 'finance'
+  }
+  if (['security', 'sentinel', 'seguridad'].includes(hash)) {
+    return 'security'
+  }
+  return 'command'
+}
+
 export function App() {
-  const [mode, setMode] = useState<Mode>((location.hash.slice(1) as Mode) || 'command')
+  const [mode, setMode] = useState<Mode>(parseHashMode())
   const [_status, setStatus] = useState<any>({})
   const [feed, setFeed] = useState<any>(null)
   const [_tracker, setTracker] = useState<any[] | null>(null)
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      setMode(parseHashMode())
+    }
+    window.addEventListener('hashchange', handleHashChange)
+    return () => window.removeEventListener('hashchange', handleHashChange)
+  }, [])
 
   const switchMode = (m: Mode) => {
     setMode(m)
