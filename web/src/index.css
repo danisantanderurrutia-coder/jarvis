@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --bg:#0a0d12; --panel:#10141b; --line:rgba(255,255,255,.07); --accent:#7fb0c1; --warn:#d9a441; }
+html,body,#root{height:100%}
+body{background:var(--bg);color:#d6dde4;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum"}
+::selection{background:#7fb0c155}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#ffffff1a;border-radius:9px}::-webkit-scrollbar-track{background:transparent}
+
+/* Superficies compartidas por todas las áreas */
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.hud-panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;position:relative}
+.hud-card-inner{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:10px}
+.hud-corner-tl,.hud-corner-tr,.hud-corner-bl,.hud-corner-br{display:none}
+.text-neon-cyan{color:var(--accent)}.text-neon-emerald{color:#5fcf9a}.text-neon-rose{color:#e5707e}
+.hud-scanline,.hud-grid-overlay{display:none}
+
+/* Normaliza el acabado "neón" de Finance sin tocar sus componentes */
+.finance-scope [class*="shadow-["],.finance-scope [class*="drop-shadow"]{box-shadow:none!important;filter:none!important;text-shadow:none!important}
+.finance-scope [class*="border-2"]{border-width:1px!important}
+.finance-scope [class*="from-cyan"],.finance-scope [class*="from-indigo"],.finance-scope [class*="via-blue"]{background-image:none!important;background-color:rgba(127,176,193,.14)!important}
+.finance-scope h1,.finance-scope h2,.finance-scope h3{letter-spacing:-.01em}
+.finance-scope .font-black{font-weight:600}
+.finance-scope .uppercase{letter-spacing:.06em}

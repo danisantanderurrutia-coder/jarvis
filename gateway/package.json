@@ -1,0 +1,8 @@
+{
+  "name": "jarvis-hub",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Jarvis Hub: centro de mando unificado (Operator + Finance + Security)",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^5.1.0" }
+}

@@ -1,0 +1,100 @@
+export type SegmentId = 'dry_powder' | 'small_caps' | 'delta_neutral' | 'prediction_markets';
+
+export interface PortfolioSegment {
+  id: SegmentId;
+  name: string;
+  shortName: string;
+  percentage: number;
+  allocatedAmount: number;
+  colorHex: string;
+  colorName: string;
+  badgeBg: string;
+  badgeText: string;
+  borderColor: string;
+  accentGlow: string;
+  targetAsset: string;
+  holdingHorizon: string;
+  recommendedAllocation: string;
+  investmentUniverse: string;
+  description: string;
+}
+
+export type ShiftType = 'AM' | 'PM';
+
+export type OpportunityStatus = 'PENDING' | 'EXECUTED' | 'DISCARDED';
+
+// live: dato en vivo del backend | reference: respaldo sin conexión
+// example: ejemplo pedagógico fijo | system: generada por la app (p. ej. preservar reserva)
+export type OpportunitySource = 'live' | 'reference' | 'example' | 'system';
+
+export interface TurnOpportunity {
+  id: string;
+  shift: ShiftType;
+  title: string;
+  ticker: string;
+  category: SegmentId;
+  riskRewardRatio: string;
+  entryPrice: number;
+  stopLoss: number;
+  targetPrice: number;
+  winProbPercent: number | null; // probabilidad implícita del mercado; null si no existe una real
+  capitalRequired: number; // e.g. $5 or $10
+  thesis: string;
+  catalystDate: string;
+  expectedGainOnWin: number;
+  expectedLossOnLoss: number;
+  pedagogicalLesson: string;
+  source: OpportunitySource;
+}
+
+export interface JournalEntry {
+  id: string;
+  timestamp: string;
+  shift: ShiftType;
+  ticker: string;
+  opportunityTitle: string;
+  action: 'EJECUTADA' | 'DESCARTADA';
+  deltaPnl: number;
+  resultingBalance: number;
+  lesson: string;
+  statusDetails?: string;
+}
+
+export interface PortfolioState {
+  cashBalance: number;
+  dryPowderReserve: number;
+  smallCapsAllocation: number;
+  deltaNeutralAllocation: number;
+  predictionAllocation: number;
+  activePositionsCount: number;
+  totalRealizedPnl: number;
+  passiveYieldAccrued: number;
+  history: JournalEntry[];
+}
+
+export interface SentinelLiveFeed {
+  generatedAt: string;
+  currentShift: ShiftType;
+  dataMode?: 'live' | 'partial' | 'reference'; // ausente en feeds antiguos
+  sources?: { funding: 'live' | 'reference'; polymarket: 'live' | 'reference' };
+  trafficLight: 'VERDE' | 'ROJO' | 'AMARILLO';
+  verdictTitle: string;
+  verdictSummary: string;
+  cryptoFunding: {
+    symbol: string;
+    fundingRate8hPct: number;
+    apyPct: number;
+    isAttractive: boolean;
+    isReference?: boolean;
+  }[];
+  polymarketEvents: {
+    id: string;
+    question: string;
+    volumeUsd: number;
+    probYesPct: number;
+    priceEntry: number;
+    riskReward: string;
+    isAttractive: boolean;
+    isReference?: boolean;
+  }[];
+}

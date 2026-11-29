@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JAGUAR // Sentinel Workspace Operator</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="font-architect theme-amber">
+  <!-- Dynamic 3D Neural Canvas (Background & Centerpiece) -->
+  <canvas id="neural-canvas"></canvas>
+
+  <!-- Holographic Scanline Overlay -->
+  <div class="hud-scanlines"></div>
+  <div class="hud-vignette"></div>
+
+  <!-- Startup Interaction Overlay to unlock Audio & Voice on modern browsers -->
+  <div class="startup-overlay" id="startup-overlay">
+    <div class="startup-modal">
+      <div class="jaguar-logo-large">
+        <img src="assets/branding/option_02.png" alt="JAGUAR Sentinel Operator" class="jaguar-brand-img-large">
+      </div>
+      <h2>JAGUAR SENTINEL INTERFACE</h2>
+      <p>Haga clic para inicializar la red neuronal y activar la síntesis de voz.</p>
+      <button class="btn-startup" id="btn-startup-activate">
+        <span>⚡ INICIALIZAR VIGILANCIA</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main HUD Grid Layout -->
+  <div class="hud-container">
+    
+    <!-- TOP BAR NAVIGATION -->
+    <header class="hud-header">
+      <div class="header-left">
+        <div class="jarvis-brand">
+          <div class="jaguar-logo-header">
+            <img src="favicon-32x32.png" alt="JAGUAR" class="jaguar-brand-img">
+          </div>
+          <div class="brand-text">
+            <h1 class="glitch-title" data-text="JAGUAR">JAGUAR</h1>
+            <span class="sub-label">SENTINEL OPERATOR // V3.8</span>
+          </div>
+        </div>
+
+        <div class="hud-pill project-pill" id="hud-project-pill">
+          <span class="pill-dot glow-cyan"></span>
+          <span class="pill-label">PROYECTO:</span>
+          <span class="pill-value" id="active-project-name">Jarvis</span>
+          <span class="pill-badge" id="active-project-branch">main</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <!-- Multi-Agent Engine Selector -->
+        <div class="hud-pill engine-pill" id="hud-engine-pill" title="Cambiar núcleo de razonamiento">
+          <span class="pill-dot glow-amber"></span>
+          <span class="pill-label">NÚCLEO:</span>
+          <select id="select-active-engine" class="engine-select">
+            <option value="auto">◈ AUTO (Router)</option>
+            <option value="antigravity">⚡ ANTIGRAVITY</option>
+            <option value="gemini">🧠 GEMINI</option>
+            <option value="terminal">💻 TERMINAL</option>
+          </select>
+        </div>
+
+        <div class="hud-pill time-pill">
+          <span class="pill-value font-mono" id="hud-clock">00:00:00</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- CENTER HOLOGRAPHIC STAGE -->
+    <main class="hud-main">
+      
+      <!-- LEFT PANEL: PROJECT SELECTOR -->
+      <aside class="hud-panel panel-left" id="panel-projects">
+        <div class="panel-header">
+          <span class="panel-tag">SYS//01</span>
+          <h3>WORKSPACE EXPLORER</h3>
+          <span class="panel-count" id="project-count">0</span>
+        </div>
+        <div class="panel-body">
+          <div class="project-search-box">
+            <input type="text" id="project-search-input" placeholder="Filtrar proyectos...">
+          </div>
+          <div class="project-list" id="project-list-container">
+            <div class="loading-shimmer">Escaneando directorio de trabajo...</div>
+          </div>
+        </div>
+        <div class="panel-footer">
+          <button class="panel-action-btn" id="btn-rescan-projects">
+            <span>↻</span> ACTUALIZAR PROYECTOS
+          </button>
+        </div>
+      </aside>
+
+      <!-- CENTER HUD: HOLOGRAPHIC FOCUS & VOICE FEEDBACK -->
+      <section class="hud-stage">
+        <!-- Upper Third Centered Status -->
+        <div class="hud-status-top">
+          <div class="jarvis-status-mode" id="jarvis-status-mode">EN ESPERA // LISTO PARA INSTRUCCIONES</div>
+        </div>
+
+        <!-- Bottom Dialog Container (Pushed entirely to the bottom above the control deck) -->
+        <div class="hud-dialog-bottom">
+          <!-- Live User Voice Input Ticker -->
+          <div class="user-voice-display" id="user-voice-display">
+            <span class="voice-prefix">DANIEL »</span>
+            <span class="voice-text" id="user-speech-text">Presione el sensor o la barra espaciadora para hablar...</span>
+          </div>
+
+          <!-- Jaguar Spoken Response Box -->
+          <div class="jarvis-speech-box" id="jarvis-speech-box">
+            <div class="jarvis-speech-header">
+              <span class="ai-tag">JAGUAR OPERATOR</span>
+              <span class="ai-engine-tag" id="ai-engine-tag">⚡ NEURAL TTS // ELVIRA</span>
+              <div class="speech-wave-bars" id="speech-wave-bars">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="jarvis-speech-content" id="jarvis-speech-text">
+              "Buenas noches, Daniel. Malla sináptica y bóveda de Obsidian enlazadas. Monitoreando territorio, repositorios y puente de Antigravity. ¿Cuál es su orden táctica?"
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL: ANTIGRAVITY & TERMINAL EXECUTION -->
+      <aside class="hud-panel panel-right" id="panel-terminal">
+        <div class="panel-header">
+          <span class="panel-tag">SYS//02</span>
+          <h3>ANTIGRAVITY & TERMINAL</h3>
+          <span class="panel-pulse"></span>
+        </div>
+        <div class="panel-body">
+          <!-- Antigravity Quick Actions -->
+          <div class="antigravity-actions">
+            <div class="section-label">ACCIONES TÁCTICAS</div>
+            <div class="tactical-btn-grid">
+              <button class="tactical-btn" data-action="git-status">
+                <span class="btn-icon">◈</span> Git Status
+              </button>
+              <button class="tactical-btn" data-action="diagnose">
+                <span class="btn-icon">⚙</span> Diagnosticar
+              </button>
+              <button class="tactical-btn" data-action="antigravity-audit">
+                <span class="btn-icon">⚡</span> Auditar en Antigravity
+              </button>
+              <button class="tactical-btn" data-action="run-tests">
+                <span class="btn-icon">▶</span> Ejecutar Pruebas
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Terminal Output Screen -->
+          <div class="terminal-widget">
+            <div class="terminal-header">
+              <span class="terminal-title">CONSOLE OUTPUT</span>
+              <button class="terminal-clear" id="btn-clear-terminal">CLEAR</button>
+            </div>
+            <pre class="terminal-body" id="terminal-output">JARVIS OS Terminal v3.8
+Connected to local Antigravity AgentAPI bridge.
+Ready for instructions.
+</pre>
+          </div>
+        </div>
+      </aside>
+
+    </main>
+
+    <!-- BOTTOM CONTROL DECK (VOICE & INPUT) -->
+    <footer class="hud-footer">
+      <!-- Quick Action Chips -->
+      <div class="quick-chips-bar">
+        <button class="chip" data-prompt="Cambiar al proyecto Caballero Jaguar">🐆 Ir a Caballero Jaguar</button>
+        <button class="chip" data-prompt="Cambiar al proyecto agritwin-app">🌱 Ir a Agritwin</button>
+        <button class="chip" data-prompt="Cambiar a wetland-digital-twin">🌊 Ir a Wetland Twin</button>
+        <button class="chip" data-prompt="¿Qué proyectos tengo activos?">📁 Proyectos activos</button>
+        <button class="chip" data-prompt="Diagnosticar el proyecto actual">🔍 Diagnóstico de territorio</button>
+        <button class="chip" data-prompt="Aconséjame sobre los siguientes pasos">💡 Consejo estratégico</button>
+      </div>
+
+      <!-- Core Interaction Bar -->
+      <div class="control-deck">
+        
+        <!-- Push to Talk / Central Reactor Button -->
+        <div class="reactor-container">
+          <button class="reactor-btn" id="btn-mic-toggle" title="Clic para hablar (o presione Espacio)">
+            <div class="reactor-ring ring-1"></div>
+            <div class="reactor-ring ring-2"></div>
+            <div class="reactor-ring ring-3"></div>
+            <div class="reactor-core">
+              <svg class="mic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="23"></line>
+                <line x1="8" y1="23" x2="16" y2="23"></line>
+              </svg>
+            </div>
+          </button>
+          
+          <div class="mic-status-block">
+            <span class="reactor-status-label" id="mic-status-label">PRESIONE PARA HABLAR</span>
+            <!-- Live Audio VU meter -->
+            <div class="mic-vu-track" title="Nivel de entrada de micrófono">
+              <div class="mic-vu-bar" id="mic-vu-bar"></div>
+            </div>
+            <span class="mic-diagnostic-text" id="mic-diagnostic-text">Micrófono listo</span>
+          </div>
+        </div>
+
+        <!-- Text Input Bar (Keyboard fallback) -->
+        <div class="text-input-wrapper">
+          <input type="text" id="chat-text-input" placeholder="O escriba una instrucción o comando para Jarvis..." autocomplete="off">
+          <button class="send-btn" id="btn-send-text">
+            <span>ENVIAR</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Mode Toggle (Voice Mode / Continuous Listening) -->
+        <div class="mode-toggles">
+          <label class="toggle-control" title="Escucha continua automática">
+            <input type="checkbox" id="toggle-continuous-voice">
+            <span class="toggle-slider"></span>
+            <span class="toggle-text">MODO MANOS LIBRES</span>
+          </label>
+        </div>
+
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/audio-engine.js"></script>
+  <script src="js/neural-canvas.js"></script>
+  <script src="js/voice-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

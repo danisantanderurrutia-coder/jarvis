@@ -1,0 +1,27 @@
+{
+  "hubPort": 4000,
+  "modules": {
+    "operator": {
+      "name": "Jarvis Operator",
+      "dir": "../modules/operator",
+      "port": 3000,
+      "health": "/api/status",
+      "start": "node server.js"
+    },
+    "finance": {
+      "name": "Jarvis Finance",
+      "dir": "../modules/finance",
+      "port": 0,
+      "health": "",
+      "start": "",
+      "feedOnly": true
+    },
+    "security": {
+      "name": "Jarvis Security",
+      "dir": "../modules/security",
+      "port": 8765,
+      "health": "/api/tracker",
+      "start": ".venv/bin/uvicorn sentinel.ui.server:app --port 8765"
+    }
+  }
+}

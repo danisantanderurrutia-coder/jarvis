@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-11-29T02:36:44.759770Z",
+  "currentShift": "PM",
+  "dataMode": "live",
+  "sources": {
+    "funding": "live",
+    "polymarket": "live"
+  },
+  "trafficLight": "ROJO",
+  "verdictTitle": "Semáforo ROJO — Preservación 100% en Pólvora Seca (PM)",
+  "verdictSummary": "Mercado sin anomalías cuantitativas suficientes. Mantener liquidez remunerada (+4.5% anual pasivo).",
+  "cryptoFunding": [
+    {
+      "symbol": "SOL/USDT",
+      "fundingRate8hPct": 0.006,
+      "apyPct": 6.62,
+      "isAttractive": false,
+      "isReference": false
+    },
+    {
+      "symbol": "BTC/USDT",
+      "fundingRate8hPct": 0.0052,
+      "apyPct": 5.68,
+      "isAttractive": false,
+      "isReference": false
+    },
+    {
+      "symbol": "ETH/USDT",
+      "fundingRate8hPct": 0.0075,
+      "apyPct": 8.27,
+      "isAttractive": false,
+      "isReference": false
+    }
+  ],
+  "polymarketEvents": []
+}
