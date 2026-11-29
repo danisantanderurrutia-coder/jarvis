@@ -1073,78 +1073,55 @@ html, body {
 }
 
 .startup-modal {
-  background: var(--bg-panel);
-  border: 1px solid var(--cyan-glow);
-  box-shadow: 0 0 50px rgba(0, 240, 255, 0.25);
-  border-radius: 20px;
-  padding: 40px;
+  background: rgba(13, 19, 33, 0.95);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.8), 0 0 24px rgba(245, 158, 11, 0.15);
+  border-radius: 12px;
+  padding: 36px 40px;
   text-align: center;
-  max-width: 480px;
+  max-width: 440px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
-}
-
-.arc-logo-large {
-  position: relative;
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  border: 2px solid var(--cyan-glow);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 30px var(--cyan-glow);
-}
-
-.arc-spinner-large {
-  position: absolute;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  border: 2px dashed var(--cyan-glow);
-  animation: spin 10s linear infinite;
-}
-
-.arc-large-symbol {
-  font-size: 32px;
-  color: #fff;
-  text-shadow: 0 0 15px var(--cyan-glow);
+  gap: 14px;
 }
 
 .startup-modal h2 {
   font-family: var(--font-hud);
-  font-size: 22px;
+  font-size: 17px;
+  font-weight: 700;
   letter-spacing: 3px;
   color: #fff;
-  text-shadow: 0 0 10px var(--cyan-glow);
+  text-shadow: none;
 }
 
 .startup-modal p {
-  color: var(--text-dim);
-  font-size: 14px;
+  color: #94a3b8;
+  font-size: 13px;
   line-height: 1.5;
 }
 
 .btn-startup {
-  background: radial-gradient(circle, #0284c7 0%, #030712 100%);
-  border: 1px solid var(--cyan-glow);
-  color: #fff;
-  font-family: var(--font-hud);
-  font-size: 13px;
-  letter-spacing: 2px;
-  padding: 12px 28px;
-  border-radius: 30px;
+  background: #f59e0b;
+  border: 1px solid #fbbf24;
+  color: #090d16;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  padding: 10px 24px;
+  border-radius: 6px;
   cursor: pointer;
-  box-shadow: 0 0 25px rgba(0, 240, 255, 0.4);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
   transition: all 0.2s ease;
 }
 
 .btn-startup:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 35px var(--cyan-glow);
+  transform: translateY(-1px);
+  background: #fbbf24;
+  box-shadow: 0 0 30px rgba(245, 158, 11, 0.5);
 }
+
 
 /* BUTTON PILL */
 .hud-btn-pill {

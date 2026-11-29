@@ -551,7 +551,7 @@ document.addEventListener('DOMContentLoaded', () => {
     loadProjects();
   });
 
-  btnToggleSound.addEventListener('click', () => {
+  if (btnToggleSound) btnToggleSound.addEventListener('click', () => {
     const enabled = audioEngine.toggleSound();
     soundIcon.textContent = enabled ? '🔊' : '🔇';
   });
