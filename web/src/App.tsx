@@ -38,7 +38,7 @@ export function App() {
         {/* BRAND & LOGO */}
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-lg overflow-hidden border border-amber-500/40 shadow-[0_0_12px_rgba(245,158,11,0.3)] bg-black/60 flex items-center justify-center">
-            <img src="/operator/assets/branding/option_02.png" alt="Jaguar" className="w-full h-full object-cover" />
+            <img src="./operator/assets/branding/option_02.png" alt="Jaguar" className="w-full h-full object-cover" />
           </div>
           <div>
             <div className="flex items-center gap-2">
@@ -119,7 +119,7 @@ export function App() {
         {/* MODO 1: CABINA DE MANDO COMPLETA ORIGINAL */}
         <div className={`w-full h-full relative ${mode === 'command' ? 'block' : 'hidden'}`}>
           <iframe
-            src="/operator/index.html"
+            src="./operator/index.html"
             title="Jaguar Operator"
             className="w-full h-full border-0 block"
             allow="microphone; camera; display-capture"
