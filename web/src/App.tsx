@@ -10,7 +10,7 @@ export function App() {
   const [mode, setMode] = useState<Mode>((location.hash.slice(1) as Mode) || 'command')
   const [_status, setStatus] = useState<any>({})
   const [feed, setFeed] = useState<any>(null)
-  const [tracker, setTracker] = useState<any[] | null>(null)
+  const [_tracker, setTracker] = useState<any[] | null>(null)
 
   const switchMode = (m: Mode) => {
     setMode(m)
@@ -43,15 +43,13 @@ export function App() {
           <div>
             <div className="flex items-center gap-2">
               <span className="font-bold text-sm tracking-widest text-white drop-shadow-[0_0_8px_rgba(245,158,11,0.4)]">
-                J.A.R.V.I.S.
+                Jaguar Operator
               </span>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-400 font-semibold">
-                OPERATOR // V3.8
+                v3.8
               </span>
             </div>
-            <div className="text-[10px] text-slate-400 font-mono hidden sm:block">
-              Centro de Mando Biocibernético · LiDAR & Red Neuronal
-            </div>
+
           </div>
         </div>
 
@@ -66,7 +64,7 @@ export function App() {
             }`}
           >
             <Terminal className="w-3.5 h-3.5" />
-            <span>◈ CABINA MANDO 3D</span>
+            <span>Mando</span>
           </button>
 
           <button
@@ -78,7 +76,7 @@ export function App() {
             }`}
           >
             <TrendingUp className="w-3.5 h-3.5" />
-            <span>INVERSIONES</span>
+            <span>Inversiones</span>
             {feed && (
               <span
                 className={`w-2 h-2 rounded-full ${
@@ -97,21 +95,12 @@ export function App() {
             }`}
           >
             <ShieldCheck className="w-3.5 h-3.5" />
-            <span>SENTINEL</span>
-            {tracker && <span className="text-[10px] text-emerald-400 font-mono">[{tracker.length}]</span>}
+            <span>Sentinel</span>
+
           </button>
         </nav>
 
-        {/* INDICADORES DEL SISTEMA */}
-        <div className="hidden lg:flex items-center gap-3 font-mono text-[11px]">
-          <div className="flex items-center gap-2 px-2.5 py-1 rounded bg-black/40 border border-white/5">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-slate-300">CORE ONLINE</span>
-          </div>
-          <div className="text-slate-500 text-[10px]">
-            {new Date().toLocaleTimeString()}
-          </div>
-        </div>
+
       </header>
 
       {/* CONTENIDO PRINCIPAL: LA CABINA COMPLETA DEL JAGUAR */}

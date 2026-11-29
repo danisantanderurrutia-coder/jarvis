@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let activeProject = null;
   let activeEngine = 'auto';
   let ws = null;
-  let systemInitialized = false;
+  let systemInitialized = true;
 
   // Initialize Canvas & Audio
   const neuralCanvas = new NeuralCanvas('neural-canvas');
@@ -555,6 +555,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const enabled = audioEngine.toggleSound();
     soundIcon.textContent = enabled ? '🔊' : '🔇';
   });
+
+  
+  const btnCloseSpeech = document.getElementById('btn-close-speech');
+  if (btnCloseSpeech && jarvisSpeechBox) {
+    btnCloseSpeech.addEventListener('click', (e) => {
+      e.stopPropagation();
+      jarvisSpeechBox.style.display = 'none';
+    });
+  }
 
   // Initialize WebSockets and Projects
   initWebSocket();
