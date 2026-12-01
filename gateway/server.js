@@ -5,7 +5,7 @@ const fs = require('fs');
 const cfg = require('./modules.config.json');
 
 const app = express();
-const DIST = path.join(__dirname, 'web', 'dist');
+const DIST = path.join(__dirname, '..', 'web', 'dist');
 // Feed de Inversiones leído directo del módulo 03 (no requiere su servidor Vite)
 app.get('/feed/finance', (_req, res) => {
   const f = path.join(__dirname, cfg.modules.finance.dir, 'data', 'sentinel_feed.json');
@@ -25,15 +25,28 @@ app.get('/hub/status', async (_req, res) => {
   res.json(out);
 });
 
-// Proxy de APIs (mismo origen para el shell)
+// Proxy de APIs (mismo origen para el shell) con reenvío de body y headers
 const proxies = { jarvis: 'operator', sentinel: 'security' };
 for (const [prefix, id] of Object.entries(proxies)) {
-  app.use(`/api/${prefix}`, async (req, res) => {
+  app.use(`/api/${prefix}`, express.raw({ type: '*/*' }), async (req, res) => {
     try {
       const target = `http://127.0.0.1:${cfg.modules[id].port}${req.url === '/' ? '' : req.url}`;
-      const r = await fetch(target, { method: req.method, signal: AbortSignal.timeout(5000) });
+      const options = {
+        method: req.method,
+        headers: {},
+        signal: AbortSignal.timeout(15000),
+      };
+      if (req.headers['content-type']) {
+        options.headers['content-type'] = req.headers['content-type'];
+      }
+      if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method) && req.body && req.body.length > 0) {
+        options.body = req.body;
+      }
+      const r = await fetch(target, options);
       res.status(r.status).type(r.headers.get('content-type') || 'application/json').send(await r.text());
-    } catch { res.status(502).json({ error: `${id} offline` }); }
+    } catch {
+      res.status(502).json({ error: `${id} offline` });
+    }
   });
 }
 

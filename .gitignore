@@ -19,3 +19,7 @@ __pycache__/
 .vscode/
 .idea/
 .env
+
+# Local security & web quality evaluations (private, never upload)
+local_reports/
+modules/security/local_reports/
