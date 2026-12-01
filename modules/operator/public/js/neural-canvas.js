@@ -36,6 +36,9 @@ class NeuralCanvas {
 
     // Layer 2: Real Obsidian Force-Directed Graph Data
     this.obsidianNotes = [];
+    this.allNotes = [];
+    this.activeLayer = 'maestro';
+    this.isLocalBackend = false;
     this.graphNodes = [];
     this.graphEdges = [];
     this.dataPackets = [];
@@ -65,6 +68,20 @@ class NeuralCanvas {
     this.buildTerrainLayer();
     this.buildJaguarNexus();
     await this.loadObsidianVault();
+
+    this.canvas.addEventListener('click', () => {
+      if (!this.mouse.hoveredNode) return;
+      const node = this.mouse.hoveredNode.node;
+      if (node.layer === 'finance' || node.layer === 'security') {
+        window.parent.postMessage({ type: 'OPEN_MODE', mode: node.layer }, '*');
+        return;
+      }
+      if (!this.isLocalBackend) {
+        this.showToast(`🔒 "${node.title}" — Nota privada (${node.category}). Pasa a tu versión local (localhost:4000) para abrirla.`);
+      } else {
+        this.showToast(`◈ ${node.title} (${node.category}): ${node.summary || 'Nota local disponible en tu vault.'}`);
+      }
+    });
 
     this.animate();
   }
@@ -117,29 +134,73 @@ class NeuralCanvas {
   // --------------------------------------------------------------------------
   // LAYER 2: EXPANDED OBSIDIAN FORCE-DIRECTED KNOWLEDGE GRAPH
   // --------------------------------------------------------------------------
+  showToast(msg) {
+    const el = document.getElementById('graph-toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('visible');
+    clearTimeout(this._toastTimer);
+    this._toastTimer = setTimeout(() => el.classList.remove('visible'), 4500);
+  }
+
+  setLayer(layer) {
+    this.activeLayer = layer || 'maestro';
+    this.buildForceGraph();
+  }
+
   async loadObsidianVault() {
+    this.allNotes = [];
+    this.isLocalBackend = false;
+
     try {
       const res = await fetch('/api/obsidian');
       if (res.ok) {
         const data = await res.json();
-        this.obsidianNotes = data.notes || [];
+        if (data.notes && data.notes.length > 0) {
+          this.allNotes = data.notes;
+          this.isLocalBackend = true;
+        }
       }
-    } catch (e) {
-      this.obsidianNotes = [];
+    } catch (e) {}
+
+    if (this.allNotes.length === 0) {
+      try {
+        const res2 = await fetch('./data/obsidian-graph.json');
+        if (res2.ok) {
+          const data2 = await res2.json();
+          if (data2.notes && data2.notes.length > 0) {
+            this.allNotes = data2.notes;
+          }
+        }
+      } catch (e) {}
     }
 
-    if (this.obsidianNotes.length === 0) {
-      this.obsidianNotes = [
-        { title: 'AGROTECH', category: 'Agro Tech', degree: 146, links: ['Agritwin', 'Permacultura', 'Predio Meniels'] },
-        { title: 'Agritwin', category: 'Arquitectura', degree: 89, links: ['KioT Hardware', 'RewildMapper', 'STACK_TECNOLOGICO_ARQUITECTURA_AGRITWIN'] },
-        { title: 'Permacultura', category: 'Metodología', degree: 37, links: ['Lab Agroecológico', 'Economía de los Hombros'] },
-        { title: 'KioT Hardware', category: 'Hardware', degree: 34, links: ['Sensores y Hardware KioT', 'Agritwin'] },
-        { title: 'RewildMapper', category: 'GIS', degree: 28, links: ['Agritwin', 'Wetland Digital Twin'] },
-        { title: 'Pasaporte verde', category: 'Gobernanza', degree: 27, links: ['AGROTECH', 'Predio Meniels'] },
-        { title: 'FAO-56 Penman-Monteith', category: 'Metodología', degree: 18, links: ['Agritwin'] }
+    if (this.allNotes.length === 0) {
+      this.allNotes = [
+        { title: 'AGROTECH', category: 'Agro Tech', layer: 'agrotech', degree: 146, links: ['Agritwin', 'Permacultura'] },
+        { title: 'Agritwin', category: 'Arquitectura', layer: 'agrotech', degree: 89, links: ['KioT Hardware', 'RewildMapper'] }
       ];
     }
 
+    // Constelación Inversiones (Color propio: Cian / Azul Acero #38bdf8)
+    const financeNodes = [
+      { title: 'INVERSIONES QUANT', category: 'Estrategia Financiera', layer: 'finance', degree: 55, isAreaHub: true, links: ['Semáforo Asimétrico', 'Criterio de Kelly', 'Simulador Monte Carlo', 'Curva de Capital'] },
+      { title: 'Semáforo Asimétrico', category: 'Inversiones', layer: 'finance', degree: 22, links: ['INVERSIONES QUANT', 'Curva de Capital'] },
+      { title: 'Criterio de Kelly', category: 'Inversiones', layer: 'finance', degree: 26, links: ['INVERSIONES QUANT', 'Simulador Monte Carlo'] },
+      { title: 'Simulador Monte Carlo', category: 'Inversiones', layer: 'finance', degree: 20, links: ['INVERSIONES QUANT', 'Criterio de Kelly'] },
+      { title: 'Curva de Capital', category: 'Inversiones', layer: 'finance', degree: 18, links: ['INVERSIONES QUANT', 'Semáforo Asimétrico'] }
+    ];
+
+    // Constelación Sentinel (Color propio: Esmeralda #10b981)
+    const securityNodes = [
+      { title: 'SENTINEL DEVSECOPS', category: 'Seguridad Digital', layer: 'security', degree: 55, isAreaHub: true, links: ['Huella Digital', 'Auditoría OWASP', 'Escáner de Secretos', 'Monitor RGPD'] },
+      { title: 'Huella Digital', category: 'Sentinel', layer: 'security', degree: 24, links: ['SENTINEL DEVSECOPS', 'Monitor RGPD'] },
+      { title: 'Auditoría OWASP', category: 'Sentinel', layer: 'security', degree: 22, links: ['SENTINEL DEVSECOPS', 'Escáner de Secretos'] },
+      { title: 'Escáner de Secretos', category: 'Sentinel', layer: 'security', degree: 20, links: ['SENTINEL DEVSECOPS', 'Auditoría OWASP'] },
+      { title: 'Monitor RGPD', category: 'Sentinel', layer: 'security', degree: 16, links: ['SENTINEL DEVSECOPS', 'Huella Digital'] }
+    ];
+
+    this.allNotes = [...this.allNotes, ...financeNodes, ...securityNodes];
     this.buildForceGraph();
   }
 
@@ -148,31 +209,42 @@ class NeuralCanvas {
     this.graphEdges = [];
     this.dataPackets = [];
 
+    this.obsidianNotes = this.activeLayer === 'maestro'
+      ? this.allNotes
+      : this.allNotes.filter(n => (n.layer || 'agrotech') === this.activeLayer);
+
     const noteIndexMap = {};
 
     // 1. Create nodes with degree-based mass & radius across a broad volume
     this.obsidianNotes.forEach((n, idx) => {
       const deg = n.degree || 1;
-      // Scaled up radius so hubs stand out boldly
-      const radius = Math.max(3.5, Math.min(14, 2.8 + Math.sqrt(deg) * 0.85));
-      const isHub = deg > 24;
+      const layer = n.layer || 'agrotech';
+      const radius = Math.max(3.2, Math.min(13, 2.6 + Math.sqrt(deg) * 0.8));
+      const isHub = deg > 24 || n.isAreaHub;
 
-      // Wide orbital dispersal covering almost the entire central block
-      const angle = (idx / this.obsidianNotes.length) * Math.PI * 2 + Math.random() * 0.35;
-      const dist = 160 + Math.random() * 320;
+      let angle = (idx / Math.max(1, this.obsidianNotes.length)) * Math.PI * 2 + Math.random() * 0.25;
+      let dist = 170 + Math.random() * 290;
+
+      // Posicionar Inversiones a la derecha y Sentinel a la izquierda en modo Maestro
+      if (this.activeLayer === 'maestro') {
+        if (layer === 'finance') { angle = (Math.random() - 0.5) * 0.9; dist = 290 + Math.random() * 90; }
+        else if (layer === 'security') { angle = Math.PI + (Math.random() - 0.5) * 0.9; dist = 290 + Math.random() * 90; }
+      }
 
       const node = {
         idx,
         id: n.title,
         title: n.title,
         category: n.category,
+        layer,
+        isAreaHub: !!n.isAreaHub,
         degree: deg,
         links: n.links || [],
         summary: n.summary || '',
         radius,
         isHub,
         x: Math.cos(angle) * dist,
-        y: 25 + (Math.random() - 0.5) * 220,
+        y: 25 + (Math.random() - 0.5) * 200,
         z: Math.sin(angle) * dist,
         vx: 0, vy: 0, vz: 0
       };
@@ -186,7 +258,7 @@ class NeuralCanvas {
       node.links.forEach((targetTitle) => {
         const targetIdx = noteIndexMap[targetTitle];
         if (targetIdx !== undefined && targetIdx !== node.idx) {
-          const exists = this.graphEdges.some(e => 
+          const exists = this.graphEdges.some(e =>
             (e.source === node.idx && e.target === targetIdx) ||
             (e.source === targetIdx && e.target === node.idx)
           );
@@ -194,7 +266,8 @@ class NeuralCanvas {
             this.graphEdges.push({
               source: node.idx,
               target: targetIdx,
-              length: 110 + Math.random() * 90 // Expanded edge lengths
+              layer: node.layer,
+              length: 110 + Math.random() * 90
             });
           }
         }
@@ -456,9 +529,11 @@ class NeuralCanvas {
       if (!p1.visible || !p2.visible) return;
 
       const isHubLink = p1.node.isHub || p2.node.isHub;
-      ctx.strokeStyle = isHubLink 
-        ? 'rgba(245, 158, 11, 0.26)' 
-        : 'rgba(255, 255, 255, 0.08)';
+      const lyr = p1.node.layer;
+      if (lyr === 'finance') ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+      else if (lyr === 'security') ctx.strokeStyle = 'rgba(16, 185, 129, 0.35)';
+      else if (lyr === 'conocimiento') ctx.strokeStyle = isHubLink ? 'rgba(167, 139, 250, 0.32)' : 'rgba(167, 139, 250, 0.14)';
+      else ctx.strokeStyle = isHubLink ? 'rgba(245, 158, 11, 0.26)' : 'rgba(255, 255, 255, 0.09)';
       ctx.lineWidth = isHubLink ? 1.0 : 0.6;
 
       ctx.beginPath();
@@ -498,27 +573,25 @@ class NeuralCanvas {
 
       const r = node.radius * scale;
 
+      const lyrColor = node.layer === 'finance' ? '#38bdf8' : node.layer === 'security' ? '#10b981' : node.layer === 'conocimiento' ? '#a78bfa' : '#f59e0b';
       if (node.isHub) {
-        // Major Hubs (e.g. AGROTECH, Agritwin)
-        ctx.fillStyle = '#f59e0b';
+        ctx.fillStyle = lyrColor;
         ctx.beginPath();
         ctx.arc(x, y, r, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.strokeStyle = 'rgba(245, 158, 11, 0.4)';
+        ctx.strokeStyle = lyrColor + '66';
         ctx.lineWidth = 1.2;
         ctx.beginPath();
         ctx.arc(x, y, r * 1.7, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Hub Title
         ctx.font = '600 11px Space Grotesk, sans-serif';
         ctx.fillStyle = '#f8fafc';
         ctx.textAlign = 'center';
         ctx.fillText(node.title, x, y + r + 13);
       } else {
-        // Satellite Notes
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+        ctx.fillStyle = node.layer === 'agrotech' ? 'rgba(255, 255, 255, 0.75)' : lyrColor + 'cc';
         ctx.beginPath();
         ctx.arc(x, y, r, 0, Math.PI * 2);
         ctx.fill();
@@ -531,7 +604,8 @@ class NeuralCanvas {
       ctx.save();
       ctx.font = '500 12px Space Grotesk, sans-serif';
       const title = `◈ ${node.title}`;
-      const meta = `[OBSIDIAN // ${node.category}]  •  ${node.degree} ENLACES`;
+      const hint = (node.layer === 'finance' || node.layer === 'security') ? 'CLIC PARA ABRIR' : (!this.isLocalBackend ? 'SOLO LOCAL' : `${node.degree} ENLACES`);
+      const meta = `[${(node.layer || 'OBSIDIAN').toUpperCase()} // ${node.category}]  •  ${hint}`;
       const w = Math.max(ctx.measureText(title).width, ctx.measureText(meta).width) + 26;
 
       ctx.fillStyle = 'rgba(11, 16, 27, 0.95)';

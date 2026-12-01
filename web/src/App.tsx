@@ -46,8 +46,10 @@ export function App() {
       if (tr) setTracker(tr)
     }
     load()
+    const onMsg = (e: MessageEvent) => { if (e.data?.type === 'OPEN_MODE' && (e.data.mode === 'finance' || e.data.mode === 'security')) switchMode(e.data.mode) }
+    window.addEventListener('message', onMsg)
     const i = setInterval(load, 25000)
-    return () => clearInterval(i)
+    return () => { clearInterval(i); window.removeEventListener('message', onMsg) }
   }, [])
 
   return (

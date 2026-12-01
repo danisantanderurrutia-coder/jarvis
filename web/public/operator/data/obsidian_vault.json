@@ -1,0 +1,687 @@
+{
+  "count": 49,
+  "vault": "Agro Tech",
+  "notes": [
+    {
+      "title": "00_INDICE_MAESTRO_OPERATIVO",
+      "category": "Agro Tech",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/00_INDICE_MAESTRO_OPERATIVO.md",
+      "links": [
+        "00_INDICE_MAESTRO_OPERATIVO",
+        "Sensores y Hardware KioT",
+        "KioT Hardware",
+        "05_GOBERNANZA_Y_EQUIPO/Ficha_Asesores_Tecnicos_OffGrid_Luis_Rudiger",
+        "Plan Comercial y Go-To-Market SpA",
+        "AgroTwin Regional Parral y Retiro",
+        "ESTRATEGIA_OPERATIVA_RESOLUCION_PREGUNTAS_CLAVE",
+        "Agritwin",
+        "ARQUITECTURA_VISUAL_MOTOR_3D_PBR",
+        "Simulador de Transici??n Permacultural",
+        "ARQUITECTURA_INGESTA_DATOS_AGRITWIN",
+        "FAO-56 Penman-Monteith",
+        "STACK_TECNOLOGICO_ARQUITECTURA_AGRITWIN",
+        "DINAMICA_CLIMATICA_ESCENARIOS_CUENCA",
+        "01_Marco_Teorico_Metodologia/MATRIZ_RELACIONES_GLOBALES_ARQUITECTURA_8_AB",
+        "02_Arquitectura_Software_Hardware/Malla AMR Hexgrid y Escalas N1-N4",
+        "02_Arquitectura_Software_Hardware/CutSheetRX Balance de Tierras y Zanjas Keyline",
+        "02_Arquitectura_Software_Hardware/Calicata Digital 1D Campbell Richards"
+      ],
+      "degree": 18
+    },
+    {
+      "title": "AGRITWIN_VISION_Y_DRONES_AUTONOMOS",
+      "category": "02_Arquitectura_Software_Hardware",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/02_Arquitectura_Software_Hardware/AGRITWIN_VISION_Y_DRONES_AUTONOMOS.md",
+      "links": [
+        "AGRITWIN_VISION_Y_DRONES_AUTONOMOS",
+        "Agritwin",
+        "AGROTECH",
+        "STACK_TECNOLOGICO_ARQUITECTURA_AGRITWIN",
+        "Sensores y Hardware KioT",
+        "DINAMICA_CLIMATICA_ESCENARIOS_CUENCA"
+      ],
+      "degree": 6
+    },
+    {
+      "title": "Calicata Digital 1D Campbell Richards",
+      "category": "02_Arquitectura_Software_Hardware",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/02_Arquitectura_Software_Hardware/Calicata Digital 1D Campbell Richards.md",
+      "links": [
+        "01_Marco_Teorico_Metodologia/MATRIZ_RELACIONES_GLOBALES_ARQUITECTURA_8_AB",
+        "Malla AMR Hexgrid y Escalas N1-N4",
+        "CutSheetRX Balance de Tierras y Zanjas Keyline",
+        "Sensores y Hardware KioT",
+        "FAO-56 Penman-Monteith"
+      ],
+      "degree": 5
+    },
+    {
+      "title": "Malla AMR Hexgrid y Escalas N1-N4",
+      "category": "02_Arquitectura_Software_Hardware",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/02_Arquitectura_Software_Hardware/Malla AMR Hexgrid y Escalas N1-N4.md",
+      "links": [
+        "01_Marco_Teorico_Metodologia/MATRIZ_RELACIONES_GLOBALES_ARQUITECTURA_8_AB",
+        "CutSheetRX Balance de Tierras y Zanjas Keyline",
+        "Calicata Digital 1D Campbell Richards",
+        "ARQUITECTURA_INGESTA_DATOS_AGRITWIN"
+      ],
+      "degree": 4
+    },
+    {
+      "title": "Agritwin",
+      "category": "02_Arquitectura_Software_Hardware",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/02_Arquitectura_Software_Hardware/Agritwin.md",
+      "links": [
+        "Agritwin",
+        "AGROTECH",
+        "datos satelitales",
+        "datos clim\u00e1ticos",
+        "datos meteorol\u00f3gicos",
+        "geolog\u00eda",
+        "data del suelo",
+        "data in situ",
+        "sensores",
+        "KioT Hardware",
+        "consola de monitoreo",
+        "ARQUITECTURA_VISUAL_MOTOR_3D_PBR",
+        "FAO-56 Penman-Monteith",
+        "AGRITWIN_VISION_Y_DRONES_AUTONOMOS",
+        "riesgo clim\u00e1tico",
+        "Permacultura",
+        "agroecolog\u00eda",
+        "AgroTech",
+        "AgriTwin",
+        "Econom\u00eda de los Hombros",
+        "Predio Meniels",
+        "Fundo El Boldo",
+        "STACK_TECNOLOGICO_ARQUITECTURA_AGRITWIN",
+        "RewildMapper",
+        "Pasaporte verde"
+      ],
+      "degree": 25
+    },
+    {
+      "title": "KioT Hardware",
+      "category": "02_Arquitectura_Software_Hardware",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/02_Arquitectura_Software_Hardware/KioT Hardware.md",
+      "links": [
+        "KioT Hardware",
+        "AGROTECH",
+        "Agritwin",
+        "Pasaporte verde",
+        "Predio Meniels"
+      ],
+      "degree": 5
+    },
+    {
+      "title": "CutSheetRX Balance de Tierras y Zanjas Keyline",
+      "category": "02_Arquitectura_Software_Hardware",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/02_Arquitectura_Software_Hardware/CutSheetRX Balance de Tierras y Zanjas Keyline.md",
+      "links": [
+        "01_Marco_Teorico_Metodologia/MATRIZ_RELACIONES_GLOBALES_ARQUITECTURA_8_AB",
+        "Malla AMR Hexgrid y Escalas N1-N4",
+        "Calicata Digital 1D Campbell Richards",
+        "Econom??a de los Hombros",
+        "Permacultura"
+      ],
+      "degree": 5
+    },
+    {
+      "title": "PANEL_MADUREZ_GEMELO_DIGITAL_REGISTRY",
+      "category": "02_Arquitectura_Software_Hardware",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/02_Arquitectura_Software_Hardware/PANEL_MADUREZ_GEMELO_DIGITAL_REGISTRY.md",
+      "links": [],
+      "degree": 0
+    },
+    {
+      "title": "ARQUITECTURA_VISUAL_MOTOR_3D_PBR",
+      "category": "02_Arquitectura_Software_Hardware",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/02_Arquitectura_Software_Hardware/ARQUITECTURA_VISUAL_MOTOR_3D_PBR.md",
+      "links": [
+        "Arquitectura Visual del Motor 3D y Pipeline PBR de AgriTwin",
+        "Agritwin",
+        "Predio Meniels",
+        "STACK_TECNOLOGICO_ARQUITECTURA_AGRITWIN",
+        "METODOLOGIA_HIDROLOGICA_INCENDIOS_DEM",
+        "DINAMICA_CLIMATICA_ESCENARIOS_CUENCA",
+        "KioT Hardware",
+        "Permacultura"
+      ],
+      "degree": 8
+    },
+    {
+      "title": "ARQUITECTURA_INGESTA_DATOS_AGRITWIN",
+      "category": "02_Arquitectura_Software_Hardware",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/02_Arquitectura_Software_Hardware/ARQUITECTURA_INGESTA_DATOS_AGRITWIN.md",
+      "links": [
+        "ARQUITECTURA_INGESTA_DATOS_AGRITWIN"
+      ],
+      "degree": 1
+    },
+    {
+      "title": "AgroTwin Regional Parral y Retiro",
+      "category": "02_Arquitectura_Software_Hardware",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/02_Arquitectura_Software_Hardware/AgroTwin Regional Parral y Retiro.md",
+      "links": [
+        "AgroTwin Regional Parral y Retiro",
+        "Agritwin",
+        "Predio Meniels",
+        "KioT Hardware",
+        "AGROTECH",
+        "Simulador de Transici\u00f3n Permacultural",
+        "RewildMapper",
+        "Econom\u00eda de los Hombros"
+      ],
+      "degree": 8
+    },
+    {
+      "title": "STACK_TECNOLOGICO_ARQUITECTURA_AGRITWIN",
+      "category": "02_Arquitectura_Software_Hardware",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/02_Arquitectura_Software_Hardware/STACK_TECNOLOGICO_ARQUITECTURA_AGRITWIN.md",
+      "links": [
+        "STACK_TECNOLOGICO_ARQUITECTURA_AGRITWIN",
+        "Agritwin",
+        "AGROTECH",
+        "ARQUITECTURA_VISUAL_MOTOR_3D_PBR",
+        "Sensores y Hardware KioT",
+        "Principio \u00c1rbol",
+        "FAO-56 Penman-Monteith",
+        "Doctrina T\u00e1ctica C2",
+        "Permacultura"
+      ],
+      "degree": 9
+    },
+    {
+      "title": "RewildMapper",
+      "category": "02_Arquitectura_Software_Hardware",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/02_Arquitectura_Software_Hardware/RewildMapper.md",
+      "links": [
+        "RewildMapper",
+        "Rewild Suite",
+        "AGROTECH",
+        "BioToken Rewild",
+        "Agritwin",
+        "Pasaporte verde",
+        "Reserva Quebrada Los Boldos"
+      ],
+      "degree": 7
+    },
+    {
+      "title": "Sensores y Hardware KioT",
+      "category": "02_Arquitectura_Software_Hardware",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/02_Arquitectura_Software_Hardware/Sensores y Hardware KioT.md",
+      "links": [
+        "KioT Hardware",
+        "Agritwin",
+        "AGROTECH",
+        "Sens\u00f3rica de Suelo y Ra\u00edz",
+        "Sens\u00f3rica de Clima y Canopia",
+        "Sens\u00f3rica H\u00eddrica y Flujo",
+        "Sens\u00f3rica de Fauna y Bio-Visi\u00f3n",
+        "Actuadores y Control",
+        "Energ\u00eda y Comunicaciones",
+        "Kits Chef AgTech",
+        "Predio Meniels",
+        "Fundo El Boldo",
+        "Pasaporte verde"
+      ],
+      "degree": 13
+    },
+    {
+      "title": "FAO-56 Penman-Monteith",
+      "category": "01_Marco_Teorico_Metodologia",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/01_Marco_Teorico_Metodologia/FAO-56 Penman-Monteith.md",
+      "links": [
+        "Sensores y Hardware KioT",
+        "AgroTwin Regional Parral y Retiro",
+        "Predio Meniels"
+      ],
+      "degree": 3
+    },
+    {
+      "title": "MATRIZ_RELACIONES_GLOBALES_ARQUITECTURA_8_AB",
+      "category": "01_Marco_Teorico_Metodologia",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/01_Marco_Teorico_Metodologia/MATRIZ_RELACIONES_GLOBALES_ARQUITECTURA_8_AB.md",
+      "links": [
+        "02_Arquitectura_Software_Hardware/Malla AMR Hexgrid y Escalas N1-N4",
+        "02_Arquitectura_Software_Hardware/CutSheetRX Balance de Tierras y Zanjas Keyline",
+        "02_Arquitectura_Software_Hardware/Calicata Digital 1D Campbell Richards",
+        "01_Marco_Teorico_Metodologia/METODOLOGIA_HIDROLOGICA_INCENDIOS_DEM",
+        "01_Marco_Teorico_Metodologia/DINAMICA_CLIMATICA_ESCENARIOS_CUENCA",
+        "Nombre_De_Nota",
+        "Carpeta/Nombre_De_Nota"
+      ],
+      "degree": 7
+    },
+    {
+      "title": "ENFOQUE_TACTICO_C2_RIESGO_CUENCA",
+      "category": "01_Marco_Teorico_Metodologia",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/01_Marco_Teorico_Metodologia/ENFOQUE_TACTICO_C2_RIESGO_CUENCA.md",
+      "links": [],
+      "degree": 0
+    },
+    {
+      "title": "METODOLOGIA_HIDROLOGICA_INCENDIOS_DEM",
+      "category": "01_Marco_Teorico_Metodologia",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/01_Marco_Teorico_Metodologia/METODOLOGIA_HIDROLOGICA_INCENDIOS_DEM.md",
+      "links": [],
+      "degree": 0
+    },
+    {
+      "title": "DINAMICA_CLIMATICA_ESCENARIOS_CUENCA",
+      "category": "01_Marco_Teorico_Metodologia",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/01_Marco_Teorico_Metodologia/DINAMICA_CLIMATICA_ESCENARIOS_CUENCA.md",
+      "links": [],
+      "degree": 0
+    },
+    {
+      "title": "Permacultura",
+      "category": "01_Marco_Teorico_Metodologia",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/01_Marco_Teorico_Metodologia/Permacultura.md",
+      "links": [
+        "Permacultura",
+        "AGROTECH",
+        "agroecolog\u00eda",
+        "Predio Meniels",
+        "BioToken Rewild",
+        "KioT Hardware",
+        "Agritwin",
+        "RewildMapper",
+        "Rewild Suite",
+        "Econom\u00eda de los Hombros"
+      ],
+      "degree": 10
+    },
+    {
+      "title": "Lab Agroecol\u00f3gico",
+      "category": "01_Marco_Teorico_Metodologia",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/01_Marco_Teorico_Metodologia/Lab Agroecol\u00f3gico.md",
+      "links": [
+        "Agritwin",
+        "RewildMapper",
+        "Pasaporte verde"
+      ],
+      "degree": 3
+    },
+    {
+      "title": "Econom\u00eda de los Hombros",
+      "category": "01_Marco_Teorico_Metodologia",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/01_Marco_Teorico_Metodologia/Econom\u00eda de los Hombros.md",
+      "links": [
+        "Econom\u00eda de los Hombros",
+        "AGROTECH",
+        "Permacultura",
+        "Agritwin",
+        "KioT Hardware",
+        "RewildMapper",
+        "APRs",
+        "agroecolog\u00eda"
+      ],
+      "degree": 8
+    },
+    {
+      "title": "Simulador de Transici\u00f3n Permacultural",
+      "category": "01_Marco_Teorico_Metodologia",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/01_Marco_Teorico_Metodologia/Simulador de Transici\u00f3n Permacultural.md",
+      "links": [
+        "Predio Meniels",
+        "Agritwin",
+        "AgroTwin Regional Parral y Retiro",
+        "AGROTECH",
+        "Permacultura",
+        "KioT Hardware"
+      ],
+      "degree": 6
+    },
+    {
+      "title": "Dossier Inversi\u00f3n y Gobernanza SpA",
+      "category": "Plantillas Informes",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/Plantillas Informes/Dossier Inversi\u00f3n y Gobernanza SpA.md",
+      "links": [
+        "AGROTECH",
+        "Econom\u00eda de los Hombros",
+        "Agritwin",
+        "KioT Hardware",
+        "Predio Meniels",
+        "RewildMapper",
+        "Permacultura"
+      ],
+      "degree": 7
+    },
+    {
+      "title": "Auditor\u00eda Agron\u00f3mica Predial",
+      "category": "Plantillas Informes",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/Plantillas Informes/Auditor\u00eda Agron\u00f3mica Predial.md",
+      "links": [
+        "AGROTECH",
+        "Agritwin",
+        "Predio Meniels",
+        "KioT Hardware",
+        "Permacultura",
+        "RewildMapper"
+      ],
+      "degree": 6
+    },
+    {
+      "title": "Pasaporte Verde EUDR",
+      "category": "Plantillas Informes",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/Plantillas Informes/Pasaporte Verde EUDR.md",
+      "links": [
+        "AGROTECH",
+        "RewildMapper",
+        "Agritwin"
+      ],
+      "degree": 3
+    },
+    {
+      "title": "Carpeta T\u00e9cnica CNR Ley 18.450",
+      "category": "Plantillas Informes",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/Plantillas Informes/Carpeta T\u00e9cnica CNR Ley 18.450.md",
+      "links": [
+        "AGROTECH",
+        "KioT Hardware",
+        "Predio Meniels",
+        "Permacultura",
+        "Agritwin"
+      ],
+      "degree": 5
+    },
+    {
+      "title": "Consola de Agentes Prompts",
+      "category": "04_Recursos_Informes_Dossiers",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/04_Recursos_Informes_Dossiers/Consola de Agentes Prompts.md",
+      "links": [],
+      "degree": 0
+    },
+    {
+      "title": "Pitch Deck Unificado",
+      "category": "04_Recursos_Informes_Dossiers",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/04_Recursos_Informes_Dossiers/Pitch Deck Unificado.md",
+      "links": [],
+      "degree": 0
+    },
+    {
+      "title": "Plan Comercial y Go-To-Market SpA",
+      "category": "04_Recursos_Informes_Dossiers",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/04_Recursos_Informes_Dossiers/Plan Comercial y Go-To-Market SpA.md",
+      "links": [
+        "Plan Comercial y Go-To-Market SpA",
+        "AGROTECH",
+        "Agritwin",
+        "KioT Hardware",
+        "Pasaporte verde",
+        "RewildMapper",
+        "APRs",
+        "Predio Meniels",
+        "Fundo El Boldo",
+        "Estructura Corporativa y Gobernanza SpA Cooperativa",
+        "Econom\u00eda de los Hombros"
+      ],
+      "degree": 11
+    },
+    {
+      "title": "Automatizacion_Boletin_Semanal_AppScript",
+      "category": "04_Recursos_Informes_Dossiers",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/04_Recursos_Informes_Dossiers/Automatizacion_Boletin_Semanal_AppScript.md",
+      "links": [],
+      "degree": 0
+    },
+    {
+      "title": "Informe_Carpeta_T_cnica_CNR_Ley_18_450_20260926003604",
+      "category": "Informes Generados",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/04_Recursos_Informes_Dossiers/Informes Generados/Informe_Carpeta_T_cnica_CNR_Ley_18_450_20260926003604.md",
+      "links": [
+        "AGROTECH",
+        "KioT Hardware",
+        "Predio Meniels",
+        "Permacultura",
+        "Agritwin"
+      ],
+      "degree": 5
+    },
+    {
+      "title": "Informe_Pasaporte_Verde_EUDR_20260926003604",
+      "category": "Informes Generados",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/04_Recursos_Informes_Dossiers/Informes Generados/Informe_Pasaporte_Verde_EUDR_20260926003604.md",
+      "links": [
+        "AGROTECH",
+        "RewildMapper",
+        "Agritwin"
+      ],
+      "degree": 3
+    },
+    {
+      "title": "Informe_Auditor_a_Agron_mica_Predial_20260926003604",
+      "category": "Informes Generados",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/04_Recursos_Informes_Dossiers/Informes Generados/Informe_Auditor_a_Agron_mica_Predial_20260926003604.md",
+      "links": [
+        "AGROTECH",
+        "Agritwin",
+        "Predio Meniels",
+        "KioT Hardware",
+        "Permacultura",
+        "RewildMapper"
+      ],
+      "degree": 6
+    },
+    {
+      "title": "Informe_Dossier_Inversi_n_y_Gobernanza_SpA_20260926003604",
+      "category": "Informes Generados",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/04_Recursos_Informes_Dossiers/Informes Generados/Informe_Dossier_Inversi_n_y_Gobernanza_SpA_20260926003604.md",
+      "links": [
+        "AGROTECH",
+        "Econom\u00eda de los Hombros",
+        "Agritwin",
+        "KioT Hardware",
+        "Predio Meniels",
+        "RewildMapper",
+        "Permacultura"
+      ],
+      "degree": 7
+    },
+    {
+      "title": "Dossier Inversi\u00f3n y Gobernanza SpA",
+      "category": "Plantillas Informes",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/04_Recursos_Informes_Dossiers/Plantillas Informes/Dossier Inversi\u00f3n y Gobernanza SpA.md",
+      "links": [
+        "AGROTECH",
+        "Econom\u00eda de los Hombros",
+        "Agritwin",
+        "KioT Hardware",
+        "Predio Meniels",
+        "RewildMapper",
+        "Permacultura"
+      ],
+      "degree": 7
+    },
+    {
+      "title": "Auditor\u00eda Agron\u00f3mica Predial",
+      "category": "Plantillas Informes",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/04_Recursos_Informes_Dossiers/Plantillas Informes/Auditor\u00eda Agron\u00f3mica Predial.md",
+      "links": [
+        "AGROTECH",
+        "Agritwin",
+        "Predio Meniels",
+        "KioT Hardware",
+        "Permacultura",
+        "RewildMapper"
+      ],
+      "degree": 6
+    },
+    {
+      "title": "Pasaporte Verde EUDR",
+      "category": "Plantillas Informes",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/04_Recursos_Informes_Dossiers/Plantillas Informes/Pasaporte Verde EUDR.md",
+      "links": [
+        "AGROTECH",
+        "RewildMapper",
+        "Agritwin"
+      ],
+      "degree": 3
+    },
+    {
+      "title": "Carpeta T\u00e9cnica CNR Ley 18.450",
+      "category": "Plantillas Informes",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/04_Recursos_Informes_Dossiers/Plantillas Informes/Carpeta T\u00e9cnica CNR Ley 18.450.md",
+      "links": [
+        "AGROTECH",
+        "KioT Hardware",
+        "Predio Meniels",
+        "Permacultura",
+        "Agritwin"
+      ],
+      "degree": 5
+    },
+    {
+      "title": "Pasaporte verde",
+      "category": "03_Expediente_Meniel_Gobernanza",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/03_Expediente_Meniel_Gobernanza/Pasaporte verde.md",
+      "links": [
+        "Pasaporte verde",
+        "AGROTECH",
+        "KioT Hardware",
+        "Agritwin",
+        "RewildMapper",
+        "Fundo El Boldo"
+      ],
+      "degree": 6
+    },
+    {
+      "title": "infraestructura social",
+      "category": "03_Expediente_Meniel_Gobernanza",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/03_Expediente_Meniel_Gobernanza/infraestructura social.md",
+      "links": [],
+      "degree": 0
+    },
+    {
+      "title": "AGROTECH",
+      "category": "03_Expediente_Meniel_Gobernanza",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/03_Expediente_Meniel_Gobernanza/AGROTECH.md",
+      "links": [
+        "AGROTECH",
+        "integraci\u00f3n de sistemas",
+        "optimizaci\u00f3n de procesos",
+        "ingenier\u00eda",
+        "Permacultura",
+        "agroecolog\u00eda",
+        "ordenamiento territorial",
+        "consultor\u00eda",
+        "IoE",
+        "x Agritwin",
+        "DigitalTwin",
+        "x Rewild Mapper",
+        "Rewild Suite",
+        "x AgroAlerta",
+        "KioT Hardware",
+        "x Terra Radar",
+        "Pasaporte verde",
+        "X Living Lab",
+        "Juegos",
+        "Simulador de Transici\u00f3n Permacultural",
+        "AgroTwin Regional Parral y Retiro",
+        "Sensores y Hardware KioT",
+        "Suelo Vivo",
+        "datos satelitales",
+        "sensores",
+        "data in situ",
+        "Econom\u00eda de los Hombros",
+        "infraestructura social",
+        "AgroTech Chile Core",
+        "Agritwin",
+        "RewildMapper",
+        "FAO-56 Penman-Monteith",
+        "AGRITWIN_VISION_Y_DRONES_AUTONOMOS",
+        "BioToken Rewild",
+        "juegos",
+        "APRs",
+        "Estructura Corporativa y Gobernanza SpA Cooperativa",
+        "Predio Meniels",
+        "Fundo El Boldo",
+        "Reserva Quebrada Los Boldos",
+        "Plan Comercial y Go-To-Market SpA",
+        "Lab Agroecol\u00f3gico",
+        "datos clim\u00e1ticos",
+        "datos meteorol\u00f3gicos",
+        "ecol\u00f3gica",
+        "desarrollo sostenido",
+        "predios agr\u00edcolas"
+      ],
+      "degree": 47
+    },
+    {
+      "title": "Predio Meniels",
+      "category": "03_Expediente_Meniel_Gobernanza",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/03_Expediente_Meniel_Gobernanza/Predio Meniels.md",
+      "links": [
+        "Predio Meniels",
+        "Permacultura",
+        "Agritwin",
+        "AGROTECH",
+        "KioT Hardware",
+        "Econom\u00eda de los Hombros"
+      ],
+      "degree": 6
+    },
+    {
+      "title": "optimizaci\u00f3n de procesos",
+      "category": "03_Expediente_Meniel_Gobernanza",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/03_Expediente_Meniel_Gobernanza/optimizaci\u00f3n de procesos.md",
+      "links": [
+        "Simulador de Transici\u00f3n Permacultural",
+        "Sensores y Hardware KioT",
+        "Plan Comercial y Go-To-Market SpA"
+      ],
+      "degree": 3
+    },
+    {
+      "title": "GOBERNANZA_LEGAL_MOU_COMPENSACION",
+      "category": "03_Expediente_Meniel_Gobernanza",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/03_Expediente_Meniel_Gobernanza/GOBERNANZA_LEGAL_MOU_COMPENSACION.md",
+      "links": [
+        "GOBERNANZA_LEGAL_MOU_COMPENSACION"
+      ],
+      "degree": 1
+    },
+    {
+      "title": "ESTRATEGIA_OPERATIVA_RESOLUCION_PREGUNTAS_CLAVE",
+      "category": "03_Expediente_Meniel_Gobernanza",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/03_Expediente_Meniel_Gobernanza/ESTRATEGIA_OPERATIVA_RESOLUCION_PREGUNTAS_CLAVE.md",
+      "links": [
+        "ESTRATEGIA_OPERATIVA_RESOLUCION_PREGUNTAS_CLAVE"
+      ],
+      "degree": 1
+    },
+    {
+      "title": "Estructura Corporativa y Gobernanza SpA Cooperativa",
+      "category": "03_Expediente_Meniel_Gobernanza",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/03_Expediente_Meniel_Gobernanza/Estructura Corporativa y Gobernanza SpA Cooperativa.md",
+      "links": [
+        "AGROTECH",
+        "Pasaporte verde",
+        "Agritwin",
+        "APRs",
+        "DigitalTwin",
+        "FAO-56 Penman-Monteith"
+      ],
+      "degree": 6
+    },
+    {
+      "title": "Acuerdos_Equipo_Gobernanza",
+      "category": "05_GOBERNANZA_Y_EQUIPO",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/03_Expediente_Meniel_Gobernanza/05_GOBERNANZA_Y_EQUIPO/Acuerdos_Equipo_Gobernanza.md",
+      "links": [
+        "Acuerdos_Equipo_Gobernanza"
+      ],
+      "degree": 1
+    },
+    {
+      "title": "Ficha_Asesores_Tecnicos_OffGrid_Luis_Rudiger",
+      "category": "05_GOBERNANZA_Y_EQUIPO",
+      "path": "/Users/danielsantander/Documents/Agrotech/Agro Tech/03_Expediente_Meniel_Gobernanza/05_GOBERNANZA_Y_EQUIPO/Ficha_Asesores_Tecnicos_OffGrid_Luis_Rudiger.md",
+      "links": [
+        "Ficha_Asesores_Tecnicos_OffGrid_Luis_Rudiger"
+      ],
+      "degree": 1
+    }
+  ]
+}

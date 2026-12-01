@@ -179,20 +179,22 @@ async function getAntigravityStatus() {
 // -------------------------------------------------------------
 // OBSIDIAN VAULT KNOWLEDGE INTEGRATION
 // -------------------------------------------------------------
-const OBSIDIAN_VAULT_DIR = '/Users/danielsantander/Documents/Agrotech/Agro Tech';
+const OBSIDIAN_VAULTS = [
+  { id: 'agrotech', label: 'Agro Tech', dir: '/Users/danielsantander/Documents/Agrotech/Agro Tech' },
+  { id: 'conocimiento', label: 'Conocimiento', dir: '/Users/danielsantander/Documents/Conocimiento' }
+];
 
 function scanObsidianVault() {
   const notes = [];
-  if (!fs.existsSync(OBSIDIAN_VAULT_DIR)) return notes;
 
-  function walk(dir) {
+  function walk(dir, vault) {
     try {
       const entries = fs.readdirSync(dir, { withFileTypes: true });
       for (const e of entries) {
         if (e.name.startsWith('.') || e.name === 'node_modules') continue;
         const full = path.join(dir, e.name);
         if (e.isDirectory()) {
-          walk(full);
+          walk(full, vault);
         } else if (e.name.endsWith('.md')) {
           const title = e.name.replace('.md', '');
           try {
@@ -207,6 +209,9 @@ function scanObsidianVault() {
             notes.push({
               title,
               category: path.basename(dir),
+              layer: vault.id,
+              vaultLabel: vault.label,
+              path: full,
               links,
               size: content.length,
               summary: content.slice(0, 160).replace(/[#*`_~[\]]/g, '').trim()
@@ -217,7 +222,9 @@ function scanObsidianVault() {
     } catch (e) {}
   }
 
-  walk(OBSIDIAN_VAULT_DIR);
+  OBSIDIAN_VAULTS.forEach(v => {
+    if (fs.existsSync(v.dir)) walk(v.dir, v);
+  });
 
   // Compute real connectivity degree for each note
   const degreeMap = {};

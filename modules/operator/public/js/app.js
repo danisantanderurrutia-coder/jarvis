@@ -567,6 +567,16 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
 
+  
+  const layerBtns = document.querySelectorAll('.layer-btn');
+  layerBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      layerBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      neuralCanvas.setLayer(btn.dataset.layer);
+    });
+  });
+
   // Initialize WebSockets and Projects
   initWebSocket();
   loadProjects();

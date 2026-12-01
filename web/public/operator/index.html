@@ -94,8 +94,16 @@
       <!-- CENTER HUD: HOLOGRAPHIC FOCUS & VOICE FEEDBACK -->
       <section class="hud-stage">
         <!-- Upper Third Centered Status -->
-        <div class="hud-status-top">
+        <div class="hud-status-top" style="display:flex; flex-direction:column; align-items:center; gap:8px; margin-top:46px;">
           <div class="jarvis-status-mode" id="jarvis-status-mode">EN ESPERA // LISTO PARA INSTRUCCIONES</div>
+          <div class="graph-layer-bar" id="graph-layer-bar">
+            <button class="layer-btn active" data-layer="maestro">Maestro</button>
+            <button class="layer-btn" data-layer="agrotech">Agro Tech</button>
+            <button class="layer-btn" data-layer="conocimiento">Conocimiento</button>
+            <button class="layer-btn layer-finance" data-layer="finance">Inversiones</button>
+            <button class="layer-btn layer-security" data-layer="security">Sentinel</button>
+          </div>
+          <div class="graph-toast" id="graph-toast"></div>
         </div>
 
         <!-- Bottom Dialog Container (Pushed entirely to the bottom above the control deck) -->
