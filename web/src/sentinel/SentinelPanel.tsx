@@ -15,19 +15,20 @@ import {
   RefreshCw, ExternalLink, AlertTriangle, FileText,
   Download, Trash2, Plus, Eye, Server,
   Code2, Layers, Search, Shield, Terminal, CheckCircle2,
-  Cpu, Bell, BookOpen, Volume2, FolderGit2,
+  Cpu, Bell, BookOpen, Volume2, FolderGit2, Sparkles,
 } from 'lucide-react'
 import {
   auditWeb, scanUsername, checkPwned, generateGdprLetter,
   getTracker, addTracker, removeTracker,
   getHygiene, toggleHygiene, probeBackend,
   type AuditResult, type OsintMatch, type TrackedAccount,
-  type HygieneItem,
+  type HygieneItem, type SentinelRoleKey,
 } from './api'
 import { SourcesAndAcademyTab } from './SourcesAndAcademyTab'
-import { WebFleetAuditorTab } from './WebFleetAuditorTab'
+import { WebFleetAuditorTab, type LaunchAuditPayload } from './WebFleetAuditorTab'
+import { SentinelLandingTab } from './SentinelLandingTab'
 
-type SubTab = 'fleet' | 'audit' | 'footprint' | 'hygiene' | 'optout' | 'intel' | 'operator'
+type SubTab = 'landing' | 'fleet' | 'audit' | 'footprint' | 'hygiene' | 'optout' | 'intel' | 'operator'
 
 /* ════════════════════════════════════════════════════════════════
    HUD Badge — Transparencia de Fuentes y Estado del Motor (Requisito 4)
@@ -91,8 +92,10 @@ function SourceBadge({ online, onPing }: { online: boolean | null; onPing: () =>
    SentinelPanel (Componente Principal)
    ════════════════════════════════════════════════════════════════ */
 export function SentinelPanel() {
-  const [sub, setSub] = useState<SubTab>('fleet')
+  const [sub, setSub] = useState<SubTab>('landing')
   const [online, setOnline] = useState<boolean | null>(null)
+  const [fleetRoleFilter, setFleetRoleFilter] = useState<SentinelRoleKey | undefined>(undefined)
+  const [launchRequest, setLaunchRequest] = useState<LaunchAuditPayload | null>(null)
 
   const checkHealth = useCallback(() => {
     probeBackend().then(setOnline)
@@ -105,13 +108,14 @@ export function SentinelPanel() {
   }, [checkHealth])
 
   const tabs: { id: SubTab; label: string; icon: typeof Globe; badge?: string }[] = [
-    { id: 'fleet', label: 'Mis Webs (Documentos & GitHub)', icon: FolderGit2, badge: 'Calidad Web' },
-    { id: 'audit', label: 'Auditor URL Libre & Parches', icon: Globe },
-    { id: 'footprint', label: 'Huella Digital & OSINT', icon: Fingerprint },
-    { id: 'hygiene', label: 'Higiene Digital (7 Controles)', icon: ShieldCheck },
-    { id: 'optout', label: 'Opt-Out & Cartas GDPR', icon: FileText },
-    { id: 'intel', label: 'Nexus de Fuentes & Academia', icon: BookOpen, badge: 'Inteligencia' },
-    { id: 'operator', label: 'Operador Autónomo (API)', icon: Terminal, badge: 'Contrato' },
+    { id: 'landing', label: 'Cuartel & Roles', icon: Sparkles, badge: '5 Sombreros' },
+    { id: 'fleet', label: 'Mis Webs (4 Roles)', icon: FolderGit2, badge: 'PC · GitHub · Web' },
+    { id: 'audit', label: 'Auditor URL & Parches', icon: Globe },
+    { id: 'footprint', label: 'Huella & OSINT', icon: Fingerprint },
+    { id: 'hygiene', label: 'Higiene (7 Controles)', icon: ShieldCheck },
+    { id: 'optout', label: 'Opt-Out & GDPR', icon: FileText },
+    { id: 'intel', label: 'Nexus & Academia', icon: BookOpen, badge: 'Inteligencia' },
+    { id: 'operator', label: 'Operador Autónomo', icon: Terminal, badge: 'API' },
   ]
 
   return (
@@ -206,7 +210,27 @@ export function SentinelPanel() {
       </div>
 
       {/* ── 4. Contenido de la Subpestaña Activa ── */}
-      {sub === 'fleet' && <WebFleetAuditorTab online={online} />}
+      {sub === 'landing' && (
+        <SentinelLandingTab
+          online={online}
+          onNavigate={(targetTab, roleFilter) => {
+            setFleetRoleFilter(roleFilter)
+            setSub(targetTab)
+          }}
+          onLaunchSiteAudit={(payload) => {
+            setFleetRoleFilter(payload.roleFilter)
+            setLaunchRequest({ id: Date.now(), ...payload })
+            setSub('fleet')
+          }}
+        />
+      )}
+      {sub === 'fleet' && (
+        <WebFleetAuditorTab
+          online={online}
+          initialRoleFilter={fleetRoleFilter}
+          launchRequest={launchRequest}
+        />
+      )}
       {sub === 'audit' && <AuditTab online={online} />}
       {sub === 'footprint' && <FootprintTab online={online} />}
       {sub === 'hygiene' && <HygieneTab online={online} />}

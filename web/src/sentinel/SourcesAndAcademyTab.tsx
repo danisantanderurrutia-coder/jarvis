@@ -14,7 +14,7 @@ import {
 
 export function SourcesAndAcademyTab() {
   const [activeSection, setActiveSection] = useState<'sources' | 'academy' | 'revocation'>('sources')
-  const [selectedGuide, setSelectedGuide] = useState<string>('web-audit')
+  const [selectedGuide, setSelectedGuide] = useState<string>('four-roles-inspector')
   const [copiedId, setCopiedId] = useState<string | null>(null)
 
   const copy = (text: string, id: string) => {
@@ -420,6 +420,24 @@ const SOURCES_REGISTRY: SourceItem[] = [
     link: 'https://infosec.mozilla.org/guidelines/web_security',
     icon: Terminal,
   },
+  {
+    name: 'W3C WCAG 2.2 (Accesibilidad, Teclado y Contraste)',
+    category: 'Estándar UX & Inclusión',
+    description: 'Directrices internacionales para textos alternativos (#10), contraste cromático ≥4.5:1 (#11), navegación por teclado (#12) y botones claros (#13).',
+    integratedModule: 'SENTINEL // UX & A11Y',
+    standards: 'WCAG 2.2 AA / EN 301 549',
+    link: 'https://www.w3.org/TR/WCAG22/',
+    icon: Eye,
+  },
+  {
+    name: 'Google Search Central & Microsoft Clarity Docs',
+    category: 'Indexación SEO & Mapas de Calor',
+    description: 'Protocolos oficiales de robots.txt, sitemaps XML, solicitud de indexación en Search Console, Google Analytics 4 y grabaciones anónimas en Clarity.',
+    integratedModule: 'SENTINEL // GROWTH & SEO',
+    standards: 'RFC 9309 (robots.txt) / Sitemaps 0.9',
+    link: 'https://developers.google.com/search/docs',
+    icon: Compass,
+  },
 ]
 
 /* ════════════════════════════════════════════════════════════════
@@ -438,6 +456,31 @@ interface TacticalGuide {
 }
 
 const TACTICAL_GUIDES: TacticalGuide[] = [
+  {
+    id: 'four-roles-inspector',
+    title: 'Inspección Integral en 4 Títulos (CISO · DPO · UX · SEO)',
+    subtitle: '18 reglas legales/UX + Search Console, Clarity y Pixel',
+    module: 'MIS WEBS (4 ROLES)',
+    overview: 'Cómo entregar una carpeta de tu PC, repositorio de GitHub o sitio publicado para que Sentinel lo evalúe con sus 4 sombreros especializados.',
+    icon: Layers,
+    steps: [
+      {
+        label: 'Elegir el Perfil del Sitio (Comercial, Portafolio o Académico)',
+        instruction: 'Selecciona la naturaleza de la web antes de evaluar. Así un museo o tesis no pierde puntos por no tener Meta Pixel o Política de Reembolsos.',
+        tip: 'Puedes cambiar el perfil en cualquier momento desde el selector superior derecho del informe.',
+      },
+      {
+        label: 'Revisión Cruzada Automática (Trackers ↔ Consentimiento RGPD)',
+        instruction: 'Si el rol GROWTH detecta Google Analytics, Microsoft Clarity o Meta Pixel instalados, el rol DPO & LEGAL exigirá automáticamente Banner de Consentimiento de Cookies y Política de Privacidad.',
+      },
+      {
+        label: 'Completar el Checklist de Lanzamiento Externo',
+        instruction: 'Al final del reporte de cada web, marca conforme vayas enviando el sitemap en Google Search Console, pidiendo indexación de páginas clave y probando un envío real del formulario.',
+      },
+    ],
+    codeTitle: 'Checklist Esencial robots.txt + Search Console',
+    codeSnippet: `# public/robots.txt (Asegura que NO tenga Disallow: /)\nUser-agent: *\nAllow: /\nSitemap: https://tu-web.com/sitemap.xml`,
+  },
   {
     id: 'web-audit',
     title: 'Auditoría Web & Remediación Vibecoder',

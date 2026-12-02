@@ -137,7 +137,10 @@ export const toggleHygiene = (id: string) =>
 /* ── 5. Learning Hub ─────────────────────────── */
 export const getLearningHub = () => get<any[]>('/api/learning-hub');
 
-/* ── 6. Web Fleet & Quality Auditor (Documents + GitHub) ── */
+/* ── 6. Web Fleet & 4-Role Inspector (Documents + GitHub + Live URL) ── */
+export type SiteProfile = 'commercial' | 'portfolio' | 'academic';
+export type SentinelRoleKey = 'ciso' | 'dpo_legal' | 'ux_a11y' | 'growth_seo';
+
 export interface FleetProject {
   id: string;
   name: string;
@@ -153,11 +156,12 @@ export interface FleetProject {
   has_local: boolean;
   has_github: boolean;
   has_ci_workflow?: boolean;
+  site_profile?: SiteProfile;
   baseline?: WebQualityReport;
 }
 
 export interface QualityCheck {
-  pillar: 'security' | 'seo' | 'a11y' | 'performance' | 'deploy';
+  pillar: SentinelRoleKey | 'security' | 'seo' | 'a11y' | 'performance' | 'deploy';
   status: 'pass' | 'warn' | 'fail';
   title: string;
   detail: string;
@@ -169,8 +173,17 @@ export interface QualityRecommendation {
   snippet: string;
 }
 
+export interface ManualLaunchItem {
+  id: string;
+  role: string;
+  title: string;
+  hint: string;
+  auto_hint?: boolean;
+}
+
 export interface WebQualityReport {
   project_name: string;
+  site_profile?: SiteProfile;
   local_path: string;
   live_url: string;
   html_analyzed: string;
@@ -180,12 +193,30 @@ export interface WebQualityReport {
   overall_score: number;
   grade: string;
   verdict: string;
+  roles?: {
+    ciso: number;
+    dpo_legal: number;
+    ux_a11y: number;
+    growth_seo: number;
+  };
   pillars: {
     security: number;
     seo: number;
     accessibility: number;
     performance: number;
     deploy: number;
+  };
+  sensors?: {
+    robots_ok: boolean;
+    robots_found: boolean;
+    sitemap_found: boolean;
+    gsc_verified: boolean;
+    ga4_connected: boolean;
+    clarity_connected: boolean;
+    meta_pixel_connected: boolean;
+    cookie_consent: boolean;
+    privacy_policy: boolean;
+    forms_count: number;
   };
   meta_snapshot: {
     title: string;
@@ -200,6 +231,7 @@ export interface WebQualityReport {
   };
   checks: QualityCheck[];
   recommendations: QualityRecommendation[];
+  manual_checklist?: ManualLaunchItem[];
 }
 
 export const getWebFleet = (githubOwner = '') =>
@@ -220,6 +252,7 @@ export const auditFleetProject = (payload: {
   local_path?: string;
   live_url?: string;
   project_name?: string;
+  site_profile?: SiteProfile;
 }) => post<WebQualityReport>('/api/fleet/audit', payload);
 
 export const auditAllFleet = (limit = 30) =>
