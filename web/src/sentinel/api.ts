@@ -160,11 +160,14 @@ export interface FleetProject {
   baseline?: WebQualityReport;
 }
 
+export type HallmarkGateTier = 'floor' | 'reflex' | 'finish';
+
 export interface QualityCheck {
   pillar: SentinelRoleKey | 'security' | 'seo' | 'a11y' | 'performance' | 'deploy';
   status: 'pass' | 'warn' | 'fail';
   title: string;
   detail: string;
+  gate_tier?: HallmarkGateTier;
 }
 
 export interface QualityRecommendation {
@@ -193,6 +196,13 @@ export interface WebQualityReport {
   overall_score: number;
   grade: string;
   verdict: string;
+  gate_summary?: {
+    floor_fails: number;
+    reflex_warns: number;
+    finish_notes: number;
+    anti_slop_score: number;
+    rendered_dom_used: boolean;
+  };
   roles?: {
     ciso: number;
     dpo_legal: number;
@@ -253,6 +263,7 @@ export const auditFleetProject = (payload: {
   live_url?: string;
   project_name?: string;
   site_profile?: SiteProfile;
+  render_dom?: boolean;
 }) => post<WebQualityReport>('/api/fleet/audit', payload);
 
 export const auditAllFleet = (limit = 30) =>

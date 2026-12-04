@@ -160,7 +160,7 @@ export function SourcesAndAcademyTab() {
           <div className="lg:col-span-4 space-y-2">
             <div className="text-xs font-bold text-slate-400 px-2 mb-2 flex items-center justify-between">
               <span>MANUAL DE OPERACIONES</span>
-              <span className="text-[10px] font-mono text-cyan-400">6 MÓDULOS</span>
+              <span className="text-[10px] font-mono text-cyan-400">{TACTICAL_GUIDES.length} MÓDULOS</span>
             </div>
 
             {TACTICAL_GUIDES.map((g) => (
@@ -438,6 +438,15 @@ const SOURCES_REGISTRY: SourceItem[] = [
     link: 'https://developers.google.com/search/docs',
     icon: Compass,
   },
+  {
+    name: 'Hallmark Anti-Slop Skill (nutlope/hallmark)',
+    category: 'Calidad Visual & Gates Determinísticos',
+    description: 'Skill abierta de Together AI / Nutlope contra el "AI Slop": clasificación de hallazgos en Floor / Reflex / Finish, detección de tics de plantilla IA y auditoría sobre DOM renderizado (--render).',
+    integratedModule: 'Avatares Sentinel & UX/A11y',
+    standards: 'Floor / Reflex / Finish Gates',
+    link: 'https://github.com/nutlope/hallmark',
+    icon: Code2,
+  },
 ]
 
 /* ════════════════════════════════════════════════════════════════
@@ -456,6 +465,31 @@ interface TacticalGuide {
 }
 
 const TACTICAL_GUIDES: TacticalGuide[] = [
+  {
+    id: 'hallmark-gates',
+    title: 'Habilidades Hallmark: Anti-Slop & Gates (Floor / Reflex / Finish)',
+    subtitle: 'Cómo evitar webs con estética genérica de IA y auditar el DOM real',
+    module: 'HALLMARK + DOM --RENDER',
+    overview: 'Inspirado en nutlope/hallmark, cada Avatar de Sentinel clasifica sus controles en tres niveles y caza tics mecánicos de plantillas generadas por IA.',
+    icon: Code2,
+    steps: [
+      {
+        label: 'Nivel FLOOR (Bloqueante No Negociable)',
+        instruction: 'Agrupa fallos críticos de seguridad, privacidad RGPD, accesibilidad WCAG (viewport, lang, alt-text, prefers-reduced-motion) o bloqueos en robots.txt. Si hay un Floor en rojo, la web no debe salir.',
+      },
+      {
+        label: 'Nivel REFLEX (Tics de Plantilla IA / Anti-Slop)',
+        instruction: 'Señala hábitos automáticos: exceso de transition-all, gradientes púrpura-azul cliché, fuentes Inter/Roboto sin pairing distintivo, etiquetas uppercase repetitivas o texto Lorem Ipsum.',
+      },
+      {
+        label: 'Nivel FINISH & Inspección DOM --render',
+        instruction: 'Activa la casilla «DOM --render» con el motor local (:8765) encendido para que Chrome Headless hidrate tu app React/Three.js antes de medir botones mudos, formularios y contraste.',
+        tip: 'Ideal para Single Page Apps (Vite / React) cuyo HTML inicial solo contiene <div id="root"></div>.',
+      },
+    ],
+    codeTitle: 'Patrón CSS Floor: Reduced Motion + Transiciones Específicas',
+    codeSnippet: `/* En lugar de transition-all, especifica propiedades: */\n.btn { transition: color 180ms ease, background-color 180ms ease, transform 180ms ease; }\n\n@media (prefers-reduced-motion: reduce) {\n  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }\n}`,
+  },
   {
     id: 'four-roles-inspector',
     title: 'Inspección Integral en 4 Títulos (CISO · DPO · UX · SEO)',

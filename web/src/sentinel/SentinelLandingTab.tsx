@@ -19,6 +19,9 @@ interface PersonaSpec {
   hatName: string
   roleTitle: string
   subtitle: string
+  hallmarkSkillBadge: string
+  hallmarkGateNote: string
+  skillChips: string[]
   accentHex: string
   secondaryHex: string
   badgeBg: string
@@ -42,6 +45,9 @@ const PERSONAS: PersonaSpec[] = [
     hatName: 'Casco Táctico Blindado & Visor Hex',
     roleTitle: 'SENTINEL // CISO',
     subtitle: 'Oficial de Ciberseguridad, Cabeceras OWASP & Secretos',
+    hallmarkSkillBadge: 'GATE: FLOOR + REFLEX',
+    hallmarkGateNote: 'Bloquea en Floor cualquier fuga de .env/API key o HTTP plano; marca como Reflex embeds externos sin sandbox.',
+    skillChips: ['Floor: Secretos & TLS', 'OWASP CSP/HSTS', 'Embeds #9'],
     accentHex: '#22d3ee',
     secondaryHex: '#0ea5e9',
     badgeBg: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/40',
@@ -49,10 +55,10 @@ const PERSONAS: PersonaSpec[] = [
     policyQuote:
       '«Ninguna web sale a producción exponiendo API keys, sin cifrado TLS estricto, sin políticas CSP contra inyección ni iframes de terceros descontrolados.»',
     checksIncluded: [
-      'Escáner estático de secretos, tokens y archivos .env no ignorados en código',
-      'Cabeceras HTTP OWASP (HSTS, CSP, X-Frame-Options, nosniff) y flags de Cookies',
+      'Gate FLOOR: Escáner estático de secretos, tokens y archivos .env no ignorados en código',
+      'Gate FLOOR: Cabeceras HTTP OWASP (HSTS, CSP, X-Frame-Options, nosniff) y flags de Cookies',
       'Validez de certificados SSL/TLS (días para expiración) y DNS (SPF / DMARC)',
-      '#9 Auditoría de Third-Party Embeds (iframes de YouTube/Maps/Widgets que filtran IP)',
+      'Gate REFLEX (#9): Auditoría de Third-Party Embeds (iframes de YouTube/Maps que filtran IP)',
       'Generador de parches listos a 1 clic para Nginx, Express, Apache y DNS',
     ],
     primaryActionLabel: 'Inspeccionar mis Webs como CISO',
@@ -67,6 +73,9 @@ const PERSONAS: PersonaSpec[] = [
     hatName: 'Birrete de Magistrado Digital & Monóculo RGPD',
     roleTitle: 'SENTINEL // DPO & LEGAL',
     subtitle: 'Delegado de Privacidad, Cumplimiento Normativo & Confianza',
+    hallmarkSkillBadge: 'GATE: FLOOR RGPD + INTEGRIDAD',
+    hallmarkGateNote: 'Cruza sensores de Analytics/Clarity con consentimiento previo obligatorio y caza placeholders/claims falsos.',
+    skillChips: ['Floor: RGPD Opt-In', '18 Reglas Legales', 'Zero Placeholders'],
     accentHex: '#a78bfa',
     secondaryHex: '#6366f1',
     badgeBg: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/40',
@@ -75,10 +84,10 @@ const PERSONAS: PersonaSpec[] = [
       '«Si conectas Analytics, Clarity o Meta Pixel, pides consentimiento primero. Reglas claras, formularios honestos con solo los datos necesarios y cero promesas falsas.»',
     checksIncluded: [
       '#1 Política de Privacidad, #2 Términos y Condiciones, #3 Política de Cookies y #5 Reembolsos',
-      '#4 Banner de Consentimiento de Cookies (cruzado automáticamente con GA4, Clarity y Pixel)',
+      'Gate FLOOR (#4/#8): Banner de Consentimiento cruzado automáticamente con GA4, Clarity y Pixel',
       '#6 Casilla de consentimiento en formularios y #7 Minimización (solo datos necesarios)',
-      '#8 Declaración transparente de tracking + #16 Datos del negocio (Impressum / Aviso Legal)',
-      '#14 Sin reseñas falsas, #15 Sin claims sin respaldo, #17 Copyright de imágenes y #18 Ley local',
+      '#16 Datos del negocio (Impressum / Aviso Legal) y #18 Marco legal local aplicable',
+      '#14 Sin reseñas falsas, #15 Sin claims sin respaldo y #17 Copyright de imágenes',
     ],
     primaryActionLabel: 'Auditar Cumplimiento Legal Web',
     targetTab: 'fleet',
@@ -88,49 +97,55 @@ const PERSONAS: PersonaSpec[] = [
   },
   {
     id: 'ux_a11y',
-    code: 'ROL 03 // UX & A11Y',
-    hatName: 'Boina de Arquitecto & Lentes Cromáticos WCAG',
-    roleTitle: 'SENTINEL // UX & A11Y',
-    subtitle: 'Accesibilidad Universal, Teclado, Contraste & Formularios Vivos',
+    code: 'ROL 03 // UX & A11Y + ANTI-SLOP',
+    hatName: 'Boina de Arquitecto Hallmark & Lentes WCAG',
+    roleTitle: 'SENTINEL // UX, A11Y & ANTI-SLOP',
+    subtitle: 'Accesibilidad WCAG, Teclado, Formularios + Linter Anti-Slop (Hallmark)',
+    hallmarkSkillBadge: 'SKILL: HALLMARK ANTI-SLOP',
+    hallmarkGateNote: 'Aplica las reglas de nutlope/hallmark: caza gradientes cliché IA, fuentes por defecto, transition-all, lorem ipsum y fallos de teclado.',
+    skillChips: ['Hallmark Anti-Slop', 'Floor: Reduced Motion', 'Test Formularios'],
     accentHex: '#34d399',
     secondaryHex: '#10b981',
     badgeBg: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40',
     borderTone: 'border-emerald-500/40 shadow-[0_0_30px_rgba(52,211,153,0.14)]',
     policyQuote:
-      '«Una buena página web responde en móvil, respeta el contraste visual, se recorre entera con la tecla Tab, tiene botones claros y formularios que nunca dejan tirado al usuario.»',
+      '«Cero diseño genérico de IA ("AI Slop") ni webs rotas: responde en móvil, respeta prefers-reduced-motion, se recorre con Tab y sus botones y formularios funcionan de verdad.»',
     checksIncluded: [
-      '#10 Textos alternativos (alt-text) en todas las imágenes + atributo <html lang> + viewport móvil',
-      '#11 Salud de contraste tipográfico y legibilidad visual (estándar WCAG AA)',
-      '#12 Navegación amigable por teclado (:focus-visible activo, regiones semánticas, sin tabindex rotos)',
-      '#13 Botones y llamadas a la acción claras (sin botones mudos ni enlaces vagos tipo «Click aquí»)',
+      'Hallmark Anti-Slop (Reflex): Caza gradientes púrpura-azul cliché, abuso de transition-all, Inter genérica, eyebrows repetidos y lorem ipsum',
+      'Hallmark FLOOR: Exige @media (prefers-reduced-motion) si hay animaciones, <html lang> y viewport móvil',
+      '#10 Textos alternativos (alt-text), #11 Contraste WCAG AA y #12 Navegación por teclado (:focus-visible)',
+      '#13 Botones y CTAs claros (sin botones mudos ni enlaces vagos tipo «Click aquí»)',
       'Testeo técnico y asistido de Formularios (verifica action/handler real vs. formularios muertos)',
     ],
-    primaryActionLabel: 'Auditar UX, Teclado & Formularios',
+    primaryActionLabel: 'Auditar Anti-Slop, UX & Formularios',
     targetTab: 'fleet',
     fleetRoleFilter: 'ux_a11y',
-    secondaryAction: { label: 'Ver Guía en Academia', tab: 'intel' },
+    secondaryAction: { label: 'Manual Hallmark en Academia', tab: 'intel' },
     icon: Eye,
   },
   {
     id: 'growth_seo',
     code: 'ROL 04 // GROWTH & SEO',
-    hatName: 'Gorra Táctica de Radar Googlebot & Visor Heatmap',
+    hatName: 'Gorra Táctica Googlebot & Visor DOM --render',
     roleTitle: 'SENTINEL // GROWTH & SEO',
-    subtitle: 'Indexación en Google, Search Console, Analytics, Clarity & Pixel',
+    subtitle: 'Indexación Google, Search Console, Clarity, Pixel & DOM Renderizado',
+    hallmarkSkillBadge: 'SKILL: DOM --RENDER CHROME',
+    hallmarkGateNote: 'Combina el motor local Chrome Headless (--dump-dom) para inspeccionar SPAs de React ya hidratadas con robots, sitemap y sensores.',
+    skillChips: ['Chrome DOM --render', 'GSC & Sitemap', 'GA4 · Clarity · Pixel'],
     accentHex: '#fbbf24',
     secondaryHex: '#f59e0b',
     badgeBg: 'bg-amber-500/15 text-amber-300 border-amber-500/40',
     borderTone: 'border-amber-500/40 shadow-[0_0_30px_rgba(251,191,36,0.14)]',
     policyQuote:
-      '«Construir una joya web y dejarla bloqueada en robots.txt o sin Search Console es apagar el faro. Títulos magnéticos, sitemap enviado y mapas de calor reales.»',
+      '«Construir una joya web y dejarla bloqueada en robots.txt o sin Search Console es apagar el faro. Audita el DOM real renderizado, envía sitemap y mide con mapas de calor.»',
     checksIncluded: [
-      'Verificación anti-bloqueo: que robots.txt NO bloquee a Googlebot ni exista meta noindex',
+      'Gate FLOOR anti-bloqueo: que robots.txt NO bloquee a Googlebot ni exista meta noindex',
+      'Inspección de DOM Renderizado (--render Chrome local) para evaluar SPAs React/Three.js hidratadas',
       'Presencia de /sitemap.xml + Títulos <title>, Metadescripciones, Canonical y OpenGraph',
-      'Detección de Google Search Console (google-site-verification) y solicitud de indexación clave',
-      'Sensores conectados: Google Analytics 4 (GA4/GTM), Microsoft Clarity (mapas de calor) y Meta Pixel',
+      'Google Search Console (verificación + indexación clave), GA4, Microsoft Clarity y Meta Pixel',
       'Control de peso de imágenes/assets (>2.5 MB) para proteger velocidad y Core Web Vitals',
     ],
-    primaryActionLabel: 'Verificar Indexación, SEO & Sensores',
+    primaryActionLabel: 'Verificar Indexación, DOM & Sensores',
     targetTab: 'fleet',
     fleetRoleFilter: 'growth_seo',
     secondaryAction: { label: 'Ver Operador Cron', tab: 'operator' },
@@ -142,6 +157,9 @@ const PERSONAS: PersonaSpec[] = [
     hatName: 'Fedora Cyber-Noir & Antifaz Zero-Knowledge',
     roleTitle: 'SENTINEL // GHOST OSINT',
     subtitle: 'Huella Digital Personal, Brechas HIBP k-Anonymity & Blindaje',
+    hallmarkSkillBadge: 'SKILL: ZERO-KNOWLEDGE',
+    hallmarkGateNote: 'Protege la identidad del creador: SHA-1 local en navegador, OSINT en 6 redes y borrado legal bajo Art. 17 RGPD.',
+    skillChips: ['SHA-1 k-Anonymity', 'OSINT 6 Redes', 'Cartas RGPD Art. 17'],
     accentHex: '#fb7185',
     secondaryHex: '#e11d48',
     badgeBg: 'bg-rose-500/15 text-rose-300 border-rose-500/40',
@@ -444,9 +462,19 @@ function SentinelMorphAvatar({ persona }: { persona: PersonaSpec }) {
         )}
       </svg>
 
-      {/* Placa del Sombrero / Skin Activa */}
+      {/* Placa del Sombrero / Skin Activa + Habilidades del Avatar */}
       <div className={`mt-1 px-3 py-1 rounded-full border text-[10px] font-mono font-semibold ${persona.badgeBg}`}>
         🎩 Skin Activa: {persona.hatName}
+      </div>
+      <div className="flex flex-wrap items-center justify-center gap-1.5 mt-2.5 max-w-[260px]">
+        {persona.skillChips.map((chip) => (
+          <span
+            key={chip}
+            className="px-2 py-0.5 rounded-md bg-black/50 border border-white/[0.08] text-[10px] font-mono text-slate-300"
+          >
+            {chip}
+          </span>
+        ))}
       </div>
     </div>
   )
@@ -527,12 +555,18 @@ export function SentinelLandingTab({
                 <span className={`px-2.5 py-0.5 rounded text-[10px] font-mono font-bold border ${activePersona.badgeBg}`}>
                   {activePersona.code}
                 </span>
+                <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-white/[0.06] text-white border border-white/15">
+                  {activePersona.hallmarkSkillBadge}
+                </span>
                 <span className="text-xs text-slate-400 font-mono">{activePersona.subtitle}</span>
               </div>
               <h3 className="text-xl font-bold text-white tracking-wide">{activePersona.roleTitle}</h3>
               <blockquote className="p-3 rounded-xl bg-white/[0.03] border-l-2 border-white/30 text-xs text-slate-200 italic leading-relaxed">
                 {activePersona.policyQuote}
               </blockquote>
+              <div className="text-[11px] font-mono text-slate-400 bg-black/40 px-3 py-1.5 rounded-lg border border-white/[0.05]">
+                ⚡ <strong className="text-slate-200">Habilidad Hallmark:</strong> {activePersona.hallmarkGateNote}
+              </div>
             </div>
 
             <div className="space-y-2">

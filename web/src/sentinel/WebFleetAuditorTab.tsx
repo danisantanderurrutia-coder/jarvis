@@ -13,7 +13,7 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
 import {
   Globe, FolderGit2, GitBranch, RefreshCw, ExternalLink, CheckCircle2,
-  AlertTriangle, XCircle, Search, Shield, Scale, Eye, Rocket,
+  AlertTriangle, XCircle, Search, Shield, Scale, Eye, Rocket, Sparkles,
   Copy, Check, Layers, ArrowUpDown, Code2, Plus, Download, Upload, Trash2, HardDrive, ListChecks,
 } from 'lucide-react'
 import {
@@ -26,6 +26,7 @@ import {
   type SiteProfile,
   type SentinelRoleKey,
   type ManualLaunchItem,
+  type HallmarkGateTier,
 } from './api'
 
 type FilterSource = 'all' | 'evaluated' | 'pending' | 'needs_work'
@@ -471,6 +472,61 @@ async function evaluateWebInBrowserFourRoles(
     ux = 50
   }
 
+  // Hallmark Anti-Slop Checks (Browser-side)
+  let antiSlopScore = 100
+  if (html) {
+    if (/lorem ipsum|dolor sit amet|acme corp|via\.placeholder\.com/.test(lowHtml)) {
+      antiSlopScore -= 30
+      ux -= 10
+      checks.push({
+        pillar: 'ux_a11y',
+        status: 'fail',
+        title: 'Hallmark Anti-Slop: Texto placeholder o de plantilla detectado (Lorem Ipsum / Acme)',
+        detail: 'Elimina textos de relleno antes de publicar.',
+      })
+    }
+    const transAll = (lowHtml.match(/transition-all|transition:\s*all\b/g) || []).length
+    if (transAll >= 3) {
+      antiSlopScore -= 15
+      ux -= 5
+      checks.push({
+        pillar: 'ux_a11y',
+        status: 'warn',
+        title: `Hallmark Reflex: Abuso de transition-all (${transAll} ocurrencias)`,
+        detail: 'Usa transition-colors o transition-transform para mejor rendimiento.',
+      })
+    }
+    if (/from-(?:purple|violet|fuchsia)-\d{3}.*?(?:via|to)-(?:indigo|blue|cyan)-\d{3}/.test(lowHtml)) {
+      antiSlopScore -= 15
+      checks.push({
+        pillar: 'ux_a11y',
+        status: 'warn',
+        title: 'Hallmark Reflex: Gradiente cliché IA (púrpura → azul/índigo)',
+        detail: 'Diferencia tu sitio con una paleta de identidad propia.',
+      })
+    }
+    const hasInterOrRoboto = /font-family:[^;]*(?:inter|roboto)|family=(?:inter|roboto)\b/i.test(html)
+    const hasExpressiveFont = /(?:space grotesk|plus jakarta|jetbrains mono|geist|syne|outfit|instrument|fraunces|playfair|ibm plex|dm sans|sora|manrope|space mono)/i.test(html)
+    if (hasInterOrRoboto && !hasExpressiveFont) {
+      antiSlopScore -= 10
+      checks.push({
+        pillar: 'ux_a11y',
+        status: 'warn',
+        title: 'Hallmark Reflex: Tipografía por defecto Inter/Roboto sin pairing distintivo',
+        detail: 'Combina fuentes Display o Monospace con carácter propio.',
+      })
+    }
+    if (antiSlopScore >= 85) {
+      checks.push({
+        pillar: 'ux_a11y',
+        status: 'pass',
+        title: 'Hallmark Anti-Slop: Diseño limpio sin tics genéricos de plantilla IA',
+        detail: 'Sin relleno placeholder ni abusos típicos de scaffolding.',
+      })
+    }
+  }
+  antiSlopScore = Math.max(0, Math.min(100, antiSlopScore))
+
   // ── 4. GROWTH & SEO (Robots, Sitemap, GSC, GA4, Clarity, Pixel, Títulos/Metas) ──
   let growth = 100
   const title = (doc?.title || '').trim()
@@ -628,6 +684,13 @@ async function evaluateWebInBrowserFourRoles(
     },
   ]
 
+  for (const chk of checks) {
+    chk.gate_tier = classifyBrowserGateTier(chk)
+  }
+  const floorFails = checks.filter((c) => c.gate_tier === 'floor' && c.status === 'fail').length
+  const reflexWarns = checks.filter((c) => c.gate_tier === 'reflex' && c.status !== 'pass').length
+  const finishNotes = checks.filter((c) => c.gate_tier === 'finish' && c.status !== 'pass').length
+
   return {
     project_name: proj.name,
     site_profile: profile,
@@ -640,6 +703,13 @@ async function evaluateWebInBrowserFourRoles(
     overall_score: overall,
     grade,
     verdict,
+    gate_summary: {
+      floor_fails: floorFails,
+      reflex_warns: reflexWarns,
+      finish_notes: finishNotes,
+      anti_slop_score: antiSlopScore,
+      rendered_dom_used: false,
+    },
     roles: {
       ciso,
       dpo_legal: dpo,
@@ -680,6 +750,20 @@ async function evaluateWebInBrowserFourRoles(
     recommendations: recs,
     manual_checklist: manualChecklist,
   }
+}
+
+function classifyBrowserGateTier(chk: QualityCheck): HallmarkGateTier {
+  const t = chk.title.toLowerCase()
+  if (
+    chk.status === 'fail' ||
+    /https|robots\.txt|noindex|viewport|<html lang|prefers-reduced-motion|alt|riesgo rgpd|política de privacidad|términos y condiciones|teclado|placeholder/.test(t)
+  ) {
+    return 'floor'
+  }
+  if (/hallmark|transition-all|gradiente|tipografía|plantilla|metadescripción|título|opengraph|sitemap|botones|ctas|analytics|clarity|pixel|third-party|target="_blank"|impressum|consentimiento en formulario/.test(t)) {
+    return 'reflex'
+  }
+  return 'finish'
 }
 
 function gradeFromScore(overall: number): [string, string] {
@@ -744,6 +828,8 @@ export function WebFleetAuditorTab({
 
   const [siteProfile, setSiteProfile] = useState<SiteProfile>('portfolio')
   const [activeRoleLens, setActiveRoleLens] = useState<'all' | SentinelRoleKey>(initialRoleFilter || 'all')
+  const [activeGateTier, setActiveGateTier] = useState<'all' | HallmarkGateTier>('all')
+  const [renderDom, setRenderDom] = useState<boolean>(true)
   const [customUrl, setCustomUrl] = useState('')
   const [selectedId, setSelectedId] = useState<string>('')
   const [searchQuery, setSearchQuery] = useState('')
@@ -952,6 +1038,7 @@ export function WebFleetAuditorTab({
           live_url: proj.pages_url,
           project_name: proj.name,
           site_profile: prof,
+          render_dom: renderDom,
         })
       }
       if (!rep) {
@@ -979,6 +1066,7 @@ export function WebFleetAuditorTab({
           live_url: proj.pages_url,
           project_name: proj.name,
           site_profile: prof,
+          render_dom: renderDom,
         })
       }
       if (!rep) {
@@ -1098,16 +1186,22 @@ export function WebFleetAuditorTab({
 
   const filteredChecks = useMemo(() => {
     if (!selectedReport) return []
-    const all = selectedReport.checks
-    if (activeRoleLens === 'all') return all
-    return all.filter((c) => {
-      if (c.pillar === activeRoleLens) return true
-      if (activeRoleLens === 'ciso' && c.pillar === 'security') return true
-      if (activeRoleLens === 'ux_a11y' && c.pillar === 'a11y') return true
-      if (activeRoleLens === 'growth_seo' && (c.pillar === 'seo' || c.pillar === 'performance' || c.pillar === 'deploy')) return true
-      return false
+    return selectedReport.checks.filter((c) => {
+      if (activeRoleLens !== 'all') {
+        const matchesRole =
+          c.pillar === activeRoleLens ||
+          (activeRoleLens === 'ciso' && c.pillar === 'security') ||
+          (activeRoleLens === 'ux_a11y' && c.pillar === 'a11y') ||
+          (activeRoleLens === 'growth_seo' && (c.pillar === 'seo' || c.pillar === 'performance' || c.pillar === 'deploy'))
+        if (!matchesRole) return false
+      }
+      if (activeGateTier !== 'all') {
+        const tier = c.gate_tier || classifyBrowserGateTier(c)
+        if (tier !== activeGateTier) return false
+      }
+      return true
     })
-  }, [selectedReport, activeRoleLens])
+  }, [selectedReport, activeRoleLens, activeGateTier])
 
   const scoreTone = (s: number) =>
     s >= 85 ? 'text-emerald-400' : s >= 70 ? 'text-amber-400' : 'text-rose-400'
@@ -1532,8 +1626,23 @@ export function WebFleetAuditorTab({
                       </div>
                     </div>
 
-                    {/* Cambio rápido de perfil + Re-auditoría */}
+                    {/* Cambio rápido de perfil + Render DOM Chrome + Re-auditoría */}
                     <div className="flex flex-wrap items-center gap-2">
+                      {online && (
+                        <label
+                          className="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-black/50 border border-white/10 text-[11px] font-mono text-slate-300 cursor-pointer"
+                          title="Usa Google Chrome headless local para inspeccionar SPAs de React ya renderizadas (como Hallmark --render)"
+                        >
+                          <input
+                            type="checkbox"
+                            checked={renderDom}
+                            onChange={(e) => setRenderDom(e.target.checked)}
+                            className="rounded bg-slate-900 border-white/20 text-cyan-500"
+                          />
+                          <span>DOM --render</span>
+                        </label>
+                      )}
+
                       <select
                         value={selectedReport?.site_profile || selectedProject.site_profile || siteProfile}
                         onChange={(e) => {
@@ -1615,6 +1724,45 @@ export function WebFleetAuditorTab({
                           </div>
                         )
                       })()}
+
+                      {/* ── Hallmark Gates Scorecard (Floor / Reflex / Finish + Anti-Slop) ── */}
+                      {selectedReport.gate_summary && (
+                        <div className="p-3.5 rounded-xl bg-black/45 border border-white/[0.07] flex flex-wrap items-center justify-between gap-3">
+                          <div className="flex items-center gap-2 text-[11px] font-mono">
+                            <Sparkles className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                            <span className="text-slate-300 font-bold">HALLMARK GATES:</span>
+                            <span className={`font-bold ${scoreTone(selectedReport.gate_summary.anti_slop_score)}`}>
+                              Anti-Slop {selectedReport.gate_summary.anti_slop_score}/100
+                            </span>
+                            {selectedReport.gate_summary.rendered_dom_used && (
+                              <span className="px-1.5 py-0.2 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-[9px]">
+                                DOM RENDERIZADO
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
+                            {(
+                              [
+                                ['all', 'Todos', 'bg-white/[0.06] text-slate-300 border-white/10'],
+                                ['floor', `Floor Bloqueantes (${selectedReport.gate_summary.floor_fails})`, 'bg-rose-500/15 text-rose-300 border-rose-500/30'],
+                                ['reflex', `Reflex Anti-Slop (${selectedReport.gate_summary.reflex_warns})`, 'bg-amber-500/15 text-amber-300 border-amber-500/30'],
+                                ['finish', `Finish Pulido (${selectedReport.gate_summary.finish_notes})`, 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30'],
+                              ] as const
+                            ).map(([tier, label, cls]) => (
+                              <button
+                                key={tier}
+                                onClick={() => setActiveGateTier(tier)}
+                                className={`px-2 py-0.5 rounded-md border transition ${
+                                  activeGateTier === tier ? `${cls} font-bold ring-1 ring-white/30` : 'bg-black/40 text-slate-400 border-white/[0.06] hover:text-white'
+                                }`}
+                              >
+                                {label}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
 
                       {/* ── Matriz Rápida de Sensores de Lanzamiento, Indexación y Legal ── */}
                       {selectedReport.sensors && (
@@ -1721,10 +1869,24 @@ export function WebFleetAuditorTab({
                                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                                 )}
                                 <div className="min-w-0 flex-1">
-                                  <div className="flex items-center gap-2">
+                                  <div className="flex flex-wrap items-center gap-1.5">
                                     <span className="text-[9px] uppercase font-mono px-1.5 py-0.1 rounded bg-white/[0.06] text-slate-300">
                                       {chk.pillar}
                                     </span>
+                                    {(() => {
+                                      const tier = chk.gate_tier || classifyBrowserGateTier(chk)
+                                      const tierCls =
+                                        tier === 'floor'
+                                          ? 'bg-rose-500/15 text-rose-300 border-rose-500/30'
+                                          : tier === 'reflex'
+                                          ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                                          : 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30'
+                                      return (
+                                        <span className={`text-[9px] uppercase font-mono px-1.5 py-0.1 rounded border ${tierCls}`}>
+                                          {tier}
+                                        </span>
+                                      )
+                                    })()}
                                     <span className="font-semibold text-white">{chk.title}</span>
                                   </div>
                                   <p className="text-[11px] text-slate-400 mt-0.5 break-words">{chk.detail}</p>
