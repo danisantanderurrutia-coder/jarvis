@@ -127,7 +127,7 @@ export const MonteCarloSimulator = ({ currentBalance }: MonteCarloSimulatorProps
               step="5"
               value={winRate}
               onChange={(e) => setWinRate(Number(e.target.value))}
-              className="w-full accent-cyan-400 bg-slate-800 rounded-lg cursor-pointer h-1.5"
+              className="w-full accent-cyan-400 bg-cyan-400/15 rounded-lg cursor-pointer h-1.5"
             />
           </div>
 
@@ -143,7 +143,7 @@ export const MonteCarloSimulator = ({ currentBalance }: MonteCarloSimulatorProps
               step="5"
               value={tradeProb}
               onChange={(e) => setTradeProb(Number(e.target.value))}
-              className="w-full accent-cyan-400 bg-slate-800 rounded-lg cursor-pointer h-1.5"
+              className="w-full accent-cyan-400 bg-cyan-400/15 rounded-lg cursor-pointer h-1.5"
             />
           </div>
 
@@ -159,7 +159,7 @@ export const MonteCarloSimulator = ({ currentBalance }: MonteCarloSimulatorProps
               step="0.5"
               value={riskReward}
               onChange={(e) => setRiskReward(Number(e.target.value))}
-              className="w-full accent-emerald-400 bg-slate-800 rounded-lg cursor-pointer h-1.5"
+              className="w-full accent-emerald-400 bg-emerald-400/15 rounded-lg cursor-pointer h-1.5"
             />
           </div>
 
@@ -175,7 +175,7 @@ export const MonteCarloSimulator = ({ currentBalance }: MonteCarloSimulatorProps
               step="0.5"
               value={ticketRiskPct}
               onChange={(e) => setTicketRiskPct(Number(e.target.value))}
-              className="w-full accent-amber-400 bg-slate-800 rounded-lg cursor-pointer h-1.5"
+              className="w-full accent-amber-400 bg-amber-400/15 rounded-lg cursor-pointer h-1.5"
             />
           </div>
         </div>

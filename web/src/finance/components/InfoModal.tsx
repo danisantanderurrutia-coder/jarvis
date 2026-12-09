@@ -9,7 +9,7 @@ export const InfoModal = ({ isOpen, onClose }: InfoModalProps) => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/40 backdrop-blur-md animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/40 backdrop-blur-md animate-in fade-in duration-200">
       <div className="hud-panel rounded-3xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-[0_0_50px_rgba(34,211,238,0.4)] overflow-hidden">
         {/* Top Header */}
         <div className="px-6 py-4 hud-card-inner border-b border-cyan-400/30 flex items-center justify-between shrink-0">

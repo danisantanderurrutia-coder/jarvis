@@ -5,9 +5,16 @@ import { ShieldCheck, TrendingUp, RefreshCw, Zap, HelpCircle, Calendar, DollarSi
 interface AsymmetricWalletProps {
   segments: PortfolioSegment[];
   currentBalance: number;
+  favoredSegment?: SegmentId;
+  regimeLabel?: string;
 }
 
-export const AsymmetricWallet = ({ segments, currentBalance }: AsymmetricWalletProps) => {
+export const AsymmetricWallet = ({
+  segments,
+  currentBalance,
+  favoredSegment,
+  regimeLabel,
+}: AsymmetricWalletProps) => {
   const [selectedSegmentId, setSelectedSegmentId] = useState<SegmentId>('dry_powder');
 
   const selectedSegment = segments.find(s => s.id === selectedSegmentId) || segments[0];
@@ -159,6 +166,9 @@ export const AsymmetricWallet = ({ segments, currentBalance }: AsymmetricWalletP
                     style={{ backgroundColor: seg.colorHex }}
                   />
                   <span className="truncate">{seg.shortName}</span>
+                  {favoredSegment === seg.id && (
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0 animate-pulse" title="Favorecido por el régimen actual" />
+                  )}
                   <span className="ml-auto font-mono text-[10px] opacity-80">{seg.percentage}%</span>
                 </button>
               );
@@ -168,7 +178,7 @@ export const AsymmetricWallet = ({ segments, currentBalance }: AsymmetricWalletP
 
         {/* Right column: Pedagogical Didactic Card answering 4 key questions */}
         <div className="lg:col-span-7">
-          <div className={`p-6 rounded-2xl hud-card-inner border ${selectedSegment.borderColor}/60 relative overflow-hidden transition-all duration-300 shadow-[0_0_25px_rgba(6,182,212,0.15)]`}>
+          <div className={`p-6 rounded-2xl hud-card-inner border ${selectedSegment.borderColor} relative overflow-hidden transition-all duration-300 shadow-[0_0_25px_rgba(6,182,212,0.15)]`}>
             {/* Ambient Hologram Glow */}
             <div
               className="absolute -top-16 -right-16 w-44 h-44 rounded-full blur-3xl opacity-25 pointer-events-none"
@@ -180,11 +190,16 @@ export const AsymmetricWallet = ({ segments, currentBalance }: AsymmetricWalletP
                 <div className="p-2.5 rounded-xl hud-card-inner border border-cyan-400/40 shadow-inner">
                   {segmentIcons[selectedSegment.id]}
                 </div>
-                <div>
-                  <div className="flex items-center gap-2">
+                <div className="flex-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="text-[11px] font-mono uppercase tracking-wider text-cyan-300 font-bold">
                       Sector {selectedSegment.colorName} ({selectedSegment.percentage}%)
                     </span>
+                    {favoredSegment === selectedSegment.id && (
+                      <span className="text-[10px] font-mono font-black px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/60">
+                        VIENTO A FAVOR · {regimeLabel || 'RÉGIMEN'}
+                      </span>
+                    )}
                   </div>
                   <h3 className="text-lg font-black text-white leading-tight">
                     {selectedSegment.name}

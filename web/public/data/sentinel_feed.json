@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T02:36:44.759770Z",
+  "generatedAt": "2026-12-09T00:13:00.861809Z",
   "currentShift": "PM",
   "dataMode": "live",
   "sources": {
@@ -7,30 +7,175 @@
     "polymarket": "live"
   },
   "trafficLight": "ROJO",
-  "verdictTitle": "Semáforo ROJO — Preservación 100% en Pólvora Seca (PM)",
-  "verdictSummary": "Mercado sin anomalías cuantitativas suficientes. Mantener liquidez remunerada (+4.5% anual pasivo).",
+  "verdictTitle": "Semáforo ROJO — Preservación en Pólvora Seca (PM)",
+  "verdictSummary": "Sin anomalías que superen el filtro del Risk Manager. Mantener T-Bills (+4.5% APY).",
+  "marketRegime": {
+    "score": 21,
+    "label": "MIEDO EXTREMO",
+    "favoredSegment": "dry_powder",
+    "fearGreedValue": 5,
+    "avgFundingApyPct": 4.46,
+    "summary": "Aversión al riesgo elevada (21/100): blindar el 60% en Pólvora Seca y solo picar contratos binarios muy castigados.",
+    "isReference": false
+  },
   "cryptoFunding": [
     {
       "symbol": "SOL/USDT",
-      "fundingRate8hPct": 0.006,
-      "apyPct": 6.62,
+      "ccxtSymbol": "SOL/USDT:USDT",
+      "fundingRate8hPct": 0.0076,
+      "apyPct": 8.34,
+      "markPrice": 59.92,
       "isAttractive": false,
-      "isReference": false
+      "isReference": false,
+      "agentCommittee": {
+        "convictionScore": 48,
+        "bull": "Carry neutral en SOL/USDT: cobra 0.0076%/8h (~8.3% APY) sin exposición direccional.",
+        "bear": "Comisión ida/vuelta (~0.16%) come los primeros cobros; si el funding gira a negativo toca cerrar.",
+        "riskManager": {
+          "verdict": "VETADO",
+          "maxTicketUsd": 0.0,
+          "kellyQuarterUsd": 0.0,
+          "note": "Funding neto 7d (-0.00%) no compensa comisiones ni supera T-Bills (4.5%)."
+        }
+      }
     },
     {
       "symbol": "BTC/USDT",
-      "fundingRate8hPct": 0.0052,
-      "apyPct": 5.68,
+      "ccxtSymbol": "BTC/USDT:USDT",
+      "fundingRate8hPct": 0.0003,
+      "apyPct": 0.28,
+      "markPrice": 47463.7,
       "isAttractive": false,
-      "isReference": false
+      "isReference": false,
+      "agentCommittee": {
+        "convictionScore": 35,
+        "bull": "Carry neutral en BTC/USDT: cobra 0.0003%/8h (~0.3% APY) sin exposición direccional.",
+        "bear": "Comisión ida/vuelta (~0.16%) come los primeros cobros; si el funding gira a negativo toca cerrar.",
+        "riskManager": {
+          "verdict": "VETADO",
+          "maxTicketUsd": 0.0,
+          "kellyQuarterUsd": 0.0,
+          "note": "Funding neto 7d (-0.15%) no compensa comisiones ni supera T-Bills (4.5%)."
+        }
+      }
     },
     {
       "symbol": "ETH/USDT",
-      "fundingRate8hPct": 0.0075,
-      "apyPct": 8.27,
+      "ccxtSymbol": "ETH/USDT:USDT",
+      "fundingRate8hPct": 0.0043,
+      "apyPct": 4.75,
+      "markPrice": 1432.77,
       "isAttractive": false,
-      "isReference": false
+      "isReference": false,
+      "agentCommittee": {
+        "convictionScore": 43,
+        "bull": "Carry neutral en ETH/USDT: cobra 0.0043%/8h (~4.8% APY) sin exposición direccional.",
+        "bear": "Comisión ida/vuelta (~0.16%) come los primeros cobros; si el funding gira a negativo toca cerrar.",
+        "riskManager": {
+          "verdict": "VETADO",
+          "maxTicketUsd": 0.0,
+          "kellyQuarterUsd": 0.0,
+          "note": "Funding neto 7d (-0.07%) no compensa comisiones ni supera T-Bills (4.5%)."
+        }
+      }
     }
   ],
-  "polymarketEvents": []
+  "polymarketEvents": [],
+  "weeklyLab": {
+    "activeBasket": {
+      "weekId": "SPRINT-W01",
+      "weekNumber": 1,
+      "openedAt": "2026-12-09T00:13:00.860491Z",
+      "targetCloseAt": "2026-12-16T00:13:00.860491Z",
+      "lastAuditedAt": "2026-12-09T00:13:00.860491Z",
+      "status": "ACTIVE",
+      "regimeAtOpen": "MIEDO EXTREMO",
+      "initialCapital": 100.0,
+      "daysElapsed": 0.0,
+      "positions": [
+        {
+          "id": "wk1-tbills-core",
+          "category": "dry_powder",
+          "ticker": "US-TBILLS-60",
+          "title": "Reserva Intocable Pólvora Seca (T-Bills 4.5% APY)",
+          "allocatedUsd": 60.0,
+          "entryMetricLabel": "4.50% APY",
+          "currentMetricLabel": "4.50% APY",
+          "entryValue": 1.0,
+          "currentValue": 1.0,
+          "pnlUsd": 0.0,
+          "pnlPct": 0.0,
+          "status": "OPEN",
+          "committeeScore": 95,
+          "auditNote": "Ancla Barbell (60%): devenga interés diario libre de riesgo."
+        },
+        {
+          "id": "wk1-carry-sol",
+          "category": "delta_neutral",
+          "ticker": "SOL-CARRY",
+          "ccxtSymbol": "SOL/USDT:USDT",
+          "title": "Carry Spot+Short Perp SOL/USDT (Binance)",
+          "allocatedUsd": 5.0,
+          "entryMetricLabel": "0.0076%/8h (8.3% APY)",
+          "currentMetricLabel": "0.0076%/8h (8.3% APY)",
+          "entryValue": 0.0076,
+          "currentValue": 0.0076,
+          "entrySpotPrice": 59.92,
+          "pnlUsd": 0.0,
+          "pnlPct": 0.0,
+          "settlementsCount": 0,
+          "status": "OPEN",
+          "committeeScore": 48,
+          "auditNote": "Abierta a ciegas: se sumarán los pagos reales de funding cada 8h en Binance."
+        },
+        {
+          "id": "wk1-carry-eth",
+          "category": "delta_neutral",
+          "ticker": "ETH-CARRY",
+          "ccxtSymbol": "ETH/USDT:USDT",
+          "title": "Carry Spot+Short Perp ETH/USDT (Binance)",
+          "allocatedUsd": 5.0,
+          "entryMetricLabel": "0.0043%/8h (4.8% APY)",
+          "currentMetricLabel": "0.0043%/8h (4.8% APY)",
+          "entryValue": 0.0043,
+          "currentValue": 0.0043,
+          "entrySpotPrice": 1432.77,
+          "pnlUsd": 0.0,
+          "pnlPct": 0.0,
+          "settlementsCount": 0,
+          "status": "OPEN",
+          "committeeScore": 43,
+          "auditNote": "Abierta a ciegas: se sumarán los pagos reales de funding cada 8h en Binance."
+        },
+        {
+          "id": "wk1-sat-cash",
+          "category": "dry_powder",
+          "ticker": "SAT-LIQUIDITY",
+          "title": "Munición Satélite en Espera (T-Bills 4.5% APY)",
+          "allocatedUsd": 30.0,
+          "entryMetricLabel": "4.50% APY",
+          "currentMetricLabel": "4.50% APY",
+          "entryValue": 1.0,
+          "currentValue": 1.0,
+          "pnlUsd": 0.0,
+          "pnlPct": 0.0,
+          "status": "OPEN",
+          "committeeScore": 88,
+          "auditNote": "Capital no forzado: rinde 4.5% anual mientras espera catalizadores A+."
+        }
+      ],
+      "summary": {
+        "currentTotalValue": 100.0,
+        "totalPnlUsd": 0.0,
+        "totalReturnPct": 0.0,
+        "passiveBenchmarkValue": 100.0,
+        "passiveBenchmarkPnlUsd": 0.0,
+        "alphaVsBenchmarkUsd": 0.0,
+        "winnersCount": 0,
+        "losersCount": 0,
+        "activeRiskPositions": 2
+      }
+    },
+    "completedWeeks": []
+  }
 }

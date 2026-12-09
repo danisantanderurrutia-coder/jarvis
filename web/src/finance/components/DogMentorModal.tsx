@@ -34,14 +34,14 @@ export const DogMentorModal = ({ isOpen, onClose }: DogMentorModalProps) => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/40 backdrop-blur-md animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/40 backdrop-blur-md animate-in fade-in duration-200">
       <div className="hud-panel rounded-3xl w-full max-w-6xl max-h-[92vh] flex flex-col shadow-[0_0_60px_rgba(34,211,238,0.4)] overflow-hidden">
         {/* Modal Top Bar */}
         <div className="px-6 py-4 hud-card-inner border-b border-cyan-400/40 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl overflow-hidden border-2 border-cyan-300 shadow-[0_0_20px_rgba(34,211,238,0.7)]">
               <img
-                src="/dog_quant_jarvis.jpg"
+                src="./dog_quant_jarvis.jpg"
                 alt="Jarvis Dog Mentor"
                 className="w-full h-full object-cover"
               />
@@ -74,11 +74,11 @@ export const DogMentorModal = ({ isOpen, onClose }: DogMentorModalProps) => {
             <div className="relative rounded-2xl overflow-hidden border border-cyan-400/50 hud-card-inner p-4 shadow-lg group">
               <div className="w-full aspect-square rounded-xl overflow-hidden relative mb-3 border border-cyan-400/40 shadow-inner">
                 <img
-                  src="/dog_quant_jarvis.jpg"
+                  src="./dog_quant_jarvis.jpg"
                   alt="Jarvis Dog Mentor"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-80" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80" />
                 <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[11px] font-mono text-cyan-300">
                   <span className="hud-card-inner px-2 py-0.5 rounded-md border border-cyan-400/50">
                     STATUS: ONLINE

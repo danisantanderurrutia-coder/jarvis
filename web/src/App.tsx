@@ -127,10 +127,17 @@ export function App() {
           />
         </div>
 
-        {/* MODO 2: DASHBOARD DE INVERSIONES */}
+        {/* MODO 2: DASHBOARD DE INVERSIONES (HUD HOLOGRÁFICO FULL-WIDTH) */}
         {mode === 'finance' && (
-          <div className="w-full h-full pt-20 px-6 pb-8 overflow-y-auto bg-[#090d16]/95 backdrop-blur-2xl">
-            <div className="max-w-7xl mx-auto">
+          <div className="hud-quant-scope relative w-full h-full overflow-y-auto select-text">
+            <div
+              className="fixed inset-0 z-0 bg-cover bg-center bg-no-repeat pointer-events-none"
+              style={{ backgroundImage: `url('./stark_batcave_lab_bg.jpg')` }}
+            >
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/45 to-black/65" />
+              <div className="absolute inset-0 hud-grid-overlay opacity-40" />
+            </div>
+            <div className="relative z-10 w-full pt-20 px-4 sm:px-8 pb-12">
               <FinancePanel />
             </div>
           </div>

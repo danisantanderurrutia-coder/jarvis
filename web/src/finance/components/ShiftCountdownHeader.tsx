@@ -131,6 +131,42 @@ export const ShiftCountdownHeader = ({
             <p className="text-xs text-slate-200 line-clamp-1">
               {sentinelFeed?.verdictSummary || 'Monitoreo de Funding Rates y contratos convexos en vivo.'}
             </p>
+            {sentinelFeed?.marketRegime && (
+              <div className="mt-2 flex flex-wrap items-center gap-2.5 text-[11px] font-mono">
+                <span className="px-2 py-0.5 rounded-md hud-card-inner border border-cyan-400/40 text-cyan-200 font-bold">
+                  RÉGIMEN: <strong className="text-white">{sentinelFeed.marketRegime.label}</strong>
+                </span>
+                {/* Micro-gauge SVG horizontal (MIEDO -> EUFORIA) */}
+                <div className="flex items-center gap-1.5" title={sentinelFeed.marketRegime.summary}>
+                  <span className="text-[9px] text-rose-300 font-bold">MIEDO</span>
+                  <svg width="86" height="10" viewBox="0 0 86 10" className="overflow-visible">
+                    <defs>
+                      <linearGradient id="regimeBar" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stopColor="#fb7185" />
+                        <stop offset="50%" stopColor="#fbbf24" />
+                        <stop offset="100%" stopColor="#34d399" />
+                      </linearGradient>
+                    </defs>
+                    <rect x="0" y="3" width="86" height="4" rx="2" fill="url(#regimeBar)" opacity="0.45" />
+                    <circle
+                      cx={Math.max(4, Math.min(82, (sentinelFeed.marketRegime.score / 100) * 86))}
+                      cy="5"
+                      r="4"
+                      fill="#22d3ee"
+                      stroke="#08182e"
+                      strokeWidth="1.5"
+                    />
+                  </svg>
+                  <span className="text-[9px] text-emerald-300 font-bold">EUFORIA</span>
+                </div>
+                <span className="text-[10px] text-cyan-200/80 hidden xl:inline">
+                  {sentinelFeed.marketRegime.fearGreedValue !== null
+                    ? `F&G ${sentinelFeed.marketRegime.fearGreedValue}`
+                    : 'F&G n/d'}{' '}
+                  · Funding medio {sentinelFeed.marketRegime.avgFundingApyPct.toFixed(1)}% APY
+                </span>
+              </div>
+            )}
           </div>
         </div>
 

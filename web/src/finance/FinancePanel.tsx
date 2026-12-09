@@ -278,30 +278,30 @@ export function FinancePanel() {
           isRefreshing={isRefreshing}
         />
 
-        {/* Header HUD Bar */}
-        <div className="border border-cyan-400/50 bg-slate-950/70 backdrop-blur-xl rounded-2xl p-4 shadow-[0_4px_30px_rgba(6,182,212,0.25)] flex flex-wrap items-center justify-between gap-4">
+        {/* Compact Cockpit Top Bar: Terminal Title + Actions (Transparent HUD Glass) */}
+        <div className="hud-panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-cyan-400 via-sky-500 to-indigo-600 flex items-center justify-center shadow-[0_0_30px_rgba(34,211,238,0.7)] border-2 border-cyan-300">
-              <Sparkles className="w-6 h-6 text-black animate-pulse" />
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-cyan-400 via-sky-500 to-indigo-600 flex items-center justify-center shadow-[0_0_30px_rgba(34,211,238,0.7)] border border-cyan-300">
+              <Sparkles className="w-5 h-5 text-black animate-pulse" />
             </div>
             <div>
               <div className="flex items-center gap-2.5">
-                <h1 className="font-black text-lg sm:text-xl tracking-tight text-white flex items-center gap-2 text-neon-cyan">
+                <h1 className="font-black text-base sm:text-lg tracking-tight text-white flex items-center gap-2 text-neon-cyan">
                   HOLOGRAPHIC QUANT TERMINAL
                 </h1>
-                <span className="text-[10px] font-mono uppercase bg-cyan-950/80 text-cyan-300 border border-cyan-400 px-2.5 py-0.5 rounded-full font-bold shadow-[0_0_15px_rgba(34,211,238,0.4)]">
-                  HUD v5.4 ONLINE
+                <span className="text-[10px] font-mono uppercase hud-card-inner text-cyan-300 border border-cyan-400/60 px-2 py-0.5 rounded-full font-bold">
+                  HUD v5.5
                 </span>
               </div>
-              <p className="text-xs text-slate-200 hidden md:block flex items-center gap-2 font-mono">
-                <Cpu className="w-3.5 h-3.5 text-cyan-400 inline" /> TELEMETRÍA ASIMÉTRICA: 60% PÓLVORA SECA ($60 T-BILLS) + SATÉLITES CONVEXOS
+              <p className="text-[11px] text-slate-200 hidden md:flex items-center gap-1.5 font-mono">
+                <Cpu className="w-3.5 h-3.5 text-cyan-400 inline" /> 60% PÓLVORA SECA ($60 T-BILLS) + 40% SATÉLITES CONVEXOS
               </p>
             </div>
           </div>
 
           {/* Header Right Actions */}
-          <div className="flex items-center gap-3">
-            <div className="hidden lg:flex items-center gap-3 bg-slate-950/70 border border-cyan-400/50 px-3.5 py-1.5 rounded-xl font-mono text-xs shadow-[0_0_20px_rgba(6,182,212,0.2)]">
+          <div className="flex items-center gap-2.5">
+            <div className="hidden lg:flex items-center gap-2 hud-card-inner border border-cyan-400/50 px-3 py-1.5 rounded-xl font-mono text-xs">
               <span className="text-cyan-200 uppercase font-bold text-[11px]">Retorno:</span>
               <span
                 className={`font-black ${
@@ -315,7 +315,7 @@ export function FinancePanel() {
             {/* "(i)" Button */}
             <button
               onClick={() => setIsInfoOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-slate-950/70 hover:bg-cyan-950/80 text-cyan-300 border border-cyan-400/60 hover:border-cyan-300 transition-all shadow-[0_0_20px_rgba(34,211,238,0.3)] active:scale-95"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold hud-card-inner hover:bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 hover:border-cyan-300 transition-all active:scale-95"
               title="Información y guía de arquitectura"
             >
               <Info className="w-4 h-4 text-cyan-400" />
@@ -325,18 +325,18 @@ export function FinancePanel() {
             {/* "(?)" Cyber-Jarvis Dog Mentor Button */}
             <button
               onClick={() => setIsDogMentorOpen(true)}
-              className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white border-2 border-cyan-300 shadow-[0_0_30px_rgba(34,211,238,0.6)] transition-all active:scale-95 group"
+              className="flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-black bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white border border-cyan-300 shadow-[0_0_24px_rgba(34,211,238,0.5)] transition-all active:scale-95"
               title="Abrir Mentor Cyber-Jarvis Dog"
             >
               <div className="w-5 h-5 rounded-full overflow-hidden border border-cyan-200 shadow-sm">
                 <img src="./dog_quant_jarvis.jpg" alt="Dog" className="w-full h-full object-cover" />
               </div>
-              <span className="drop-shadow-[0_0_8px_rgba(0,0,0,0.8)]">Mentor Perrito (?)</span>
+              <span>Mentor (?)</span>
             </button>
 
             <button
               onClick={handleReset}
-              className="p-2 sm:px-3 sm:py-2 rounded-xl text-xs font-semibold bg-slate-950/70 hover:bg-slate-900 text-slate-300 hover:text-white border border-cyan-400/40 transition-all shadow-[0_0_15px_rgba(6,182,212,0.2)]"
+              className="p-2 rounded-xl text-xs font-semibold hud-card-inner hover:bg-cyan-500/20 text-slate-300 hover:text-white border border-cyan-400/40 transition-all"
               title="Restablecer saldo a $100 iniciales"
             >
               <RotateCcw className="w-3.5 h-3.5 text-cyan-300" />
@@ -415,10 +415,29 @@ export function FinancePanel() {
 
         {/* Module 2: Asymmetric Wallet */}
         <section>
-          <AsymmetricWallet segments={dynamicSegments} currentBalance={portfolioState.cashBalance} />
+          <AsymmetricWallet
+            segments={dynamicSegments}
+            currentBalance={portfolioState.cashBalance}
+            favoredSegment={sentinelFeed?.marketRegime?.favoredSegment}
+            regimeLabel={sentinelFeed?.marketRegime?.label}
+          />
         </section>
 
-        {/* Module 3: Decision Console (AM/PM) */}
+        {/* Module 3: Weekly Blind Forward Testing ($100 Domingo -> Domingo) */}
+        <section>
+          <WeeklyForwardTracker
+            currentBalance={portfolioState.cashBalance}
+            openPositions={portfolioState.openPositions || []}
+            currentWeek={portfolioState.currentWeek}
+            weeklyLab={sentinelFeed?.weeklyLab}
+            history={portfolioState.history}
+            onRefreshFeed={() => fetchSentinelFeed(false)}
+            onResolvePosition={handleResolvePosition}
+            onResetWeeklySprint={handleResetWeeklySprint}
+          />
+        </section>
+
+        {/* Module 4: Decision Console (AM/PM) */}
         <section>
           <TurnConsole
             opportunities={opportunities}
@@ -427,17 +446,6 @@ export function FinancePanel() {
             onShiftChange={setActiveShift}
             onExecuteThesis={handleExecuteThesis}
             onDiscardThesis={handleDiscardThesis}
-          />
-        </section>
-
-        {/* Module 3.5: Weekly Forward Testing Tracker ($100 Base) */}
-        <section>
-          <WeeklyForwardTracker
-            currentBalance={portfolioState.cashBalance}
-            openPositions={portfolioState.openPositions || []}
-            currentWeek={portfolioState.currentWeek}
-            onResolvePosition={handleResolvePosition}
-            onResetWeeklySprint={handleResetWeeklySprint}
           />
         </section>
 

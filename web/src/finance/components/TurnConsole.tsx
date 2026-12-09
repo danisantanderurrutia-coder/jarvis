@@ -204,6 +204,82 @@ export const TurnConsole = ({
               <span className="text-cyan-400">Catalizador temporal:</span>
               <span className="text-white font-semibold">{activeOpp.catalystDate}</span>
             </div>
+
+            {/* Comité Multi-Agente (Bull / Bear / Risk Manager) */}
+            {activeOpp.agentCommittee && (
+              <div className="mt-4 pt-3 border-t border-cyan-400/25">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-cyan-300">
+                    Mesa de Debate Multi-Agente (TradingAgents / Kelly)
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-mono text-slate-300">
+                      Convicción: <strong className="text-white">{activeOpp.agentCommittee.convictionScore}/100</strong>
+                    </span>
+                    <svg width="70" height="8" viewBox="0 0 70 8" aria-label="Convicción">
+                      {Array.from({ length: 10 }).map((_, i) => {
+                        const active = (i + 1) * 10 <= activeOpp.agentCommittee!.convictionScore;
+                        const fill =
+                          activeOpp.agentCommittee!.convictionScore >= 70
+                            ? '#34d399'
+                            : activeOpp.agentCommittee!.convictionScore >= 45
+                            ? '#fbbf24'
+                            : '#fb7185';
+                        return (
+                          <rect
+                            key={i}
+                            x={i * 7}
+                            y="1"
+                            width="5"
+                            height="6"
+                            rx="1"
+                            fill={active ? fill : 'rgba(255,255,255,0.12)'}
+                          />
+                        );
+                      })}
+                    </svg>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-[11px]">
+                  <div className="hud-card-inner p-2.5 rounded-xl border-l-2 border-l-emerald-400 border-cyan-400/25">
+                    <span className="font-mono font-black text-emerald-300 block mb-0.5">AGENTE BULL</span>
+                    <p className="text-slate-200 leading-snug line-clamp-3">{activeOpp.agentCommittee.bull}</p>
+                  </div>
+                  <div className="hud-card-inner p-2.5 rounded-xl border-l-2 border-l-amber-400 border-cyan-400/25">
+                    <span className="font-mono font-black text-amber-300 block mb-0.5">AGENTE BEAR</span>
+                    <p className="text-slate-200 leading-snug line-clamp-3">{activeOpp.agentCommittee.bear}</p>
+                  </div>
+                  <div
+                    className={`hud-card-inner p-2.5 rounded-xl border-l-2 ${
+                      activeOpp.agentCommittee.riskManager.verdict === 'APROBADO'
+                        ? 'border-l-cyan-400 border-cyan-400/35'
+                        : activeOpp.agentCommittee.riskManager.verdict === 'PRECAUCIÓN'
+                        ? 'border-l-amber-400 border-amber-400/35'
+                        : 'border-l-rose-400 border-rose-400/45'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between mb-0.5 font-mono font-black">
+                      <span className="text-cyan-300">RISK VETO</span>
+                      <span
+                        className={
+                          activeOpp.agentCommittee.riskManager.verdict === 'APROBADO'
+                            ? 'text-emerald-300'
+                            : activeOpp.agentCommittee.riskManager.verdict === 'PRECAUCIÓN'
+                            ? 'text-amber-300'
+                            : 'text-rose-300'
+                        }
+                      >
+                        {activeOpp.agentCommittee.riskManager.verdict}
+                      </span>
+                    </div>
+                    <p className="text-slate-200 leading-snug line-clamp-3">
+                      {activeOpp.agentCommittee.riskManager.note}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Educational Note */}

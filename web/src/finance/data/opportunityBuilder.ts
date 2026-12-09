@@ -48,6 +48,7 @@ const fundingToOpportunity = (
     pedagogicalLesson:
       'En delta-neutral no adivinas la dirección del precio; cobras el "alquiler" que pagan los apalancados alcistas. El riesgo real son comisiones, base y que el funding se desplome.',
     source: f.isReference ? 'reference' : 'live',
+    agentCommittee: f.agentCommittee,
   };
 };
 
@@ -77,6 +78,7 @@ const polyToOpportunity = (
     pedagogicalLesson:
       'Un R:R alto permite ser rentable acertando menos de la mitad, pero solo con tickets pequeños y una probabilidad estimada mejor que la del mercado.',
     source: e.isReference ? 'reference' : 'live',
+    agentCommittee: e.agentCommittee,
   };
 };
 

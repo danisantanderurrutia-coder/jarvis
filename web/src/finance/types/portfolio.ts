@@ -27,6 +27,78 @@ export type OpportunityStatus = 'PENDING' | 'EXECUTED' | 'DISCARDED';
 // example: ejemplo pedagógico fijo | system: generada por la app (p. ej. preservar reserva)
 export type OpportunitySource = 'live' | 'reference' | 'example' | 'system';
 
+export interface AgentCommittee {
+  convictionScore: number;
+  bull: string;
+  bear: string;
+  riskManager: {
+    verdict: 'APROBADO' | 'PRECAUCIÓN' | 'VETADO';
+    maxTicketUsd: number;
+    kellyQuarterUsd: number;
+    note: string;
+  };
+}
+
+export interface MarketRegime {
+  score: number;
+  label: string;
+  favoredSegment: SegmentId;
+  fearGreedValue: number | null;
+  avgFundingApyPct: number;
+  summary: string;
+  isReference?: boolean;
+}
+
+export interface WeeklyBasketPosition {
+  id: string;
+  category: SegmentId;
+  ticker: string;
+  title: string;
+  allocatedUsd: number;
+  entryMetricLabel: string;
+  currentMetricLabel: string;
+  entryValue: number;
+  currentValue: number;
+  pnlUsd: number;
+  pnlPct: number;
+  settlementsCount?: number;
+  status: 'OPEN' | 'CLOSED';
+  committeeScore: number;
+  auditNote: string;
+}
+
+export interface WeeklyBasketSummary {
+  currentTotalValue: number;
+  totalPnlUsd: number;
+  totalReturnPct: number;
+  passiveBenchmarkValue: number;
+  passiveBenchmarkPnlUsd: number;
+  alphaVsBenchmarkUsd: number;
+  winnersCount: number;
+  losersCount: number;
+  activeRiskPositions: number;
+}
+
+export interface WeeklyBasket {
+  weekId: string;
+  weekNumber: number;
+  openedAt: string;
+  targetCloseAt: string;
+  lastAuditedAt: string;
+  closedAt?: string;
+  status: 'ACTIVE' | 'CLOSED';
+  regimeAtOpen: string;
+  initialCapital: number;
+  daysElapsed: number;
+  positions: WeeklyBasketPosition[];
+  summary: WeeklyBasketSummary;
+}
+
+export interface WeeklyLabState {
+  activeBasket: WeeklyBasket | null;
+  completedWeeks: WeeklyBasket[];
+}
+
 export interface TurnOpportunity {
   id: string;
   shift: ShiftType;
@@ -45,6 +117,7 @@ export interface TurnOpportunity {
   expectedLossOnLoss: number;
   pedagogicalLesson: string;
   source: OpportunitySource;
+  agentCommittee?: AgentCommittee;
 }
 
 export interface JournalEntry {
@@ -113,12 +186,14 @@ export interface SentinelLiveFeed {
   trafficLight: 'VERDE' | 'ROJO' | 'AMARILLO';
   verdictTitle: string;
   verdictSummary: string;
+  marketRegime?: MarketRegime;
   cryptoFunding: {
     symbol: string;
     fundingRate8hPct: number;
     apyPct: number;
     isAttractive: boolean;
     isReference?: boolean;
+    agentCommittee?: AgentCommittee;
   }[];
   polymarketEvents: {
     id: string;
@@ -129,5 +204,7 @@ export interface SentinelLiveFeed {
     riskReward: string;
     isAttractive: boolean;
     isReference?: boolean;
+    agentCommittee?: AgentCommittee;
   }[];
+  weeklyLab?: WeeklyLabState;
 }
