@@ -137,9 +137,9 @@ export const toggleHygiene = (id: string) =>
 /* ── 5. Learning Hub ─────────────────────────── */
 export const getLearningHub = () => get<any[]>('/api/learning-hub');
 
-/* ── 6. Web Fleet & 4-Role Inspector (Documents + GitHub + Live URL) ── */
+/* ── 6. Web Fleet & 5-Role Inspector (Documents + GitHub + Live URL) ── */
 export type SiteProfile = 'commercial' | 'portfolio' | 'academic';
-export type SentinelRoleKey = 'ciso' | 'dpo_legal' | 'ux_a11y' | 'growth_seo';
+export type SentinelRoleKey = 'ciso' | 'dpo_legal' | 'ux_a11y' | 'growth_seo' | 'infra_sre';
 
 export interface FleetProject {
   id: string;
@@ -208,6 +208,7 @@ export interface WebQualityReport {
     dpo_legal: number;
     ux_a11y: number;
     growth_seo: number;
+    infra_sre?: number;
   };
   pillars: {
     security: number;
@@ -227,6 +228,14 @@ export interface WebQualityReport {
     cookie_consent: boolean;
     privacy_policy: boolean;
     forms_count: number;
+    infra_is_fullstack?: boolean;
+    auth_provider?: boolean;
+    rls_detected?: boolean;
+    rate_limit_detected?: boolean;
+    redis_detected?: boolean;
+    async_queue_detected?: boolean;
+    observability_detected?: boolean;
+    load_test_detected?: boolean;
   };
   meta_snapshot: {
     title: string;
@@ -268,6 +277,44 @@ export const auditFleetProject = (payload: {
 
 export const auditAllFleet = (limit = 30) =>
   post<{ audited_count: number; average_score: number; reports: WebQualityReport[] }>('/api/fleet/audit-all', { limit });
+
+export interface SmokeTestResult {
+  url: string;
+  total_requests: number;
+  concurrency: number;
+  duration_ms: number;
+  rps: number;
+  ok_count: number;
+  rate_limited_count: number;
+  client_error_count: number;
+  server_error_count: number;
+  network_error_count: number;
+  status_breakdown: Record<string, number>;
+  latency_ms: {
+    min: number;
+    p50: number;
+    p95: number;
+    max: number;
+    avg: number;
+  };
+  headers_detected: {
+    rate_limit_headers: string[];
+    cache_control: string;
+    cdn_cache_status: string;
+    retry_after: string;
+  };
+  grade_tone: 'pass' | 'warn' | 'fail';
+  verdict: string;
+  signals: string[];
+  k6_script: string;
+}
+
+export const runSmokeTest = (payload: {
+  url: string;
+  total_requests?: number;
+  concurrency?: number;
+  timeout_s?: number;
+}) => post<SmokeTestResult>('/api/fleet/smoke-test', payload);
 
 /* ── 7. Backend health probe ─────────────────── */
 export const probeBackend = async (): Promise<boolean> => {

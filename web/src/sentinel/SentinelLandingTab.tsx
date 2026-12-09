@@ -7,11 +7,11 @@
 import { useState } from 'react'
 import {
   Shield, Scale, Eye, Rocket, Fingerprint, ArrowRight, Globe,
-  FolderGit2, GitBranch, CheckCircle2, Sparkles, Lock, FileText, Code2,
+  FolderGit2, GitBranch, CheckCircle2, Sparkles, Lock, FileText, Code2, Cpu,
 } from 'lucide-react'
 import type { SiteProfile, SentinelRoleKey } from './api'
 
-export type AvatarPersonaId = 'ciso' | 'dpo_legal' | 'ux_a11y' | 'growth_seo' | 'ghost_osint'
+export type AvatarPersonaId = 'ciso' | 'dpo_legal' | 'ux_a11y' | 'growth_seo' | 'infra_sre' | 'ghost_osint'
 
 interface PersonaSpec {
   id: AvatarPersonaId
@@ -152,8 +152,36 @@ const PERSONAS: PersonaSpec[] = [
     icon: Rocket,
   },
   {
+    id: 'infra_sre',
+    code: 'ROL 05 // INFRA & SRE',
+    hatName: 'Casco de Arquitecto SRE & Visor de Latencia',
+    roleTitle: 'SENTINEL // INFRA & SRE',
+    subtitle: 'Backend Hardening, Auth Real, RLS, Rate Limits, Redis, Colas & Load Tests',
+    hallmarkSkillBadge: 'SDLC // PRODUCTION READINESS',
+    hallmarkGateNote: 'Lleva tus apps más allá del vibecoding: exige Auth real, Row Level Security, Rate Limits en IA, caché Redis, colas y Smoke/Load Tests.',
+    skillChips: ['Floor: Auth + RLS', 'Rate Limit + IA', 'Mini-Runner k6'],
+    accentHex: '#2dd4bf',
+    secondaryHex: '#0d9488',
+    badgeBg: 'bg-teal-500/15 text-teal-300 border-teal-500/40',
+    borderTone: 'border-teal-500/40 shadow-[0_0_30px_rgba(45,212,191,0.16)]',
+    policyQuote:
+      '«Que funcione en localhost no significa que esté lista para producción: Auth real (Clerk/Firebase), RLS en base de datos, Rate Limits en endpoints de IA, Redis, colas asíncronas y pruebas de carga.»',
+    checksIncluded: [
+      'Gate FLOOR: Proveedor Auth real (Clerk / Firebase / Supabase Auth) y Row Level Security (RLS) en DB',
+      'Gate FLOOR: Rate Limiting en login/registro/IA + escaneo de secretos en bundles dist/ y npm audit',
+      'Validación de inputs (Zod/Pydantic), firma de webhooks y cabeceras Cache-Control / RateLimit en vivo',
+      'Arquitectura escalable: caché Redis para consultas repetidas y colas asíncronas (BullMQ/Celery/Inngest)',
+      'Mini-Runner integrado: ráfaga HTTP concurrente con latencia p50/p95, detección 429 y script k6 pre-lanzamiento',
+    ],
+    primaryActionLabel: 'Auditar Infra, SDLC & Smoke Runner',
+    targetTab: 'fleet',
+    fleetRoleFilter: 'infra_sre',
+    secondaryAction: { label: 'Guía SDLC en Academia', tab: 'intel' },
+    icon: Cpu,
+  },
+  {
     id: 'ghost_osint',
-    code: 'ROL 05 // GHOST PRIVACY',
+    code: 'ROL 06 // GHOST PRIVACY',
     hatName: 'Fedora Cyber-Noir & Antifaz Zero-Knowledge',
     roleTitle: 'SENTINEL // GHOST OSINT',
     subtitle: 'Huella Digital Personal, Brechas HIBP k-Anonymity & Blindaje',
@@ -322,6 +350,21 @@ function SentinelMorphAvatar({ persona }: { persona: PersonaSpec }) {
           </g>
         )}
 
+        {persona.id === 'infra_sre' && (
+          <g>
+            {/* Visor telemétrico de latencia p95 / carga SRE */}
+            <rect x="92" y="109" width="76" height="20" rx="5" fill="#042f2e" stroke={c1} strokeWidth="2" />
+            <polyline
+              points="98,122 108,122 114,113 121,125 129,115 137,121 162,121"
+              fill="none"
+              stroke="#5eead4"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </g>
+        )}
+
         {persona.id === 'ghost_osint' && (
           <g>
             {/* Antifaz Sigiloso Cyber-Noir k-Anonymity */}
@@ -438,7 +481,47 @@ function SentinelMorphAvatar({ persona }: { persona: PersonaSpec }) {
           </g>
         )}
 
-        {/* SKIN 5: GHOST OSINT — Sombrero Fedora Cyber-Noir */}
+        {/* SKIN 5: INFRA & SRE — Casco de Ingeniero SRE con Antena Dual + Insignia Rack/Pulso */}
+        {persona.id === 'infra_sre' && (
+          <g>
+            {/* Casco protector SRE */}
+            <path
+              d="M78 98 C78 60, 182 60, 182 98 L174 103 L86 103 Z"
+              fill="#042f2e"
+              stroke={c1}
+              strokeWidth="2.4"
+            />
+            {/* Banda central cromada de arquitectura */}
+            <rect x="122" y="64" width="16" height="36" rx="4" fill="#0f766e" stroke="#99f6e4" strokeWidth="1.5" />
+            {/* Visera de ingeniería */}
+            <path d="M84 98 Q130 90 176 98 L172 106 Q130 100 88 106 Z" fill="#090d16" stroke={c1} strokeWidth="1.8" />
+            {/* Insignia flotante: Rack / Rate Limit Guard */}
+            <g transform="translate(186, 146)">
+              <rect x="2" y="4" width="40" height="40" rx="9" fill="#042f2e" stroke={c1} strokeWidth="2" />
+              <rect x="9" y="12" width="26" height="6" rx="2" fill={c1} />
+              <rect x="9" y="21" width="26" height="6" rx="2" fill="#99f6e4" opacity="0.85" />
+              <rect x="9" y="30" width="16" height="6" rx="2" fill={c1} />
+              <circle cx="32" cy="33" r="3" fill="#fbbf24" />
+            </g>
+          </g>
+        )}
+
+        {/* SKIN 6: GHOST OSINT — Sombrero Fedora Cyber-Noir */}
+        {persona.id === 'infra_sre' && (
+          <g>
+            {/* Visor telemétrico de latencia p95 / carga SRE */}
+            <rect x="92" y="109" width="76" height="20" rx="5" fill="#042f2e" stroke={c1} strokeWidth="2" />
+            <polyline
+              points="98,122 108,122 114,113 121,125 129,115 137,121 162,121"
+              fill="none"
+              stroke="#5eead4"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </g>
+        )}
+
         {persona.id === 'ghost_osint' && (
           <g>
             {/* Copa abollada clásica de Fedora */}
@@ -517,7 +600,7 @@ export function SentinelLandingTab({
               DOCTRINA MULTIRROL // SELECCIONA EL SOMBRERO DE SENTINEL
             </div>
             <h2 className="text-base sm:text-lg font-bold text-white mt-0.5">
-              Un Guardián, Cinco Títulos Especializados de Inspección
+              Un Guardián, Seis Títulos Especializados de Inspección
             </h2>
           </div>
 
@@ -618,7 +701,7 @@ export function SentinelLandingTab({
           <div>
             <div className="text-xs font-bold text-white flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-cyan-400" />
-              <span>Entregar Sitio Web a Sentinel (Evaluación Simultánea con los 4 Títulos Web)</span>
+              <span>Entregar Sitio Web a Sentinel (Evaluación Simultánea con los 5 Títulos Web)</span>
             </div>
             <p className="text-[11px] text-slate-400 mt-0.5">
               Elige primero la naturaleza de la web para ajustar la vara de medir (ej. no exigir Meta Pixel ni Política de Reembolsos a un museo o tesis).

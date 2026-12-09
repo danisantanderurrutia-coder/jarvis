@@ -108,8 +108,8 @@ export function SentinelPanel() {
   }, [checkHealth])
 
   const tabs: { id: SubTab; label: string; icon: typeof Globe; badge?: string }[] = [
-    { id: 'landing', label: 'Cuartel & Roles', icon: Sparkles, badge: '5 Sombreros' },
-    { id: 'fleet', label: 'Mis Webs (4 Roles)', icon: FolderGit2, badge: 'PC · GitHub · Web' },
+    { id: 'landing', label: 'Cuartel & Roles', icon: Sparkles, badge: '6 Sombreros' },
+    { id: 'fleet', label: 'Mis Webs (5 Roles)', icon: FolderGit2, badge: 'PC · GitHub · Web' },
     { id: 'audit', label: 'Auditor URL & Parches', icon: Globe },
     { id: 'footprint', label: 'Huella & OSINT', icon: Fingerprint },
     { id: 'hygiene', label: 'Higiene (7 Controles)', icon: ShieldCheck },

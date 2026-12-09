@@ -447,6 +447,15 @@ const SOURCES_REGISTRY: SourceItem[] = [
     link: 'https://github.com/nutlope/hallmark',
     icon: Code2,
   },
+  {
+    name: 'OWASP API Security Top 10 & Grafana k6 Docs',
+    category: 'Backend Hardening, RLS & Load Testing',
+    description: 'Guía de madurez SDLC para llevar web-apps más allá del vibecoding: Auth real, Row Level Security (RLS), Rate Limiting en IA, Redis, colas asíncronas, npm audit, scan dist/ y Mini-Runner HTTP.',
+    integratedModule: 'SENTINEL // INFRA & SRE + Mini-Runner',
+    standards: 'OWASP API1–API4 / SDLC PRR',
+    link: 'https://owasp.org/API-Security/',
+    icon: ShieldCheck,
+  },
 ]
 
 /* ════════════════════════════════════════════════════════════════
@@ -491,8 +500,33 @@ const TACTICAL_GUIDES: TacticalGuide[] = [
     codeSnippet: `/* En lugar de transition-all, especifica propiedades: */\n.btn { transition: color 180ms ease, background-color 180ms ease, transform 180ms ease; }\n\n@media (prefers-reduced-motion: reduce) {\n  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }\n}`,
   },
   {
+    id: 'infra-sre-sdlc',
+    title: 'INFRA & SRE + Mini-Runner: Del Vibecoding a Producción',
+    subtitle: 'Auth real, RLS, Rate Limits en IA, Redis, Colas y Smoke/Load Test',
+    module: 'ROL 05 // INFRA & SRE',
+    overview: 'Auditoría backend y de infraestructura SDLC para verificar que tu web-app resista usuarios reales sin fugas de base de datos, facturas descontroladas de IA ni caídas por concurrencia.',
+    icon: ShieldCheck,
+    steps: [
+      {
+        label: '1. Auth Real + Row Level Security (RLS)',
+        instruction: 'Sentinel revisa en tu código si delegas el login en Clerk, Firebase Auth o Supabase Auth, y si tus tablas SQL/Supabase habilitan ENABLE ROW LEVEL SECURITY.',
+      },
+      {
+        label: '2. Rate Limit IA, Secretos en dist/ y npm audit',
+        instruction: 'Comprueba límites de tasa en rutas de login/IA, busca claves privadas accidentalmente compiladas en dist/.next y audita CVEs de Node/Python.',
+      },
+      {
+        label: '3. Mini-Runner SRE (Ráfaga Controlada)',
+        instruction: 'Desde la ficha de cualquier web con URL pública, selecciona Suave (12×3), Estándar (20×5) o Pico (40×10) y pulsa «Lanzar Smoke Test» para medir p50/p95, HTTP 429 y cabeceras Cache-Control, o copia el script k6.',
+        tip: 'Usa siempre el Mini-Runner bajo demanda sobre entornos propios antes de abrir campañas de tráfico.',
+      },
+    ],
+    codeTitle: 'Script k6 recomendado pre-lanzamiento',
+    codeSnippet: `k6 run loadtest.js  # Ejecuta 20-50 usuarios virtuales y valida p(95)<800ms y tasa de error <1%`,
+  },
+  {
     id: 'four-roles-inspector',
-    title: 'Inspección Integral en 4 Títulos (CISO · DPO · UX · SEO)',
+    title: 'Inspección Integral en 5 Títulos Web (CISO · DPO · UX · SEO · SRE)',
     subtitle: '18 reglas legales/UX + Search Console, Clarity y Pixel',
     module: 'MIS WEBS (4 ROLES)',
     overview: 'Cómo entregar una carpeta de tu PC, repositorio de GitHub o sitio publicado para que Sentinel lo evalúe con sus 4 sombreros especializados.',

@@ -15,11 +15,13 @@ import {
   Globe, FolderGit2, GitBranch, RefreshCw, ExternalLink, CheckCircle2,
   AlertTriangle, XCircle, Search, Shield, Scale, Eye, Rocket, Sparkles,
   Copy, Check, Layers, ArrowUpDown, Code2, Plus, Download, Upload, Trash2, HardDrive, ListChecks,
+  Cpu, Activity, Zap,
 } from 'lucide-react'
 import {
   getWebFleet,
   getSavedFleetEvaluations,
   auditFleetProject,
+  runSmokeTest,
   type FleetProject,
   type WebQualityReport,
   type QualityCheck,
@@ -27,6 +29,7 @@ import {
   type SentinelRoleKey,
   type ManualLaunchItem,
   type HallmarkGateTier,
+  type SmokeTestResult,
 } from './api'
 
 type FilterSource = 'all' | 'evaluated' | 'pending' | 'needs_work'
@@ -636,7 +639,36 @@ async function evaluateWebInBrowserFourRoles(
   ux = Math.max(0, Math.min(100, ux))
   growth = Math.max(0, Math.min(100, growth))
 
-  const overall = Math.round(ciso * 0.28 + dpo * 0.24 + ux * 0.24 + growth * 0.24)
+  // ── 5. INFRA & SRE (Fallback navegador) ──
+  let infra = 95
+  if (url && isOnline) {
+    if (responseMs > 1200) {
+      infra -= 12
+      checks.push({
+        pillar: 'infra_sre',
+        status: 'warn',
+        title: `Latencia inicial elevada (${responseMs} ms)`,
+        detail: 'Considera caché Redis / CDN y ejecuta un Smoke Test antes de escalar tráfico.',
+      })
+    } else {
+      checks.push({
+        pillar: 'infra_sre',
+        status: 'pass',
+        title: `Respuesta inicial ágil (${responseMs || '<50'} ms)`,
+        detail: 'Ejecuta el Mini-Runner de concurrencia y conecta el motor local :8765 para auditar RLS, Auth y Rate Limit en código.',
+      })
+    }
+  } else {
+    infra = 90
+    checks.push({
+      pillar: 'infra_sre',
+      status: 'pass',
+      title: 'Modo navegador: usa el motor local :8765 para auditar Auth, RLS, Rate Limits y dist/',
+      detail: 'En modo offline/GitHub Pages puedes usar igualmente el Mini-Runner HTTP y el checklist SDLC.',
+    })
+  }
+
+  const overall = Math.round(ciso * 0.24 + dpo * 0.2 + ux * 0.18 + growth * 0.18 + infra * 0.2)
   const [grade, verdict] = gradeFromScore(overall)
 
   const manualChecklist: ManualLaunchItem[] = [
@@ -682,6 +714,20 @@ async function evaluateWebInBrowserFourRoles(
       hint: 'Sin imágenes con copyright ajeno sin licencia.',
       auto_hint: false,
     },
+    {
+      id: 'infra_load_and_caps',
+      role: 'INFRA & SRE',
+      title: 'Smoke/Load Test ejecutado y límites de gasto (Spending Caps) activos en APIs de IA/Cloud',
+      hint: 'Usa el Mini-Runner o k6 y fija topes de facturación antes de lanzar.',
+      auto_hint: false,
+    },
+    {
+      id: 'infra_backups_dr',
+      role: 'INFRA & SRE',
+      title: 'Backups automáticos de DB, rollback y alertas de errores (Sentry / Uptime) verificados',
+      hint: 'Imprescindible si manejas datos de usuarios o pagos reales.',
+      auto_hint: false,
+    },
   ]
 
   for (const chk of checks) {
@@ -715,6 +761,7 @@ async function evaluateWebInBrowserFourRoles(
       dpo_legal: dpo,
       ux_a11y: ux,
       growth_seo: growth,
+      infra_sre: infra,
     },
     pillars: {
       security: ciso,
@@ -775,14 +822,13 @@ function gradeFromScore(overall: number): [string, string] {
 }
 
 function getRoleScores(rep: WebQualityReport) {
-  return (
-    rep.roles || {
-      ciso: rep.pillars.security,
-      dpo_legal: rep.pillars.security,
-      ux_a11y: rep.pillars.accessibility,
-      growth_seo: rep.pillars.seo,
-    }
-  )
+  return {
+    ciso: rep.roles?.ciso ?? rep.pillars.security,
+    dpo_legal: rep.roles?.dpo_legal ?? rep.pillars.security,
+    ux_a11y: rep.roles?.ux_a11y ?? rep.pillars.accessibility,
+    growth_seo: rep.roles?.growth_seo ?? rep.pillars.seo,
+    infra_sre: rep.roles?.infra_sre ?? 90,
+  }
 }
 
 export function WebFleetAuditorTab({
@@ -841,6 +887,10 @@ export function WebFleetAuditorTab({
   const [auditingAll, setAuditingAll] = useState(false)
   const [batchProgress, setBatchProgress] = useState<{ done: number; total: number } | null>(null)
   const [copiedKey, setCopiedKey] = useState<string | null>(null)
+  const [smokePreset, setSmokePreset] = useState<'soft' | 'standard' | 'spike'>('standard')
+  const [runningSmokeId, setRunningSmokeId] = useState<string | null>(null)
+  const [smokeResults, setSmokeResults] = useState<Record<string, SmokeTestResult>>({})
+  const [showK6ForId, setShowK6ForId] = useState<string | null>(null)
 
   const htmlFileInputRef = useRef<HTMLInputElement>(null)
   const importJsonRef = useRef<HTMLInputElement>(null)
@@ -1143,6 +1193,83 @@ export function WebFleetAuditorTab({
     setTimeout(() => setCopiedKey(null), 2000)
   }
 
+  const handleRunSmokeTest = async (proj: FleetProject) => {
+    const targetUrl = (proj.pages_url || '').trim()
+    if (!targetUrl.startsWith('http://') && !targetUrl.startsWith('https://')) return
+    const cfg =
+      smokePreset === 'soft'
+        ? { total_requests: 12, concurrency: 3 }
+        : smokePreset === 'spike'
+        ? { total_requests: 40, concurrency: 10 }
+        : { total_requests: 20, concurrency: 5 }
+
+    setRunningSmokeId(proj.id)
+    try {
+      let res: SmokeTestResult | null = null
+      if (online) {
+        res = await runSmokeTest({ url: targetUrl, ...cfg })
+      }
+      if (!res) {
+        // Fallback autónomo en navegador (hasta 12 peticiones rápidas)
+        const n = Math.min(12, cfg.total_requests)
+        const tStart = performance.now()
+        const probes = await Promise.all(
+          Array.from({ length: n }, async () => {
+            const t0 = performance.now()
+            try {
+              const r = await fetch(targetUrl, { mode: 'cors', cache: 'no-store' })
+              return { status: r.status, ms: performance.now() - t0 }
+            } catch {
+              return { status: 0, ms: performance.now() - t0 }
+            }
+          })
+        )
+        const wallMs = Math.max(1, Math.round(performance.now() - tStart))
+        const lats = probes.map((p) => p.ms).sort((a, b) => a - b)
+        const breakdown: Record<string, number> = {}
+        for (const p of probes) breakdown[String(p.status)] = (breakdown[String(p.status)] || 0) + 1
+        const okCount = probes.filter((p) => p.status >= 200 && p.status < 400).length
+        const rlCount = probes.filter((p) => p.status === 429).length
+        const srvErr = probes.filter((p) => p.status >= 500).length
+        const netErr = probes.filter((p) => p.status === 0).length
+        const p95 = Math.round(lats[Math.max(0, Math.ceil(0.95 * lats.length) - 1)] || 0)
+        res = {
+          url: targetUrl,
+          total_requests: n,
+          concurrency: n,
+          duration_ms: wallMs,
+          rps: Number((n / (wallMs / 1000)).toFixed(2)),
+          ok_count: okCount,
+          rate_limited_count: rlCount,
+          client_error_count: probes.filter((p) => p.status >= 400 && p.status < 500 && p.status !== 429).length,
+          server_error_count: srvErr,
+          network_error_count: netErr,
+          status_breakdown: breakdown,
+          latency_ms: {
+            min: Math.round(lats[0] || 0),
+            p50: Math.round(lats[Math.floor(lats.length / 2)] || 0),
+            p95,
+            max: Math.round(lats[lats.length - 1] || 0),
+            avg: Math.round(lats.reduce((a, b) => a + b, 0) / Math.max(1, lats.length)),
+          },
+          headers_detected: { rate_limit_headers: [], cache_control: '', cdn_cache_status: '', retry_after: '' },
+          grade_tone: srvErr > 0 || netErr > 0 ? 'fail' : rlCount > 0 ? 'pass' : 'pass',
+          verdict:
+            srvErr > 0 || netErr > 0
+              ? 'Errores o bloqueo CORS en ráfaga desde navegador'
+              : rlCount > 0
+              ? 'Rate Limiting 429 observado'
+              : 'Ráfaga de navegador completada sin 5xx',
+          signals: ['Ejecutado en modo navegador (enciende el motor :8765 para saltar CORS y leer cabeceras RateLimit/Cache).'],
+          k6_script: `import http from 'k6/http';\nimport { check, sleep } from 'k6';\nexport const options = { vus: 25, duration: '30s' };\nexport default function () {\n  const res = http.get('${targetUrl}');\n  check(res, { 'status 200 o 429': (r) => r.status === 200 || r.status === 429 });\n  sleep(0.3);\n}`,
+        }
+      }
+      setSmokeResults((prev) => ({ ...prev, [proj.id]: res! }))
+    } finally {
+      setRunningSmokeId(null)
+    }
+  }
+
   const stats = useMemo(() => {
     const vals = fleet.map((p) => reports[p.id]).filter(Boolean) as WebQualityReport[]
     const avg = vals.length ? Math.round(vals.reduce((acc, r) => acc + r.overall_score, 0) / vals.length) : 0
@@ -1359,10 +1486,11 @@ export function WebFleetAuditorTab({
             <Scale className="w-5 h-5 text-indigo-400" />
             <Eye className="w-5 h-5 text-emerald-400" />
             <Rocket className="w-5 h-5 text-amber-400" />
+            <Cpu className="w-5 h-5 text-teal-400" />
           </div>
           <div className="space-y-1.5 max-w-xl mx-auto">
             <h3 className="text-sm font-bold text-white">
-              Inspector de 4 Títulos Listo (`CISO` · `DPO & Legal` · `UX & A11y` · `Growth & SEO`)
+              Inspector de 5 Títulos Listo (`CISO` · `DPO & Legal` · `UX & A11y` · `Growth & SEO` · `Infra & SRE`)
             </h3>
             <p className="text-xs text-slate-400 leading-relaxed">
               Entrega arriba una URL, tu usuario de GitHub, un archivo <code className="font-mono">index.html</code> de tu ordenador
@@ -1392,12 +1520,12 @@ export function WebFleetAuditorTab({
             </div>
 
             <div className="panel p-4">
-              <div className="text-[10px] font-mono uppercase text-slate-400">Nota Media (4 Roles)</div>
+              <div className="text-[10px] font-mono uppercase text-slate-400">Nota Media (5 Roles)</div>
               <div className={`text-2xl font-black font-mono mt-1 ${stats.evaluated ? scoreTone(stats.avg) : 'text-slate-500'}`}>
                 {stats.evaluated ? stats.avg : '—'}
                 {stats.evaluated > 0 && <span className="text-xs text-slate-500">/100</span>}
               </div>
-              <div className="text-[10px] text-slate-500 mt-0.5">CISO · DPO · UX · SEO</div>
+              <div className="text-[10px] text-slate-500 mt-0.5">CISO · DPO · UX · SEO · SRE</div>
             </div>
 
             <div className="panel p-4">
@@ -1540,13 +1668,14 @@ export function WebFleetAuditorTab({
                     </div>
 
                     {roles && (
-                      <div className="grid grid-cols-4 gap-1.5 mt-2.5 pt-2 border-t border-white/[0.05] text-[9px] font-mono text-slate-400">
+                      <div className="grid grid-cols-5 gap-1.5 mt-2.5 pt-2 border-t border-white/[0.05] text-[9px] font-mono text-slate-400">
                         {(
                           [
                             ['CISO', roles.ciso],
                             ['DPO', roles.dpo_legal],
                             ['UX', roles.ux_a11y],
                             ['SEO', roles.growth_seo],
+                            ['SRE', roles.infra_sre],
                           ] as const
                         ).map(([lbl, val]) => (
                           <div key={lbl}>
@@ -1664,7 +1793,7 @@ export function WebFleetAuditorTab({
                         className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 text-white text-xs font-semibold transition"
                       >
                         <RefreshCw className={`w-3.5 h-3.5 ${auditingId === selectedProject.id ? 'animate-spin' : ''}`} />
-                        <span>{selectedReport ? 'Re-Auditar 4 Roles' : 'Ejecutar Evaluación'}</span>
+                        <span>{selectedReport ? 'Re-Auditar 5 Roles' : 'Ejecutar Evaluación'}</span>
                       </button>
                     </div>
                   </div>
@@ -1684,8 +1813,9 @@ export function WebFleetAuditorTab({
                         }[] = [
                           { id: 'ciso', title: 'CISO', sub: 'Seguridad & Embeds', val: r.ciso, icon: Shield, accent: 'border-cyan-500/40' },
                           { id: 'dpo_legal', title: 'DPO & LEGAL', sub: 'RGPD & 18 Reglas', val: r.dpo_legal, icon: Scale, accent: 'border-indigo-500/40' },
-                          { id: 'ux_a11y', title: 'UX & A11Y', sub: 'Teclado & Forms', val: r.ux_a11y, icon: Eye, accent: 'border-emerald-500/40' },
-                          { id: 'growth_seo', title: 'GROWTH & SEO', sub: 'GSC, Clarity & Robots', val: r.growth_seo, icon: Rocket, accent: 'border-amber-500/40' },
+                          { id: 'ux_a11y', title: 'UX & A11Y', sub: 'Anti-Slop & Forms', val: r.ux_a11y, icon: Eye, accent: 'border-emerald-500/40' },
+                          { id: 'growth_seo', title: 'GROWTH & SEO', sub: 'GSC, Clarity & DOM', val: r.growth_seo, icon: Rocket, accent: 'border-amber-500/40' },
+                          { id: 'infra_sre', title: 'INFRA & SRE', sub: 'Auth, RLS, Rate, k6', val: r.infra_sre, icon: Cpu, accent: 'border-teal-500/40' },
                         ]
                         return (
                           <div className="space-y-2">
@@ -1696,11 +1826,11 @@ export function WebFleetAuditorTab({
                                   onClick={() => setActiveRoleLens('all')}
                                   className="text-cyan-400 hover:underline"
                                 >
-                                  Mostrar los 4 Títulos
+                                  Mostrar los 5 Títulos
                                 </button>
                               )}
                             </div>
-                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
                               {cards.map(({ id, title, sub, val, icon: Icon, accent }) => {
                                 const active = activeRoleLens === id
                                 return (
@@ -1780,6 +1910,16 @@ export function WebFleetAuditorTab({
                               ['Meta Pixel', selectedReport.sensors.meta_pixel_connected],
                               ['Cookie Consent', selectedReport.sensors.cookie_consent],
                               ['Política Privacidad', selectedReport.sensors.privacy_policy],
+                              ...(selectedReport.sensors.infra_is_fullstack
+                                ? [
+                                    ['Auth Real', Boolean(selectedReport.sensors.auth_provider)],
+                                    ['DB RLS', Boolean(selectedReport.sensors.rls_detected)],
+                                    ['Rate Limit', Boolean(selectedReport.sensors.rate_limit_detected)],
+                                    ['Redis / Cache', Boolean(selectedReport.sensors.redis_detected)],
+                                    ['Colas Async', Boolean(selectedReport.sensors.async_queue_detected)],
+                                    ['Load Script', Boolean(selectedReport.sensors.load_test_detected)],
+                                  ]
+                                : []),
                             ].map(([label, ok]) => (
                               <span
                                 key={label as string}
@@ -1829,6 +1969,140 @@ export function WebFleetAuditorTab({
                               </div>
                             )
                           })}
+                        </div>
+                      )}
+
+                      {/* ── Mini-Runner: Smoke / Load Test HTTP Controlado (INFRA & SRE) ── */}
+                      {selectedProject.pages_url && (
+                        <div className="p-4 rounded-xl bg-teal-950/15 border border-teal-500/25 space-y-3">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                              <div className="text-xs font-bold text-teal-300 flex items-center gap-1.5">
+                                <Activity className="w-4 h-4" />
+                                <span>Mini-Runner SRE: Smoke & Burst Load Test Pre-Lanzamiento</span>
+                              </div>
+                              <p className="text-[11px] text-slate-400 mt-0.5">
+                                Lanza una ráfaga controlada contra <code className="font-mono text-slate-300">{selectedProject.pages_url}</code> para medir latencia <code className="font-mono">p50/p95</code>, detectar <code className="font-mono">429 Rate Limit</code>, cabeceras de caché y errores <code className="font-mono">5xx</code>.
+                              </p>
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <div className="flex items-center gap-1 bg-black/50 p-1 rounded-lg border border-white/[0.08] text-[10px] font-mono">
+                                {(
+                                  [
+                                    ['soft', 'Suave (12×3)'],
+                                    ['standard', 'Estándar (20×5)'],
+                                    ['spike', 'Pico (40×10)'],
+                                  ] as const
+                                ).map(([id, lbl]) => (
+                                  <button
+                                    key={id}
+                                    type="button"
+                                    onClick={() => setSmokePreset(id)}
+                                    className={`px-2 py-1 rounded transition ${
+                                      smokePreset === id
+                                        ? 'bg-teal-500/20 text-teal-300 border border-teal-500/40 font-bold'
+                                        : 'text-slate-400 hover:text-white'
+                                    }`}
+                                  >
+                                    {lbl}
+                                  </button>
+                                ))}
+                              </div>
+
+                              <button
+                                type="button"
+                                onClick={() => handleRunSmokeTest(selectedProject)}
+                                disabled={runningSmokeId === selectedProject.id}
+                                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 disabled:opacity-50 text-white text-xs font-semibold transition"
+                              >
+                                <Zap className={`w-3.5 h-3.5 ${runningSmokeId === selectedProject.id ? 'animate-pulse' : ''}`} />
+                                <span>{runningSmokeId === selectedProject.id ? 'Ejecutando ráfaga…' : 'Lanzar Smoke Test'}</span>
+                              </button>
+                            </div>
+                          </div>
+
+                          {smokeResults[selectedProject.id] && (() => {
+                            const sr = smokeResults[selectedProject.id]
+                            const toneBorder =
+                              sr.grade_tone === 'fail'
+                                ? 'border-rose-500/35 bg-rose-950/20 text-rose-200'
+                                : sr.grade_tone === 'warn'
+                                ? 'border-amber-500/35 bg-amber-950/20 text-amber-200'
+                                : 'border-emerald-500/35 bg-emerald-950/20 text-emerald-200'
+                            return (
+                              <div className="space-y-2.5 pt-1">
+                                <div className={`p-2.5 rounded-lg border text-xs font-medium flex flex-wrap items-center justify-between gap-2 ${toneBorder}`}>
+                                  <span>{sr.verdict}</span>
+                                  <span className="text-[11px] font-mono opacity-85">
+                                    {sr.total_requests} reqs · {sr.concurrency} hilos · {sr.duration_ms} ms
+                                  </span>
+                                </div>
+
+                                <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-[11px] font-mono">
+                                  <div className="p-2 rounded-lg bg-black/50 border border-white/[0.06]">
+                                    <div className="text-slate-400 text-[9px]">THROUGHPUT</div>
+                                    <div className="text-sm font-bold text-white">{sr.rps} req/s</div>
+                                  </div>
+                                  <div className="p-2 rounded-lg bg-black/50 border border-white/[0.06]">
+                                    <div className="text-slate-400 text-[9px]">LATENCIA p50 / p95</div>
+                                    <div className="text-sm font-bold text-teal-300">
+                                      {sr.latency_ms.p50} / {sr.latency_ms.p95} ms
+                                    </div>
+                                  </div>
+                                  <div className="p-2 rounded-lg bg-black/50 border border-white/[0.06]">
+                                    <div className="text-slate-400 text-[9px]">OK (2xx / 3xx)</div>
+                                    <div className="text-sm font-bold text-emerald-400">
+                                      {sr.ok_count}/{sr.total_requests}
+                                    </div>
+                                  </div>
+                                  <div className="p-2 rounded-lg bg-black/50 border border-white/[0.06]">
+                                    <div className="text-slate-400 text-[9px]">RATE LIMIT (429)</div>
+                                    <div className={`text-sm font-bold ${sr.rate_limited_count > 0 ? 'text-cyan-300' : 'text-slate-400'}`}>
+                                      {sr.rate_limited_count}
+                                    </div>
+                                  </div>
+                                  <div className="p-2 rounded-lg bg-black/50 border border-white/[0.06]">
+                                    <div className="text-slate-400 text-[9px]">ERRORES (5xx / RED)</div>
+                                    <div className={`text-sm font-bold ${sr.server_error_count + sr.network_error_count > 0 ? 'text-rose-400' : 'text-emerald-400'}`}>
+                                      {sr.server_error_count + sr.network_error_count}
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-slate-400">
+                                  <div className="space-y-0.5">
+                                    {sr.signals.map((sig, i) => (
+                                      <div key={i}>• {sig}</div>
+                                    ))}
+                                  </div>
+                                  <div className="flex items-center gap-1.5">
+                                    <button
+                                      type="button"
+                                      onClick={() => setShowK6ForId(showK6ForId === selectedProject.id ? null : selectedProject.id)}
+                                      className="px-2.5 py-1 rounded border border-teal-500/30 bg-teal-500/10 text-teal-300 hover:bg-teal-500/20"
+                                    >
+                                      {showK6ForId === selectedProject.id ? 'Ocultar script k6' : 'Ver script k6 completo'}
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => copySnippet(sr.k6_script, `k6-${selectedProject.id}`)}
+                                      className="px-2.5 py-1 rounded border border-white/10 bg-black/40 text-slate-200 hover:text-white flex items-center gap-1"
+                                    >
+                                      {copiedKey === `k6-${selectedProject.id}` ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                                      <span>{copiedKey === `k6-${selectedProject.id}` ? 'Copiado k6' : 'Copiar k6'}</span>
+                                    </button>
+                                  </div>
+                                </div>
+
+                                {showK6ForId === selectedProject.id && (
+                                  <pre className="p-2.5 rounded-lg bg-black/75 border border-white/[0.06] text-[10px] font-mono text-slate-300 overflow-x-auto whitespace-pre-wrap">
+                                    <code>{sr.k6_script}</code>
+                                  </pre>
+                                )}
+                              </div>
+                            )
+                          })()}
                         </div>
                       )}
 
@@ -1964,7 +2238,7 @@ export function WebFleetAuditorTab({
                     </>
                   ) : (
                     <div className="p-8 text-center text-xs text-slate-400 bg-black/30 rounded-xl border border-white/[0.05]">
-                      Pulsa <strong>«Ejecutar Evaluación»</strong> arriba a la derecha para analizar esta web con los 4 Títulos de Sentinel.
+                      Pulsa <strong>«Ejecutar Evaluación»</strong> arriba a la derecha para analizar esta web con los 5 Títulos de Sentinel.
                     </div>
                   )}
                 </div>
