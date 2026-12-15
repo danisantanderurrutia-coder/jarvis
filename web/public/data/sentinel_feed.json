@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T00:13:00.861809Z",
+  "generatedAt": "2026-12-15T15:35:56.617883Z",
   "currentShift": "PM",
   "dataMode": "live",
   "sources": {
@@ -10,72 +10,72 @@
   "verdictTitle": "Semáforo ROJO — Preservación en Pólvora Seca (PM)",
   "verdictSummary": "Sin anomalías que superen el filtro del Risk Manager. Mantener T-Bills (+4.5% APY).",
   "marketRegime": {
-    "score": 21,
+    "score": 19,
     "label": "MIEDO EXTREMO",
     "favoredSegment": "dry_powder",
     "fearGreedValue": 5,
-    "avgFundingApyPct": 4.46,
-    "summary": "Aversión al riesgo elevada (21/100): blindar el 60% en Pólvora Seca y solo picar contratos binarios muy castigados.",
+    "avgFundingApyPct": 2.25,
+    "summary": "Aversión al riesgo elevada (19/100): blindar el 60% en Pólvora Seca y solo picar contratos binarios muy castigados.",
     "isReference": false
   },
   "cryptoFunding": [
     {
       "symbol": "SOL/USDT",
       "ccxtSymbol": "SOL/USDT:USDT",
-      "fundingRate8hPct": 0.0076,
-      "apyPct": 8.34,
-      "markPrice": 59.92,
+      "fundingRate8hPct": 0.0019,
+      "apyPct": 2.07,
+      "markPrice": 55.26,
       "isAttractive": false,
       "isReference": false,
       "agentCommittee": {
-        "convictionScore": 48,
-        "bull": "Carry neutral en SOL/USDT: cobra 0.0076%/8h (~8.3% APY) sin exposición direccional.",
+        "convictionScore": 38,
+        "bull": "Carry neutral en SOL/USDT: cobra 0.0019%/8h (~2.1% APY) sin exposición direccional.",
         "bear": "Comisión ida/vuelta (~0.16%) come los primeros cobros; si el funding gira a negativo toca cerrar.",
         "riskManager": {
           "verdict": "VETADO",
           "maxTicketUsd": 0.0,
           "kellyQuarterUsd": 0.0,
-          "note": "Funding neto 7d (-0.00%) no compensa comisiones ni supera T-Bills (4.5%)."
+          "note": "Funding neto 7d (-0.12%) no compensa comisiones ni supera T-Bills (4.5%)."
         }
       }
     },
     {
       "symbol": "BTC/USDT",
       "ccxtSymbol": "BTC/USDT:USDT",
-      "fundingRate8hPct": 0.0003,
-      "apyPct": 0.28,
-      "markPrice": 47463.7,
+      "fundingRate8hPct": 0.0067,
+      "apyPct": 7.33,
+      "markPrice": 44957.16,
       "isAttractive": false,
       "isReference": false,
       "agentCommittee": {
-        "convictionScore": 35,
-        "bull": "Carry neutral en BTC/USDT: cobra 0.0003%/8h (~0.3% APY) sin exposición direccional.",
+        "convictionScore": 47,
+        "bull": "Carry neutral en BTC/USDT: cobra 0.0067%/8h (~7.3% APY) sin exposición direccional.",
         "bear": "Comisión ida/vuelta (~0.16%) come los primeros cobros; si el funding gira a negativo toca cerrar.",
         "riskManager": {
           "verdict": "VETADO",
           "maxTicketUsd": 0.0,
           "kellyQuarterUsd": 0.0,
-          "note": "Funding neto 7d (-0.15%) no compensa comisiones ni supera T-Bills (4.5%)."
+          "note": "Funding neto 7d (-0.02%) no compensa comisiones ni supera T-Bills (4.5%)."
         }
       }
     },
     {
       "symbol": "ETH/USDT",
       "ccxtSymbol": "ETH/USDT:USDT",
-      "fundingRate8hPct": 0.0043,
-      "apyPct": 4.75,
-      "markPrice": 1432.77,
+      "fundingRate8hPct": -0.0024,
+      "apyPct": -2.66,
+      "markPrice": 1380.76,
       "isAttractive": false,
       "isReference": false,
       "agentCommittee": {
-        "convictionScore": 43,
-        "bull": "Carry neutral en ETH/USDT: cobra 0.0043%/8h (~4.8% APY) sin exposición direccional.",
+        "convictionScore": 18,
+        "bull": "Carry neutral en ETH/USDT: cobra -0.0024%/8h (~-2.7% APY) sin exposición direccional.",
         "bear": "Comisión ida/vuelta (~0.16%) come los primeros cobros; si el funding gira a negativo toca cerrar.",
         "riskManager": {
           "verdict": "VETADO",
           "maxTicketUsd": 0.0,
           "kellyQuarterUsd": 0.0,
-          "note": "Funding neto 7d (-0.07%) no compensa comisiones ni supera T-Bills (4.5%)."
+          "note": "Funding neto 7d (-0.21%) no compensa comisiones ni supera T-Bills (4.5%)."
         }
       }
     }
@@ -87,11 +87,11 @@
       "weekNumber": 1,
       "openedAt": "2026-12-09T00:13:00.860491Z",
       "targetCloseAt": "2026-12-16T00:13:00.860491Z",
-      "lastAuditedAt": "2026-12-09T00:13:00.860491Z",
+      "lastAuditedAt": "2026-12-15T15:35:56.121824Z",
       "status": "ACTIVE",
       "regimeAtOpen": "MIEDO EXTREMO",
       "initialCapital": 100.0,
-      "daysElapsed": 0.0,
+      "daysElapsed": 6.64,
       "positions": [
         {
           "id": "wk1-tbills-core",
@@ -100,14 +100,14 @@
           "title": "Reserva Intocable Pólvora Seca (T-Bills 4.5% APY)",
           "allocatedUsd": 60.0,
           "entryMetricLabel": "4.50% APY",
-          "currentMetricLabel": "4.50% APY",
+          "currentMetricLabel": "4.50% APY (6.6d)",
           "entryValue": 1.0,
           "currentValue": 1.0,
-          "pnlUsd": 0.0,
-          "pnlPct": 0.0,
+          "pnlUsd": 0.05,
+          "pnlPct": 0.082,
           "status": "OPEN",
           "committeeScore": 95,
-          "auditNote": "Ancla Barbell (60%): devenga interés diario libre de riesgo."
+          "auditNote": "Rendimiento acumulado libre de riesgo en 6.6 días."
         },
         {
           "id": "wk1-carry-sol",
@@ -117,16 +117,16 @@
           "title": "Carry Spot+Short Perp SOL/USDT (Binance)",
           "allocatedUsd": 5.0,
           "entryMetricLabel": "0.0076%/8h (8.3% APY)",
-          "currentMetricLabel": "0.0076%/8h (8.3% APY)",
+          "currentMetricLabel": "0.0019%/8h (2.1% APY)",
           "entryValue": 0.0076,
-          "currentValue": 0.0076,
+          "currentValue": 0.0019,
           "entrySpotPrice": 59.92,
-          "pnlUsd": 0.0,
-          "pnlPct": 0.0,
-          "settlementsCount": 0,
+          "pnlUsd": -0.01,
+          "pnlPct": -0.12,
+          "settlementsCount": 19,
           "status": "OPEN",
           "committeeScore": 48,
-          "auditNote": "Abierta a ciegas: se sumarán los pagos reales de funding cada 8h en Binance."
+          "auditNote": "19 cobros reales de 8h en Binance (bruto $+0.002, costes est. -$0.008)."
         },
         {
           "id": "wk1-carry-eth",
@@ -136,16 +136,16 @@
           "title": "Carry Spot+Short Perp ETH/USDT (Binance)",
           "allocatedUsd": 5.0,
           "entryMetricLabel": "0.0043%/8h (4.8% APY)",
-          "currentMetricLabel": "0.0043%/8h (4.8% APY)",
+          "currentMetricLabel": "-0.0024%/8h (-2.7% APY)",
           "entryValue": 0.0043,
-          "currentValue": 0.0043,
+          "currentValue": -0.0024,
           "entrySpotPrice": 1432.77,
-          "pnlUsd": 0.0,
-          "pnlPct": 0.0,
-          "settlementsCount": 0,
+          "pnlUsd": -0.01,
+          "pnlPct": -0.15,
+          "settlementsCount": 19,
           "status": "OPEN",
           "committeeScore": 43,
-          "auditNote": "Abierta a ciegas: se sumarán los pagos reales de funding cada 8h en Binance."
+          "auditNote": "19 cobros reales de 8h en Binance (bruto $+0.001, costes est. -$0.008)."
         },
         {
           "id": "wk1-sat-cash",
@@ -154,25 +154,25 @@
           "title": "Munición Satélite en Espera (T-Bills 4.5% APY)",
           "allocatedUsd": 30.0,
           "entryMetricLabel": "4.50% APY",
-          "currentMetricLabel": "4.50% APY",
+          "currentMetricLabel": "4.50% APY (6.6d)",
           "entryValue": 1.0,
           "currentValue": 1.0,
-          "pnlUsd": 0.0,
-          "pnlPct": 0.0,
+          "pnlUsd": 0.02,
+          "pnlPct": 0.082,
           "status": "OPEN",
           "committeeScore": 88,
-          "auditNote": "Capital no forzado: rinde 4.5% anual mientras espera catalizadores A+."
+          "auditNote": "Rendimiento acumulado libre de riesgo en 6.6 días."
         }
       ],
       "summary": {
-        "currentTotalValue": 100.0,
-        "totalPnlUsd": 0.0,
-        "totalReturnPct": 0.0,
-        "passiveBenchmarkValue": 100.0,
-        "passiveBenchmarkPnlUsd": 0.0,
-        "alphaVsBenchmarkUsd": 0.0,
+        "currentTotalValue": 100.05,
+        "totalPnlUsd": 0.05,
+        "totalReturnPct": 0.05,
+        "passiveBenchmarkValue": 100.08,
+        "passiveBenchmarkPnlUsd": 0.08,
+        "alphaVsBenchmarkUsd": -0.03,
         "winnersCount": 0,
-        "losersCount": 0,
+        "losersCount": 2,
         "activeRiskPositions": 2
       }
     },
